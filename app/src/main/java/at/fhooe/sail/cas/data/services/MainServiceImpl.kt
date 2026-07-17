@@ -22,7 +22,8 @@ import at.fhooe.sail.cas.context.domain.entities.ContextMetaData
 import at.fhooe.sail.cas.context.domain.entities.ContextSituation
 import at.fhooe.sail.cas.data.data_sources.ContextSituationDataSource
 import at.fhooe.sail.cas.data.data_sources.LocationStreamDataSource
-import at.fhooe.sail.cas.data.models.DeviceLocation
+import at.fhooe.sail.cas.data.extensions.toDeviceLocation
+import at.fhooe.sail.cas.domain.services.MainService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -66,9 +67,9 @@ class MainServiceImpl : Service(), MainService, LocationListener {
         return START_STICKY
     }
 
-    override fun onLocationChanged(loc: Location) {
+    override fun onLocationChanged(location: Location) {
         serviceScope.launch {
-            LocationStreamDataSource.emit(DeviceLocation(loc.latitude, loc.longitude))
+            LocationStreamDataSource.emit(location.toDeviceLocation())
         }
     }
 

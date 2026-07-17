@@ -6,7 +6,6 @@ import android.util.Log
 import at.fhooe.sail.cas.map.data.models.LayerDefinition
 import at.fhooe.sail.cas.map.data.models.OsmLayerCatalog
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
-import at.fhooe.sail.cas.map.domain.entities.MapBounds
 import at.fhooe.sail.cas.map.domain.repositories.GeoFeatureRepository
 import mil.nga.geopackage.BoundingBox
 import mil.nga.geopackage.GeoPackage
@@ -33,7 +32,7 @@ class GeoFeatureRepositoryImpl(
     private val manager = GeoPackageFactory.getManager(context)
     private var geoPackage: GeoPackage? = null
 
-    private val initBounds = BoundingBox(
+    private val initialBoundingBox = BoundingBox(
         1615309.0, 6168072.0,
         1616175.0, 6168652.0,
     )
@@ -44,10 +43,7 @@ class GeoFeatureRepositoryImpl(
         return fetchFeatures(OsmLayerCatalog.layers)
     }
 
-    override fun getInitBounds(): MapBounds = MapBounds(
-        minX = initBounds.minLongitude, minY = initBounds.minLatitude,
-        maxX = initBounds.maxLongitude, maxY = initBounds.maxLatitude,
-    )
+    override fun getInitialBoundingBox() = initialBoundingBox
 
     override fun close() {
         Log.i(TAG, "close()")

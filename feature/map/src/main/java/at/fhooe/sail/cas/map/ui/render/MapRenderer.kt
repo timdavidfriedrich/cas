@@ -8,7 +8,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import androidx.core.graphics.withSave
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
-import at.fhooe.sail.cas.map.domain.entities.MapPoint
+import at.fhooe.sail.cas.map.domain.entities.MapLocation
 import at.fhooe.sail.cas.poi.domain.entities.Poi
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
@@ -22,7 +22,7 @@ class MapRenderer(private val presentationSchema: PresentationSchema) {
         matrix: Matrix,
         features: List<GeoFeature>,
         pois: List<Poi>,
-        locations: List<MapPoint>,
+        locations: List<MapLocation>,
         drawLocation: Boolean,
     ): Bitmap? {
         val canvas = Canvas(target)

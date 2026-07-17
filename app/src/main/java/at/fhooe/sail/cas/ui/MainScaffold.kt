@@ -22,7 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import at.fhooe.sail.cas.ui.navigation.CasNavHost
+import at.fhooe.sail.cas.ui.navigation.NavigationAnchor
 import at.fhooe.sail.cas.ui.navigation.navItems
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,7 +83,7 @@ fun MainScaffold(
         },
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-            CasNavHost(
+            NavigationAnchor(
                 navController = navController,
                 onUpdateAction = onUpdateAction,
             )

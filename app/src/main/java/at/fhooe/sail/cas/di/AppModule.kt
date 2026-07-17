@@ -5,6 +5,7 @@ import at.fhooe.sail.cas.data.data_sources.RuleSetDataSource
 import at.fhooe.sail.cas.data.repositories.ContextRepositoryImpl
 import at.fhooe.sail.cas.data.repositories.LocationRepositoryImpl
 import at.fhooe.sail.cas.domain.rules.CasRules
+import at.fhooe.sail.cas.domain.rules.ContextRulesCoordinator
 import at.fhooe.sail.cas.domain.use_cases.ApplyContextRulesUseCase
 import at.fhooe.sail.cas.map.domain.repositories.LocationRepository
 import org.koin.android.ext.koin.androidContext
@@ -26,6 +27,12 @@ val appModule = module {
             contextRepository = get(),
             conditionEvaluator = get(),
             ruleSet = get(),
+        )
+    }
+    single {
+        ContextRulesCoordinator(
+            applyContextRules = get(),
+            mapController = get(),
         )
     }
 }

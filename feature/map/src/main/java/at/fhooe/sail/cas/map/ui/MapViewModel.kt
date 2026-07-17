@@ -12,12 +12,14 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.createBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import at.fhooe.sail.cas.map.domain.controllers.MapController
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
-import at.fhooe.sail.cas.map.domain.entities.MapPoint
+import at.fhooe.sail.cas.map.domain.entities.MapLocation
+import at.fhooe.sail.cas.map.domain.extensions.toMapLocation
 import at.fhooe.sail.cas.map.domain.repositories.GeoFeatureRepository
 import at.fhooe.sail.cas.map.domain.repositories.LocationRepository
-import at.fhooe.sail.cas.map.domain.use_cases.ProjectLocationUseCase
 import at.fhooe.sail.cas.map.ui.extensions.getBoundingBox
+import at.fhooe.sail.cas.map.ui.extensions.toRect
 import at.fhooe.sail.cas.map.ui.render.MapRenderer
 import at.fhooe.sail.cas.poi.domain.repositories.PoiRepository
 import kotlinx.coroutines.Dispatchers
@@ -37,34 +39,38 @@ class MapViewModel(
     private val geoFeatureRepository: GeoFeatureRepository,
     private val poiRepository: PoiRepository,
     private val locationRepository: LocationRepository,
-    private val projectLocation: ProjectLocationUseCase,
     private val renderer: MapRenderer,
+    private val mapController: MapController,
 ) : ViewModel() {
 
-    private val drawLocation: Boolean = true
+    private val shouldDrawLocation: Boolean = true
 
     private val locationLock = Any()
-    private val locList: MutableList<MapPoint> = mutableListOf()
+    private val mapLocations: MutableList<MapLocation> = mutableListOf()
 
-    private var geoList: List<GeoFeature> = emptyList()
+    private var geoFeatures: List<GeoFeature> = emptyList()
 
     init {
-        geoList = geoFeatureRepository.loadFeatures()
+        geoFeatures = geoFeatureRepository.loadFeatures()
 
         viewModelScope.launch {
             locationRepository.observeLocation().collect { coordinate ->
-                val point = projectLocation(coordinate)
+                val mapLocation = coordinate.toMapLocation()
                 synchronized(locationLock) {
-                    locList.clear()
-                    locList.add(point)
+                    mapLocations.clear()
+                    mapLocations.add(mapLocation)
                 }
-                if (drawLocation) repaintAsync()
+                if (shouldDrawLocation) {
+                    repaintAsync()
+                }
             }
         }
-    }
 
-    fun setColorMode(mode: String) {
-        Log.i(TAG, "setColorMode --> $mode")
+        viewModelScope.launch {
+            mapController.colorMode.collect { mode ->
+                Log.i(TAG, "colorMode --> $mode")
+            }
+        }
     }
 
     private var bitmapA: Bitmap? = null
@@ -120,9 +126,8 @@ class MapViewModel(
 
     fun zoomToFit() {
         win = Rect(0, 0, width, height)
-        world = geoFeatureRepository.getInitBounds()?.run {
-            Rect(minX.toInt(), minY.toInt(), maxX.toInt(), maxY.toInt())
-        } ?: geoList.getBoundingBox()
+        world = geoFeatureRepository.getInitialBoundingBox()?.toRect()
+            ?: geoFeatures.getBoundingBox()
 
         val scaleX = win.width().toFloat() / world.width().toFloat()
         val scaleY = win.height().toFloat() / world.height().toFloat()
@@ -151,14 +156,14 @@ class MapViewModel(
 
     private suspend fun repaint(): Bitmap? = drawingMutex.withLock {
         val workingBitmap = (if (useA) bitmapA else bitmapB) ?: return null
-        val locationsSnapshot = synchronized(locationLock) { locList.toList() }
+        val locationsSnapshot = synchronized(locationLock) { mapLocations.toList() }
         val result = renderer.draw(
             target = workingBitmap,
             matrix = matrix,
-            features = geoList,
+            features = geoFeatures,
             pois = poiRepository.fetchPois(),
             locations = locationsSnapshot,
-            drawLocation = drawLocation,
+            drawLocation = shouldDrawLocation,
         )
         useA = !useA
         result

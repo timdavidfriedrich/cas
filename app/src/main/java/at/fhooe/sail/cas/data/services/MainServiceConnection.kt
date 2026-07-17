@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
+import at.fhooe.sail.cas.domain.services.MainService
 
 object MainServiceConnection {
 

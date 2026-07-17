@@ -1,6 +1,6 @@
 package at.fhooe.sail.cas.map.domain.entities
 
-data class MapPoint(
+data class MapLocation(
     val x: Float,
     val y: Float,
 )

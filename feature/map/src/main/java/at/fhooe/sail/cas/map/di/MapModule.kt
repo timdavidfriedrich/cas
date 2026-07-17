@@ -1,8 +1,9 @@
 package at.fhooe.sail.cas.map.di
 
+import at.fhooe.sail.cas.map.data.controllers.MapControllerImpl
 import at.fhooe.sail.cas.map.data.repositories.GeoFeatureRepositoryImpl
+import at.fhooe.sail.cas.map.domain.controllers.MapController
 import at.fhooe.sail.cas.map.domain.repositories.GeoFeatureRepository
-import at.fhooe.sail.cas.map.domain.use_cases.ProjectLocationUseCase
 import at.fhooe.sail.cas.map.ui.MapViewModel
 import at.fhooe.sail.cas.map.ui.render.MapRenderer
 import at.fhooe.sail.cas.map.ui.render.OsmPresentationSchema
@@ -17,8 +18,8 @@ val mapModule = module {
             context = androidContext(),
         )
     }
-    single { ProjectLocationUseCase() }
     single<PresentationSchema> { OsmPresentationSchema() }
+    single<MapController> { MapControllerImpl() }
     single {
         MapRenderer(
             presentationSchema = get(),
@@ -29,8 +30,8 @@ val mapModule = module {
             geoFeatureRepository = get(),
             poiRepository = get(),
             locationRepository = get(),
-            projectLocation = get(),
             renderer = get(),
+            mapController = get(),
         )
     }
 }

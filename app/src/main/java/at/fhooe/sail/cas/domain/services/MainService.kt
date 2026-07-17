@@ -1,4 +1,4 @@
-package at.fhooe.sail.cas.data.services
+package at.fhooe.sail.cas.domain.services
 
 import at.fhooe.sail.cas.context.domain.entities.ContextFeature
 
