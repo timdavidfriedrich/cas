@@ -1,5 +1,6 @@
 package at.fhooe.sail.cas.dashboard.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -8,12 +9,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -21,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,7 +36,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -40,6 +47,8 @@ import at.fhooe.sail.cas.core.domain.entities.CityStats
 import at.fhooe.sail.cas.core.domain.entities.ZoneSummary
 import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import at.fhooe.sail.cas.dashboard.R
+import kotlin.math.PI
+import kotlin.math.sin
 
 @Composable
 fun DashboardScreen(
@@ -63,7 +72,8 @@ fun DashboardScreen(
         state = listState,
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(horizontal = 16.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item { ScoreHeaderCard(cityStats) }
@@ -103,62 +113,186 @@ fun DashboardScreen(
 
 @Composable
 private fun ScoreHeaderCard(cityStats: CityStats) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Total City Score", style = MaterialTheme.typography.titleMedium)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_trending_up),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    text = "Total city score",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
             Text(
                 text = "${cityStats.totalScore}",
-                style = MaterialTheme.typography.displayMedium,
+                style = MaterialTheme.typography.displayLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+            )
+            WavyProgressLine(
+                progress = if (cityStats.highestScore > 0) {
+                    cityStats.totalScore.toFloat() / cityStats.highestScore
+                } else 0f,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.25f),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ScorePill(iconId = R.drawable.ic_trophy, text = "Best ${cityStats.highestScore}")
+                ScorePill(iconId = R.drawable.ic_bolt, text = "${cityStats.averageEfficiency}% efficient")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScorePill(iconId: Int, text: String) {
+    Surface(
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.10f),
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(
+                painter = painterResource(iconId),
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
             )
             Text(
-                text = "Highest score: ${cityStats.highestScore}",
-                style = MaterialTheme.typography.bodyMedium,
+                text = text,
+                style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = "Average zone efficiency: ${cityStats.averageEfficiency}%",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
 }
 
 @Composable
+private fun WavyProgressLine(
+    progress: Float,
+    color: Color,
+    trackColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(14.dp),
+    ) {
+        val midY = size.height / 2f
+        val strokeWidth = 3.dp.toPx()
+        val fraction = progress.coerceIn(0f, 1f)
+        val splitX = size.width * fraction
+        val amplitude = (size.height / 2f) - strokeWidth
+        val wavelength = 14.dp.toPx()
+
+        if (splitX > 0f) {
+            val path = Path()
+            path.moveTo(0f, midY)
+            var x = 0f
+            while (x <= splitX) {
+                val y = midY + amplitude * sin(x / wavelength * 2f * PI.toFloat())
+                path.lineTo(x, y)
+                x += 2f
+            }
+            drawPath(path, color = color, style = Stroke(width = strokeWidth))
+        }
+        drawLine(
+            color = trackColor,
+            start = Offset(splitX, midY),
+            end = Offset(size.width, midY),
+            strokeWidth = strokeWidth,
+        )
+        drawCircle(
+            color = trackColor,
+            radius = strokeWidth * 1.3f,
+            center = Offset(size.width, midY),
+        )
+    }
+}
+
+@Composable
 private fun QuotasCard(cityStats: CityStats) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        ),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Zone Quotas", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "Zone quotas",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
             ZoneType.entries.forEach { zoneType ->
                 val quota = cityStats.quotas[zoneType]
                 val current = quota?.current ?: 0
                 val target = quota?.target ?: 0
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                val reached = current >= target
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    ZoneIconBadge(zoneType = zoneType)
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Text(zoneType.dslToken, style = MaterialTheme.typography.bodyLarge)
-                        Text("$current / $target", style = MaterialTheme.typography.bodyLarge)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = zoneType.dslToken,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                text = "$current / $target",
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = if (reached) zoneColor(zoneType) else MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        LinearProgressIndicator(
+                            progress = { if (target > 0) (current.toFloat() / target).coerceIn(0f, 1f) else 0f },
+                            color = zoneColor(zoneType),
+                            trackColor = zoneColor(zoneType).copy(alpha = 0.20f),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .clip(CircleShape),
+                        )
                     }
-                    LinearProgressIndicator(
-                        progress = { if (target > 0) (current.toFloat() / target).coerceIn(0f, 1f) else 0f },
-                        color = zoneColor(zoneType),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
                 }
             }
         }
@@ -171,34 +305,117 @@ private fun InsightsCard(
     zoneTips: List<Pair<String, String>>,
     cityTips: List<String>,
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        ),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Insights", style = MaterialTheme.typography.titleMedium)
-            warnings.forEach { (zoneId, message) ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_lightbulb),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                )
                 Text(
-                    text = "⚠ $zoneId — $message",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
+                    text = "Insights",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            warnings.forEach { (zoneId, message) ->
+                InsightChip(
+                    iconId = R.drawable.ic_warning,
+                    text = "$zoneId — $message",
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 )
             }
             zoneTips.forEach { (zoneId, message) ->
-                Text(
-                    text = "💡 $zoneId — $message",
-                    style = MaterialTheme.typography.bodyMedium,
+                InsightChip(
+                    iconId = if (message.contains("diversity", ignoreCase = true)) {
+                        R.drawable.ic_lightbulb
+                    } else R.drawable.ic_star,
+                    text = "$zoneId — $message",
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
             }
             cityTips.forEach { message ->
-                Text(
-                    text = "💡 $message",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                CityTipRow(message = message)
             }
         }
+    }
+}
+
+@Composable
+private fun InsightChip(
+    iconId: Int,
+    text: String,
+    containerColor: Color,
+    contentColor: Color,
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = containerColor,
+        contentColor = contentColor,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(contentColor.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(iconId),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CityTipRow(message: String) {
+    val zoneType = ZoneType.entries.firstOrNull { message.contains(it.dslToken) }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Icon(
+            painter = painterResource(zoneType?.let { zoneIcon(it) } ?: R.drawable.ic_lightbulb),
+            contentDescription = null,
+            tint = zoneType?.let { zoneColor(it) } ?: MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(22.dp),
+        )
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -209,17 +426,23 @@ private fun ZoneGroupHeader(zoneType: ZoneType, count: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(14.dp)
-                .clip(CircleShape)
-                .background(zoneColor(zoneType)),
-        )
         Text(
-            text = "${zoneType.dslToken} ($count)",
-            style = MaterialTheme.typography.titleSmall,
+            text = zoneType.dslToken,
+            style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
         )
+        Surface(
+            shape = CircleShape,
+            color = zoneColor(zoneType),
+            contentColor = Color.White,
+        ) {
+            Text(
+                text = "$count",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            )
+        }
     }
 }
 
@@ -232,6 +455,7 @@ private fun ZoneTile(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = zoneColor(zone.zoneType).copy(alpha = 0.10f),
         ),
@@ -241,9 +465,24 @@ private fun ZoneTile(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onToggle)
-                    .padding(vertical = 8.dp),
+                    .padding(vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(zoneColor(zone.zoneType)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = zone.zoneId.replace("-", ""),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                    )
+                }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = zone.zoneId,
@@ -270,12 +509,12 @@ private fun ZoneTile(
                 )
             }
             if (expanded) {
-                HorizontalDivider()
+                HorizontalDivider(color = zoneColor(zone.zoneType).copy(alpha = 0.20f))
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                        .padding(vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     zone.breakdown.forEach { line ->
                         Row(
@@ -287,6 +526,7 @@ private fun ZoneTile(
                                 text = if (line.points >= 0) "+${line.points}" else "${line.points}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
+                                color = if (line.points >= 0) zoneColor(zone.zoneType) else MaterialTheme.colorScheme.error,
                             )
                         }
                     }
@@ -294,6 +534,30 @@ private fun ZoneTile(
             }
         }
     }
+}
+
+@Composable
+private fun ZoneIconBadge(zoneType: ZoneType) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(zoneColor(zoneType).copy(alpha = 0.15f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(zoneIcon(zoneType)),
+            contentDescription = null,
+            tint = zoneColor(zoneType),
+            modifier = Modifier.size(22.dp),
+        )
+    }
+}
+
+private fun zoneIcon(zoneType: ZoneType): Int = when (zoneType) {
+    ZoneType.RESIDENTIAL -> R.drawable.ic_home
+    ZoneType.CORPORATE -> R.drawable.ic_apartment
+    ZoneType.EDUCATIONAL -> R.drawable.ic_school
 }
 
 private fun zoneColor(zoneType: ZoneType): Color = when (zoneType) {

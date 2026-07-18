@@ -1,6 +1,7 @@
 package at.fhooe.sail.cas.map.ui.components
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,13 +35,16 @@ fun EditModeFab(
         targetValue = if (editMode) 50 else 28,
         label = "editModeFabCorner",
     )
+    val color by animateColorAsState(
+        targetValue = if (editMode) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.primaryContainer
+    )
     Box(
         modifier = modifier
             .shadow(
                 elevation = 4.dp,
                 shape = RoundedCornerShape(percent = cornerPercent),
             )
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(color)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -48,7 +52,7 @@ fun EditModeFab(
             Icon(
                 painter = painterResource(if (isEditMode) R.drawable.ic_close else R.drawable.ic_edit),
                 contentDescription = if (isEditMode) "Close editor" else "Edit zones",
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
             )
         }
     }

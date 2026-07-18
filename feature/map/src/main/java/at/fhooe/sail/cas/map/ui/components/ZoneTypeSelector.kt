@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -48,7 +49,10 @@ fun ZoneTypeSelector(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(96.dp))
+            .shadow(
+                elevation = 4.dp,
+                shape = RoundedCornerShape(96.dp),
+            )
             .background(fadeColor)
             .drawWithContent {
                 drawContent()
@@ -86,6 +90,7 @@ fun ZoneTypeSelector(
         ) {
             PaintChip(
                 fillColor = Color.White,
+                labelColor = MaterialTheme.colorScheme.error,
                 label = "Delete",
                 isSelected = selected == PaintBrush.Erase,
                 onClick = { onSelect(PaintBrush.Erase) },
@@ -105,6 +110,7 @@ fun ZoneTypeSelector(
 @Composable
 private fun PaintChip(
     fillColor: Color,
+    labelColor: Color = MaterialTheme.colorScheme.onSurface,
     label: String,
     isSelected: Boolean,
     onClick: () -> Unit,
@@ -141,6 +147,7 @@ private fun PaintChip(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                color = labelColor,
             ),
         )
     }

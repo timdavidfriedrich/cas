@@ -1,23 +1,34 @@
 package at.fhooe.sail.cas.ui.navigation
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import at.fhooe.sail.cas.R
 import at.fhooe.sail.cas.core.domain.controllers.CityStatsController
 import at.fhooe.sail.cas.dashboard.ui.DashboardScreen
 import at.fhooe.sail.cas.dashboard.ui.DashboardViewModel
+import at.fhooe.sail.cas.dashboard.ui.ScoringInfoDialog
 import at.fhooe.sail.cas.map.ui.MapScreen
 import at.fhooe.sail.cas.map.ui.MapViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -83,23 +94,50 @@ fun NavigationAnchor(
 private fun ScoreAppBarAction(
     cityStatsController: CityStatsController,
     onOpenDashboard: () -> Unit,
-) {
+    modifier: Modifier = Modifier,
+    ) {
     val cityStats by cityStatsController.stats.collectAsState()
-    TextButton(onClick = onOpenDashboard) {
-        Text(
-            text = "${cityStats.totalScore}",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-        )
+    Surface(
+        onClick = onOpenDashboard,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = modifier.padding(end = 4.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                painter = painterResource(at.fhooe.sail.cas.dashboard.R.drawable.ic_trending_up),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                text = "${cityStats.totalScore}",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+        }
     }
 }
 
 @Composable
-private fun InfoAppBarAction() {
-    IconButton(onClick = {}) {
+private fun InfoAppBarAction(
+    modifier: Modifier = Modifier,
+) {
+    var showScoringInfo by remember { mutableStateOf(false) }
+    FilledTonalIconButton(
+        onClick = { showScoringInfo = true },
+        modifier = modifier,
+    ) {
         Icon(
-            painter = painterResource(R.drawable.ic_info_24dp),
-            contentDescription = "Info",
+            painter = painterResource(at.fhooe.sail.cas.dashboard.R.drawable.ic_info),
+            contentDescription = "How scoring works",
         )
+    }
+    if (showScoringInfo) {
+        ScoringInfoDialog(onDismiss = { showScoringInfo = false })
     }
 }
