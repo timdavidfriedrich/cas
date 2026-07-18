@@ -78,10 +78,10 @@ class MinCasParserWrapperTest {
 
     @Test
     fun zoneCommand_singleCell() {
-        val tree = MinCasGrammarParserWrapper.evaluateExpression("zone 8b1e2340d2d1fff as Industrial")
+        val tree = MinCasGrammarParserWrapper.evaluateExpression("zone 8b1e2340d2d1fff as Educational")
         assertNotNull(tree)
         val cmd = tree.calculate() as ZoneCommand
-        assertEquals("Industrial", cmd.zoneType)
+        assertEquals("Educational", cmd.zoneType)
         assertEquals(listOf("8b1e2340d2d1fff"), cmd.cells)
     }
 
@@ -106,9 +106,9 @@ class MinCasParserWrapperTest {
         val cases = listOf(
             Case("Residential near Park gives 10", "Residential", setOf("Park"), 10),
             Case("Residential near Park gives 10", "Residential", setOf("Bakery"), 0),
-            Case("Residential near Park gives 10", "Commercial", setOf("Park"), 0),
-            Case("Industrial near Bakery gives -8", "Industrial", setOf("Bakery", "School"), -8),
-            Case("Industrial near Bakery gives -8", "Industrial", emptySet(), 0),
+            Case("Residential near Park gives 10", "Corporate", setOf("Park"), 0),
+            Case("Educational near Bakery gives -8", "Educational", setOf("Bakery", "School"), -8),
+            Case("Educational near Bakery gives -8", "Educational", emptySet(), 0),
         )
         return cases.map { c ->
             DynamicTest.dynamicTest("'${c.rule}' zone=${c.zone} near=${c.nearby} -> ${c.expected}") {

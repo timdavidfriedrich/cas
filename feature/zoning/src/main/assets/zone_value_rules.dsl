@@ -5,9 +5,9 @@ Residential near Park gives 10
 Residential near School gives 5
 Residential near Factory gives -6
 Residential near Bakery gives 3
-Commercial near Parking gives 6
-Commercial near School gives 4
-Commercial near Bakery gives 5
-Industrial near Factory gives 4
-Industrial near Bakery gives -8
-Industrial near Park gives -5
+Corporate near Parking gives 6
+Corporate near School gives 4
+Corporate near Bakery gives 5
+Educational near Factory gives 4
+Educational near Bakery gives -8
+Educational near Park gives -5

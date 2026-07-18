@@ -7,8 +7,8 @@ object ZonePalette {
 
     fun rgb(zoneType: ZoneType): Triple<Int, Int, Int> = when (zoneType) {
         ZoneType.RESIDENTIAL -> Triple(76, 175, 80)
-        ZoneType.COMMERCIAL -> Triple(33, 150, 243)
-        ZoneType.INDUSTRIAL -> Triple(255, 152, 0)
+        ZoneType.CORPORATE -> Triple(33, 150, 243)
+        ZoneType.EDUCATIONAL -> Triple(255, 152, 0)
     }
 
     fun color(zoneType: ZoneType): Color {
