@@ -15,6 +15,6 @@ Residential per different gives 10
 Corporate per different gives 10
 Educational per different gives 10
 
-Corporate per same beyond 1 gives -10
-Residential per same beyond 2 gives -10
-Educational per same beyond 1 gives -10
+Corporate per same beyond 3 gives -2
+Residential per same beyond 4 gives -2
+Educational per same beyond 3 gives -2
