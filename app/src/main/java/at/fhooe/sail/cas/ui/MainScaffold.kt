@@ -35,6 +35,7 @@ fun MainScaffold(
     var appBarOwner by remember { mutableStateOf<Any?>(null) }
     var appBarActionsSlot by remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
     var dashboardResetSignal by remember { mutableIntStateOf(0) }
+    var mapResetSignal by remember { mutableIntStateOf(0) }
     val onUpdateAction: (Any?, (@Composable () -> Unit)?) -> Unit = { key, content ->
         if (content != null) {
             appBarOwner = key
@@ -71,6 +72,7 @@ fun MainScaffold(
                             val alreadySelected = screen::class.qualifiedName == currentRoute
                             if (alreadySelected) {
                                 if (screen is Screens.DashboardComponent) dashboardResetSignal++
+                                if (screen is Screens.MapComponent) mapResetSignal++
                             } else {
                                 navController.navigate(screen) {
                                     popUpTo(navController.graph.startDestinationId) { saveState = true }
@@ -88,6 +90,7 @@ fun MainScaffold(
             NavigationAnchor(
                 navController = navController,
                 dashboardResetSignal = dashboardResetSignal,
+                mapResetSignal = mapResetSignal,
                 onUpdateAction = onUpdateAction,
             )
         }

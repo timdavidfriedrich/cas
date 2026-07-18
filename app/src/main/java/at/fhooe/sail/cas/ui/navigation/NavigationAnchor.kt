@@ -27,6 +27,7 @@ import org.koin.compose.koinInject
 fun NavigationAnchor(
     navController: NavHostController,
     dashboardResetSignal: Int,
+    mapResetSignal: Int,
     onUpdateAction: (Any?, @Composable (() -> Unit)?) -> Unit,
 ) {
     val cityStatsController: CityStatsController = koinInject()
@@ -54,6 +55,7 @@ fun NavigationAnchor(
             val mapViewModel: MapViewModel = koinViewModel()
             MapScreen(
                 mapViewModel = mapViewModel,
+                resetSignal = mapResetSignal,
             )
         }
         composable<Screens.DashboardComponent> {

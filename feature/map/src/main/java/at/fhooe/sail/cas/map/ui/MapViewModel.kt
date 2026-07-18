@@ -242,6 +242,12 @@ class MapViewModel(
         repaintAsync()
     }
 
+    fun resetView() {
+        if (isEditMode) exitEditMode()
+        clearInspectState()
+        zoomToFit()
+    }
+
     fun enterEditMode() {
         isEditMode = true
         repaintAsync()

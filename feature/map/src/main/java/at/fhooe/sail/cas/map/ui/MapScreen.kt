@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,9 +32,14 @@ private val EDIT_CONTROL_HEIGHT = 72.dp
 @Composable
 fun MapScreen(
     mapViewModel: MapViewModel,
+    resetSignal: Int,
     modifier: Modifier = Modifier,
 ) {
     val drawing = mapViewModel.isEditMode && mapViewModel.selectedBrush != null
+
+    LaunchedEffect(resetSignal) {
+        if (resetSignal > 0) mapViewModel.resetView()
+    }
 
     BoxWithConstraints(
         modifier = modifier,
