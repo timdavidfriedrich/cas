@@ -38,6 +38,7 @@ val zoningModule = module {
             cityScoringEngine = get(),
             zoneRepository = get(),
             poiRepository = get(),
+            highScoreRepository = get(),
             zoneController = get(),
             cityStatsController = get(),
         )

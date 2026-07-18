@@ -7,6 +7,7 @@ data class QuotaProgress(
 
 data class CityStats(
     val totalScore: Int,
+    val highestScore: Int,
     val quotas: Map<ZoneType, QuotaProgress>,
     val averageEfficiency: Int,
     val zones: List<ZoneSummary>,
@@ -15,6 +16,7 @@ data class CityStats(
     companion object {
         val EMPTY = CityStats(
             totalScore = 0,
+            highestScore = 0,
             quotas = emptyMap(),
             averageEfficiency = 0,
             zones = emptyList(),

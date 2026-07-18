@@ -118,6 +118,12 @@ private fun ScoreHeaderCard(cityStats: CityStats) {
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
+                text = "Highest score: ${cityStats.highestScore}",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
                 text = "Average zone efficiency: ${cityStats.averageEfficiency}%",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

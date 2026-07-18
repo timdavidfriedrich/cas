@@ -267,6 +267,7 @@ class CityScoringEngine(
 
         return CityStats(
             totalScore = totalScore,
+            highestScore = 0,
             quotas = quotas,
             averageEfficiency = averageEfficiency,
             zones = zones,
