@@ -1,0 +1,24 @@
+package at.fhooe.sail.cas.core.domain.entities
+
+data class QuotaProgress(
+    val current: Int,
+    val target: Int,
+)
+
+data class CityStats(
+    val totalScore: Int,
+    val quotas: Map<ZoneType, QuotaProgress>,
+    val averageEfficiency: Int,
+    val zones: List<ZoneSummary>,
+    val cityTips: List<String>,
+) {
+    companion object {
+        val EMPTY = CityStats(
+            totalScore = 0,
+            quotas = emptyMap(),
+            averageEfficiency = 0,
+            zones = emptyList(),
+            cityTips = emptyList(),
+        )
+    }
+}

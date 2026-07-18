@@ -71,7 +71,7 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     implementation(project(":core"))
     implementation(project(":feature:map"))
-    implementation(project(":feature:poi"))
+    implementation(project(":feature:dashboard"))
     implementation(project(":feature:context"))
     implementation(project(":feature:zoning"))
 

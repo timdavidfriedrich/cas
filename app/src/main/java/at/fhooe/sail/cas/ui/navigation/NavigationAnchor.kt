@@ -6,17 +6,16 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import at.fhooe.sail.cas.context.ui.ContextScreen
-import at.fhooe.sail.cas.context.ui.ContextViewModel
+import at.fhooe.sail.cas.dashboard.ui.DashboardScreen
+import at.fhooe.sail.cas.dashboard.ui.DashboardViewModel
 import at.fhooe.sail.cas.map.ui.MapScreen
 import at.fhooe.sail.cas.map.ui.MapViewModel
-import at.fhooe.sail.cas.poi.ui.PoiScreen
-import at.fhooe.sail.cas.poi.ui.PoiViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun NavigationAnchor(
     navController: NavHostController,
+    dashboardResetSignal: Int,
     onUpdateAction: (Any?, @Composable (() -> Unit)?) -> Unit,
 ) {
     NavHost(
@@ -33,24 +32,22 @@ fun NavigationAnchor(
                 mapViewModel = mapViewModel,
             )
         }
-        composable<Screens.PoiComponent> {
+        composable<Screens.DashboardComponent> {
             DisposableEffect(Unit) {
-                onUpdateAction(Screens.PoiComponent, { Text("Poi Ctrl") })
-                onDispose { onUpdateAction(Screens.PoiComponent, null) }
+                onUpdateAction(Screens.DashboardComponent, { Text("City Dashboard") })
+                onDispose { onUpdateAction(Screens.DashboardComponent, null) }
             }
-            val poiViewModel: PoiViewModel = koinViewModel()
-            PoiScreen(
-                poiViewModel = poiViewModel,
-            )
-        }
-        composable<Screens.ContextComponent> {
-            DisposableEffect(Unit) {
-                onUpdateAction(Screens.ContextComponent, { Text("Context Ctrl") })
-                onDispose { onUpdateAction(Screens.ContextComponent, null) }
-            }
-            val contextViewModel: ContextViewModel = koinViewModel()
-            ContextScreen(
-                contextViewModel = contextViewModel,
+            val dashboardViewModel: DashboardViewModel = koinViewModel()
+            DashboardScreen(
+                dashboardViewModel = dashboardViewModel,
+                resetSignal = dashboardResetSignal,
+                onOpenMap = {
+                    navController.navigate(Screens.MapComponent) {
+                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
             )
         }
     }

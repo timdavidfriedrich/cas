@@ -17,6 +17,10 @@ import at.fhooe.sail.android.dsl_parser.tree.operators.OperatorEqualsNode;
 
 import at.fhooe.sail.android.dsl_parser.tree.command.ZoneCommandNode;
 import at.fhooe.sail.android.dsl_parser.tree.value.ValueRuleNode;
+import at.fhooe.sail.android.dsl_parser.tree.value.BaseRuleNode;
+import at.fhooe.sail.android.dsl_parser.tree.value.ContainsRuleNode;
+import at.fhooe.sail.android.dsl_parser.tree.value.DiversityRuleNode;
+import at.fhooe.sail.android.dsl_parser.tree.value.SprawlRuleNode;
 
 public class MinCasGrammarParser {
 
@@ -55,6 +59,15 @@ TOKEN : {
 }
 
 TOKEN : {
+    <CONTAINS: "contains">
+  | <PER: "per">
+  | <SAME: "same">
+  | <DIFFERENT: "different">
+  | <BEYOND: "beyond">
+  | <BASE: "base">
+}
+
+TOKEN : {
     <ZONE_TYPE: (
     "Residential"
     | "Corporate"
@@ -69,6 +82,10 @@ TOKEN : {
     | "School"
     | "Factory"
     | "Parking"
+    | "Company"
+    | "Supermarket"
+    | "Doctor"
+    | "University"
     )>
 }
 
@@ -147,10 +164,56 @@ String cell_ref() : {
 
 TreeNode value_rule() : {
     Token zt = null;
+    TreeNode rule = null;
+} {
+    zt = <ZONE_TYPE>
+    (
+        rule = base_rule(zt.image)
+      | rule = near_rule(zt.image)
+      | rule = contains_rule(zt.image)
+      | rule = per_rule(zt.image)
+    ) {
+        return rule;
+    }
+}
+
+TreeNode base_rule(String zone) : {
+    Token d = null;
+} {
+    <BASE> <GIVES> d = <INT> {
+        return new BaseRuleNode(zone, Integer.parseInt(d.image));
+    }
+}
+
+TreeNode near_rule(String zone) : {
     Token pc = null;
     Token d = null;
 } {
-    zt = <ZONE_TYPE> <NEAR> pc = <POI_CAT> <GIVES> d = <INT> {
-        return new ValueRuleNode(zt.image, pc.image, Integer.parseInt(d.image));
+    <NEAR> pc = <POI_CAT> <GIVES> d = <INT> {
+        return new ValueRuleNode(zone, pc.image, Integer.parseInt(d.image));
     }
+}
+
+TreeNode contains_rule(String zone) : {
+    Token pc = null;
+    Token d = null;
+} {
+    <CONTAINS> pc = <POI_CAT> <GIVES> d = <INT> {
+        return new ContainsRuleNode(zone, pc.image, Integer.parseInt(d.image));
+    }
+}
+
+TreeNode per_rule(String zone) : {
+    Token threshold = null;
+    Token d = null;
+} {
+    <PER>
+    (
+        <DIFFERENT> <GIVES> d = <INT> {
+            return new DiversityRuleNode(zone, Integer.parseInt(d.image));
+        }
+      | <SAME> <BEYOND> threshold = <INT> <GIVES> d = <INT> {
+            return new SprawlRuleNode(zone, Integer.parseInt(threshold.image), Integer.parseInt(d.image));
+        }
+    )
 }

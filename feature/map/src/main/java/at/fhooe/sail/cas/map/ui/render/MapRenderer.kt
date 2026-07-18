@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RectF
 import androidx.core.graphics.withSave
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
 import at.fhooe.sail.cas.map.domain.entities.MapLocation
@@ -30,6 +31,7 @@ class MapRenderer(
         gridHexPaths: List<Path> = emptyList(),
         pendingHexes: List<PendingHexRender> = emptyList(),
         claimedHexes: List<ClaimHexRender> = emptyList(),
+        highlightHexPath: Path? = null,
     ): Bitmap? {
         val canvas = Canvas(target)
         canvas.drawColor(Color.LTGRAY)
@@ -56,6 +58,26 @@ class MapRenderer(
                 val path = Path(claim.worldPath).apply { transform(matrix) }
                 drawPath(path, zonePresentationSchema.claimFillPaint(claim.zoneType, claim.value))
                 drawPath(path, zonePresentationSchema.claimStrokePaint(claim.zoneType))
+            }
+
+            highlightHexPath?.let { world ->
+                drawPath(
+                    Path(world).apply { transform(matrix) },
+                    zonePresentationSchema.highlightStrokePaint(),
+                )
+            }
+
+            val labelFillPaint = zonePresentationSchema.zoneLabelFillPaint()
+            claimedHexes.forEach { claim ->
+                val label = claim.label ?: return@forEach
+                if (!currentCoroutineContext().isActive) return null
+                val worldBounds = RectF()
+                claim.worldPath.computeBounds(worldBounds, true)
+                val centre = floatArrayOf(worldBounds.centerX(), worldBounds.centerY())
+                matrix.mapPoints(centre)
+                val baseline = centre[1] + labelFillPaint.textSize / 3f
+                drawText(label, centre[0], baseline, zonePresentationSchema.zoneLabelOutlinePaint(claim.zoneType))
+                drawText(label, centre[0], baseline, labelFillPaint)
             }
 
             pendingHexes.forEach { pending ->

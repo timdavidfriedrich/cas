@@ -14,8 +14,8 @@
             <option value="$PROJECT_DIR$/dsl-parser" />
             <option value="$PROJECT_DIR$/feature" />
             <option value="$PROJECT_DIR$/feature/context" />
+            <option value="$PROJECT_DIR$/feature/dashboard" />
             <option value="$PROJECT_DIR$/feature/map" />
-            <option value="$PROJECT_DIR$/feature/poi" />
             <option value="$PROJECT_DIR$/feature/zoning" />
           </set>
         </option>

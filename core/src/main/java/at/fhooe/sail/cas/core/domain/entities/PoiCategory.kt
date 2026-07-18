@@ -6,4 +6,8 @@ enum class PoiCategory(val dslToken: String) {
     BAKERY("Bakery"),
     SCHOOL("School"),
     FACTORY("Factory"),
+    COMPANY("Company"),
+    SUPERMARKET("Supermarket"),
+    DOCTOR("Doctor"),
+    UNIVERSITY("University"),
 }

@@ -14,9 +14,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import at.fhooe.sail.cas.ui.navigation.Screens
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavHostController
@@ -34,6 +36,7 @@ fun MainScaffold(
 
     var appBarOwner by remember { mutableStateOf<Any?>(null) }
     var appBarActionsSlot by remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
+    var dashboardResetSignal by remember { mutableIntStateOf(0) }
     val onUpdateAction: (Any?, (@Composable () -> Unit)?) -> Unit = { key, content ->
         if (content != null) {
             appBarOwner = key
@@ -71,10 +74,15 @@ fun MainScaffold(
                         label = { Text(screen.label) },
                         selected = screen::class.qualifiedName == currentRoute,
                         onClick = {
-                            navController.navigate(screen) {
-                                popUpTo(navController.graph.startDestinationId) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
+                            val alreadySelected = screen::class.qualifiedName == currentRoute
+                            if (alreadySelected) {
+                                if (screen is Screens.DashboardComponent) dashboardResetSignal++
+                            } else {
+                                navController.navigate(screen) {
+                                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
                         }
                     )
@@ -85,6 +93,7 @@ fun MainScaffold(
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             NavigationAnchor(
                 navController = navController,
+                dashboardResetSignal = dashboardResetSignal,
                 onUpdateAction = onUpdateAction,
             )
         }

@@ -2,6 +2,7 @@ package at.fhooe.sail.cas.map.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import at.fhooe.sail.cas.map.ui.components.EditModeFab
+import at.fhooe.sail.cas.map.ui.components.HexInspectPopup
 import at.fhooe.sail.cas.map.ui.components.SaveCancelControls
 import at.fhooe.sail.cas.map.ui.components.ZoneTypeSelector
 
@@ -54,6 +56,13 @@ fun MapScreen(
                             if (pan.x != 0f) mapViewModel.scrollHorizontal(pan.x)
                             if (pan.y != 0f) mapViewModel.scrollVertical(pan.y)
                             if (zoom != 1f) mapViewModel.zoom(zoom)
+                        }
+                    }
+                }
+                .pointerInput(drawing) {
+                    if (!drawing) {
+                        detectTapGestures { position ->
+                            mapViewModel.inspectHex(position.x, position.y)
                         }
                     }
                 },
@@ -108,6 +117,16 @@ fun MapScreen(
                     )
                 }
             }
+        }
+
+        val inspectedHex = mapViewModel.inspectedHex
+        val inspectedAnchor = mapViewModel.inspectedZoneScreenOffset
+        if (inspectedHex != null && inspectedAnchor != null) {
+            HexInspectPopup(
+                hexCell = inspectedHex,
+                anchor = inspectedAnchor,
+                onDismiss = { mapViewModel.dismissInspect() },
+            )
         }
     }
 }

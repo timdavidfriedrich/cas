@@ -2,10 +2,11 @@ package at.fhooe.sail.cas
 
 import android.app.Application
 import at.fhooe.sail.cas.context.di.contextModule
+import at.fhooe.sail.cas.core.di.coreModule
+import at.fhooe.sail.cas.dashboard.di.dashboardModule
 import at.fhooe.sail.cas.di.appModule
 import at.fhooe.sail.cas.domain.rules.ContextRulesCoordinator
 import at.fhooe.sail.cas.map.di.mapModule
-import at.fhooe.sail.cas.poi.di.poiModule
 import at.fhooe.sail.cas.zoning.di.zoningModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -17,8 +18,9 @@ class CasApplication : Application() {
             androidContext(this@CasApplication)
             modules(
                 appModule,
+                coreModule,
                 mapModule,
-                poiModule,
+                dashboardModule,
                 contextModule,
                 zoningModule,
             )

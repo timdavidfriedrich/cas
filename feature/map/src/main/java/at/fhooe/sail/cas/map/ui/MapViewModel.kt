@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.graphics.Path
 import android.graphics.Rect
+import android.graphics.RectF
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -11,9 +12,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.unit.IntOffset
 import androidx.core.graphics.createBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import at.fhooe.sail.cas.core.domain.controllers.CityNavigationController
+import at.fhooe.sail.cas.core.domain.controllers.ZoneController
+import at.fhooe.sail.cas.core.domain.editors.ZoneEditor
+import at.fhooe.sail.cas.core.domain.entities.HexCell
+import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
+import at.fhooe.sail.cas.core.domain.repositories.PoiRepository
 import at.fhooe.sail.cas.map.domain.controllers.MapController
 import at.fhooe.sail.cas.map.domain.entities.GeoCoordinate
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
@@ -27,11 +35,6 @@ import at.fhooe.sail.cas.map.ui.extensions.toRect
 import at.fhooe.sail.cas.map.ui.render.ClaimHexRender
 import at.fhooe.sail.cas.map.ui.render.MapRenderer
 import at.fhooe.sail.cas.map.ui.render.PendingHexRender
-import at.fhooe.sail.cas.core.domain.controllers.ZoneController
-import at.fhooe.sail.cas.core.domain.editors.ZoneEditor
-import at.fhooe.sail.cas.core.domain.entities.HexCell
-import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
-import at.fhooe.sail.cas.core.domain.repositories.PoiRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -55,6 +58,7 @@ class MapViewModel(
     private val mapController: MapController,
     private val zoneEditor: ZoneEditor,
     private val zoneController: ZoneController,
+    private val cityNavigationController: CityNavigationController,
 ) : ViewModel() {
 
     private val shouldDrawLocation: Boolean = true
@@ -70,12 +74,18 @@ class MapViewModel(
         private set
     var pendingCount by mutableIntStateOf(0)
         private set
+    var inspectedHex by mutableStateOf<HexCell?>(null)
+        private set
+    var inspectedZoneScreenOffset by mutableStateOf<IntOffset?>(null)
+        private set
 
     private val pendingByCell = linkedMapOf<String, PendingHex>()
     private var pendingRenders: List<PendingHexRender> = emptyList()
     private var claimRenders: List<ClaimHexRender> = emptyList()
     private var gridHexPaths: List<Path> = emptyList()
     private var gridKey: String = ""
+    private var highlightPath: Path? = null
+    private var inspectedCentroidWorld: FloatArray? = null
 
     init {
         geoFeatures = geoFeatureRepository.loadFeatures()
@@ -105,14 +115,21 @@ class MapViewModel(
                     cells.mapNotNull { cell ->
                         cell.zoneType?.let { zoneType ->
                             ClaimHexRender(
+                                cellId = cell.id,
                                 worldPath = hexToWorldPath(cell),
                                 zoneType = zoneType,
                                 value = cell.value,
+                                zoneId = cell.zoneId,
+                                label = if (cell.isZoneCenter) cell.zoneId else null,
                             )
                         }
                     }
                 }
                 claimRenders = renders
+                inspectedHex?.let { current ->
+                    val updated = cells.firstOrNull { it.id == current.id }
+                    if (updated != null) applyInspect(updated) else clearInspectState()
+                }
                 repaintAsync()
             }
         }
@@ -121,6 +138,30 @@ class MapViewModel(
             runCatching { zoneEditor.loadClaims() }
                 .onFailure { Log.e(TAG, "loadClaims() failed", it) }
         }
+
+        viewModelScope.launch {
+            cityNavigationController.focusedZoneId.collect { zoneId ->
+                if (zoneId != null) {
+                    focusZone(zoneId)
+                    cityNavigationController.consumeFocus()
+                }
+            }
+        }
+    }
+
+    fun focusZone(zoneId: String) {
+        val cluster = zoneController.claims.value.filter { it.zoneId == zoneId }
+        if (cluster.isEmpty() || width == 0 || height == 0) return
+        val union = Path()
+        cluster.forEach { union.op(hexToWorldPath(it), Path.Op.UNION) }
+        val bounds = RectF()
+        union.computeBounds(bounds, true)
+        val screenCentroid = floatArrayOf(bounds.centerX(), bounds.centerY())
+        matrix.mapPoints(screenCentroid)
+        matrix.postTranslate(width / 2f - screenCentroid[0], height / 2f - screenCentroid[1])
+        val centerHex = cluster.firstOrNull { it.isZoneCenter } ?: cluster.first()
+        applyInspect(centerHex)
+        repaintAsync()
     }
 
     private var bitmapA: Bitmap? = null
@@ -167,16 +208,19 @@ class MapViewModel(
         matrix.postTranslate(-cX, -cY)
         matrix.postScale(v, v)
         matrix.postTranslate(cX, cY)
+        refreshInspectAnchor()
         repaintAsync()
     }
 
     fun scrollHorizontal(v: Float) {
         matrix.postTranslate(v, 0f)
+        refreshInspectAnchor()
         repaintAsync()
     }
 
     fun scrollVertical(v: Float) {
         matrix.postTranslate(0f, v)
+        refreshInspectAnchor()
         repaintAsync()
     }
 
@@ -194,6 +238,7 @@ class MapViewModel(
         matrix.postScale(1f, -1f)
         matrix.postScale(scale, scale)
         matrix.postTranslate(win.exactCenterX(), win.exactCenterY())
+        refreshInspectAnchor()
         repaintAsync()
     }
 
@@ -280,6 +325,65 @@ class MapViewModel(
         pendingRenders = emptyList()
         pendingCount = 0
         repaintAsync()
+    }
+
+    fun inspectHex(x: Float, y: Float) {
+        val coordinate = screenToGeo(x, y)
+        viewModelScope.launch {
+            val tappedCell = withContext(Dispatchers.IO) {
+                zoneEditor.selectHexes(
+                    listOf(ZoningCoordinate(coordinate.latitude, coordinate.longitude))
+                )
+            }.firstOrNull()
+            val claimed = tappedCell?.let { hexCell ->
+                zoneController.claims.value.firstOrNull { it.id == hexCell.id }
+            }
+            if (claimed == null) {
+                clearInspectState()
+            } else {
+                applyInspect(claimed)
+            }
+            repaintAsync()
+        }
+    }
+
+    fun dismissInspect() {
+        clearInspectState()
+        repaintAsync()
+    }
+
+    private fun applyInspect(cell: HexCell) {
+        inspectedHex = cell
+        val cluster = if (cell.zoneId != null) {
+            zoneController.claims.value.filter { it.zoneId == cell.zoneId }
+        } else {
+            listOf(cell)
+        }
+        val union = Path()
+        cluster.forEach { union.op(hexToWorldPath(it), Path.Op.UNION) }
+        highlightPath = union
+        val bounds = RectF()
+        union.computeBounds(bounds, true)
+        inspectedCentroidWorld = floatArrayOf(bounds.centerX(), bounds.centerY())
+        refreshInspectAnchor()
+    }
+
+    private fun clearInspectState() {
+        inspectedHex = null
+        inspectedZoneScreenOffset = null
+        highlightPath = null
+        inspectedCentroidWorld = null
+    }
+
+    private fun refreshInspectAnchor() {
+        val world = inspectedCentroidWorld
+        if (world == null) {
+            inspectedZoneScreenOffset = null
+            return
+        }
+        val point = world.copyOf()
+        matrix.mapPoints(point)
+        inspectedZoneScreenOffset = IntOffset(point[0].roundToInt(), point[1].roundToInt())
     }
 
     fun screenToGeo(x: Float, y: Float): GeoCoordinate {
@@ -372,6 +476,7 @@ class MapViewModel(
             gridHexPaths = gridHexPaths,
             pendingHexes = pendingRenders,
             claimedHexes = claimRenders,
+            highlightHexPath = highlightPath,
         )
         useA = !useA
         result

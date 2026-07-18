@@ -3,50 +3,36 @@ package at.fhooe.sail.cas.zoning.domain.use_cases
 import android.util.Log
 import at.fhooe.sail.android.dsl_parser.MinCasGrammarParserWrapper
 import at.fhooe.sail.android.dsl_parser.tree.command.ZoneCommand
-import at.fhooe.sail.cas.core.domain.controllers.ZoneController
 import at.fhooe.sail.cas.core.domain.entities.HexCell
 import at.fhooe.sail.cas.core.domain.entities.ZoneType
-import at.fhooe.sail.cas.zoning.domain.extensions.toZoningCoordinate
 import at.fhooe.sail.cas.core.domain.repositories.ZoneRepository
-import com.uber.h3core.H3Core
-
 
 private const val TAG = "ZoneHexesUseCase"
 
+private const val PLACEHOLDER_VALUE = 0
+
 class ZoneHexesUseCase(
-    private val h3: H3Core,
     private val zoneRepository: ZoneRepository,
-    private val scoreZone: ScoreZoneUseCase,
-    private val zoneController: ZoneController,
+    private val recomputeCity: RecomputeCityUseCase,
 ) {
     operator fun invoke(cellIds: List<String>, zoneType: ZoneType): List<HexCell> {
         if (cellIds.isEmpty()) return emptyList()
 
-        val dsl = "zone ${cellIds.joinToString(" , ")} as ${zoneType.dslToken}"
-        Log.i(TAG, "generated DSL command: $dsl")
+        val command = "zone ${cellIds.joinToString(" , ")} as ${zoneType.dslToken}"
+        Log.i(TAG, "generated DSL command: $command")
 
-        val command = MinCasGrammarParserWrapper
-            .evaluateExpression(dsl)
+        val zoneCommand = MinCasGrammarParserWrapper
+            .evaluateExpression(command)
             ?.calculate() as? ZoneCommand
-        if (command == null) {
-            Log.e(TAG, "failed to parse generated zone command: $dsl")
+        if (zoneCommand == null) {
+            Log.e(TAG, "failed to parse generated zone command: $command")
             return emptyList()
         }
-        val resolvedZone = ZoneType.fromDslToken(command.zoneType) ?: zoneType
+        val resolvedZone = ZoneType.fromDslToken(zoneCommand.zoneType) ?: zoneType
 
-        val updated = command.cells.map { id ->
-            val value = scoreZone(id, resolvedZone)
-            zoneRepository.saveClaim(id, resolvedZone, value)
-            HexCell(
-                id = id,
-                boundary = h3.cellToBoundary(h3.stringToH3(id)).map {
-                    it.toZoningCoordinate()
-                },
-                zoneType = resolvedZone,
-                value = value,
-            )
+        zoneCommand.cells.forEach { cellId ->
+            zoneRepository.saveClaim(cellId, resolvedZone, PLACEHOLDER_VALUE)
         }
-        zoneController.upsert(updated)
-        return updated
+        return recomputeCity()
     }
 }

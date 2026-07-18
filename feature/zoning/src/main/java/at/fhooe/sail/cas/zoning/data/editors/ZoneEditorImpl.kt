@@ -5,7 +5,7 @@ import at.fhooe.sail.cas.core.domain.entities.HexCell
 import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
 import at.fhooe.sail.cas.zoning.domain.use_cases.EraseHexesUseCase
-import at.fhooe.sail.cas.zoning.domain.use_cases.LoadClaimsUseCase
+import at.fhooe.sail.cas.zoning.domain.use_cases.RecomputeCityUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.SelectHexesUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.ViewportHexesUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.ZoneHexesUseCase
@@ -15,7 +15,7 @@ class ZoneEditorImpl(
     private val zoneHexesUseCase: ZoneHexesUseCase,
     private val eraseHexesUseCase: EraseHexesUseCase,
     private val viewportHexesUseCase: ViewportHexesUseCase,
-    private val loadClaimsUseCase: LoadClaimsUseCase,
+    private val recomputeCityUseCase: RecomputeCityUseCase,
 ) : ZoneEditor {
 
     override fun selectHexes(points: List<ZoningCoordinate>): List<HexCell> =
@@ -31,5 +31,5 @@ class ZoneEditorImpl(
         viewportHexesUseCase(south, west, north, east)
 
     override fun loadClaims(): List<HexCell> =
-        loadClaimsUseCase()
+        recomputeCityUseCase()
 }

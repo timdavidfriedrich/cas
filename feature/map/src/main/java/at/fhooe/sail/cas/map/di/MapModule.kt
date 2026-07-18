@@ -34,6 +34,7 @@ val mapModule = module {
             mapController = get(),
             zoneEditor = get(),
             zoneController = get(),
+            cityNavigationController = get(),
         )
     }
 }

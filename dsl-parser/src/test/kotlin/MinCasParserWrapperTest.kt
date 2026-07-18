@@ -2,8 +2,11 @@ import at.fhooe.sail.android.dsl_parser.MinCasGrammarParserWrapper
 import at.fhooe.sail.android.dsl_parser.tree.command.ZoneCommand
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextDaytime
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextNearbyCategories
+import at.fhooe.sail.android.dsl_parser.tree.context.ContextAdjacency
+import at.fhooe.sail.android.dsl_parser.tree.context.ContextContainedCategories
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextObject
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextZoneType
+import at.fhooe.sail.android.dsl_parser.tree.value.ScoreContribution
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.TestFactory
 import kotlin.test.Test
@@ -115,5 +118,73 @@ class MinCasParserWrapperTest {
                 assertEquals(c.expected, evalValueRule(c.rule, c.zone, c.nearby))
             }
         }
+    }
+
+    private fun evalContribution(rule: String, context: Array<ContextObject>): ScoreContribution {
+        val tree = MinCasGrammarParserWrapper.evaluateExpression(rule)
+        assertNotNull(tree, "expected \"$rule\" to parse")
+        tree.clear()
+        tree.setVariableParameters(context)
+        val result = tree.calculate()
+        assertTrue(result is ScoreContribution, "expected a ScoreContribution, got $result")
+        return result as ScoreContribution
+    }
+
+    @Test
+    fun baseRule_awardsForMatchingZone() {
+        val match = evalContribution(
+            "Residential base gives 10",
+            arrayOf(ContextZoneType("Residential")),
+        )
+        assertEquals(ScoreContribution.KIND_BASE, match.kind)
+        assertEquals(10, match.points)
+
+        val noMatch = evalContribution(
+            "Residential base gives 10",
+            arrayOf(ContextZoneType("Corporate")),
+        )
+        assertEquals(0, noMatch.points)
+    }
+
+    @Test
+    fun containsRule_awardsWhenCategoryContained() {
+        val hit = evalContribution(
+            "Corporate contains Company gives 30",
+            arrayOf(ContextZoneType("Corporate"), ContextContainedCategories(setOf("Company"))),
+        )
+        assertEquals(ScoreContribution.KIND_ANCHOR, hit.kind)
+        assertEquals(30, hit.points)
+
+        val miss = evalContribution(
+            "Corporate contains Company gives 30",
+            arrayOf(ContextZoneType("Corporate"), ContextContainedCategories(setOf("Park"))),
+        )
+        assertEquals(0, miss.points)
+    }
+
+    @Test
+    fun diversityRule_scalesByDifferentNeighbours() {
+        val contribution = evalContribution(
+            "Corporate per different gives 10",
+            arrayOf(ContextZoneType("Corporate"), ContextAdjacency(1, 2)),
+        )
+        assertEquals(ScoreContribution.KIND_DIVERSITY, contribution.kind)
+        assertEquals(20, contribution.points)
+    }
+
+    @Test
+    fun sprawlRule_penalisesBeyondThreshold() {
+        val penalised = evalContribution(
+            "Corporate per same beyond 1 gives -10",
+            arrayOf(ContextZoneType("Corporate"), ContextAdjacency(3, 0)),
+        )
+        assertEquals(ScoreContribution.KIND_SPRAWL, penalised.kind)
+        assertEquals(-20, penalised.points)
+
+        val withinThreshold = evalContribution(
+            "Corporate per same beyond 1 gives -10",
+            arrayOf(ContextZoneType("Corporate"), ContextAdjacency(1, 0)),
+        )
+        assertEquals(0, withinThreshold.points)
     }
 }
