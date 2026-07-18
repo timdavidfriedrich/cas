@@ -34,7 +34,7 @@ class MapRenderer(
         highlightHexPath: Path? = null,
     ): Bitmap? {
         val canvas = Canvas(target)
-        canvas.drawColor(Color.LTGRAY)
+        canvas.drawColor(Color.rgb(242, 239, 233))
         canvas.withSave {
 
             features.forEach { feature ->
