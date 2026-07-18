@@ -25,6 +25,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":app"))
     implementation(project(":feature:poi"))
     implementation(project(":feature:zoning"))
 

@@ -10,6 +10,7 @@ import androidx.core.graphics.withSave
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
 import at.fhooe.sail.cas.map.domain.entities.MapLocation
 import at.fhooe.sail.cas.poi.domain.entities.Poi
+import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 
@@ -29,6 +30,7 @@ class MapRenderer(
         drawLocation: Boolean,
         gridHexPaths: List<Path> = emptyList(),
         pendingHexPaths: List<Path> = emptyList(),
+        pendingZoneType: ZoneType? = null,
         claimedHexes: List<ClaimHexRender> = emptyList(),
     ): Bitmap? {
         val canvas = Canvas(target)
@@ -59,8 +61,8 @@ class MapRenderer(
             }
 
             if (pendingHexPaths.isNotEmpty()) {
-                val fill = zonePresentationSchema.pendingFillPaint()
-                val stroke = zonePresentationSchema.pendingStrokePaint()
+                val fill = zonePresentationSchema.pendingFillPaint(pendingZoneType)
+                val stroke = zonePresentationSchema.pendingStrokePaint(pendingZoneType)
                 pendingHexPaths.forEach { world ->
                     if (!currentCoroutineContext().isActive) return null
                     val path = Path(world).apply { transform(matrix) }

@@ -6,6 +6,7 @@ import android.graphics.Path
 import android.graphics.Rect
 import android.util.Log
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
@@ -28,8 +29,8 @@ import at.fhooe.sail.cas.map.ui.render.MapRenderer
 import at.fhooe.sail.cas.poi.domain.repositories.PoiRepository
 import at.fhooe.sail.cas.zoning.domain.controllers.ZoneController
 import at.fhooe.sail.cas.zoning.domain.entities.HexCell
-import at.fhooe.sail.cas.zoning.domain.entities.ZoningCoordinate
 import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
+import at.fhooe.sail.cas.zoning.domain.entities.ZoningCoordinate
 import at.fhooe.sail.cas.zoning.domain.use_cases.LoadClaimsUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.SelectHexesUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.ViewportHexesUseCase
@@ -45,10 +46,7 @@ import kotlin.math.roundToInt
 
 private const val TAG = "MapViewModel"
 
-const val DELTA_DRAG: Float = 50f
-const val DELTA_ZOOM: Float = 1.5f
-
-private const val GRID_MIN_SCALE: Float = 3f
+private const val GRID_MIN_SCALE: Float = 0.75f
 
 class MapViewModel(
     private val geoFeatureRepository: GeoFeatureRepository,
@@ -70,11 +68,11 @@ class MapViewModel(
 
     private var geoFeatures: List<GeoFeature> = emptyList()
 
-    var interactionMode by mutableStateOf(InteractionMode.PAN)
+    var isEditMode by mutableStateOf(false)
         private set
-    var showZonePicker by mutableStateOf(false)
+    var selectedZoneType by mutableStateOf<ZoneType?>(null)
         private set
-    var pendingCount by mutableStateOf(0)
+    var pendingCount by mutableIntStateOf(0)
         private set
 
     private val dragGeoPoints = mutableListOf<GeoCoordinate>()
@@ -152,12 +150,18 @@ class MapViewModel(
     var scale: Float = 1f
         private set
 
+    private var hasFitted: Boolean = false
+
     fun resizeCanvas(w: Int, h: Int) {
         width = w
         height = h
         if (width > 0 && height > 0) {
             bitmapA = createBitmap(width, height)
             bitmapB = createBitmap(width, height)
+            if (!hasFitted) {
+                hasFitted = true
+                zoomToFit()
+            }
         }
     }
 
@@ -199,40 +203,43 @@ class MapViewModel(
         repaintAsync()
     }
 
-    fun toggleInteractionMode() {
-        interactionMode =
-            if (interactionMode == InteractionMode.PAN) InteractionMode.ZONE else InteractionMode.PAN
-        if (interactionMode == InteractionMode.PAN) clearPending()
-        repaintAsync() // grid appears/disappears with the mode
+    fun enterEditMode() {
+        isEditMode = true
+        repaintAsync()
+    }
+
+    fun exitEditMode() {
+        isEditMode = false
+        selectedZoneType = null
+        clearPending()
+    }
+
+    fun selectZoneType(zoneType: ZoneType?) {
+        selectedZoneType = if (zoneType == selectedZoneType) null else zoneType
+        repaintAsync()
     }
 
     fun onZoneDragStart(x: Float, y: Float) {
-        dragGeoPoints.clear()
         addDragPoint(x, y)
     }
 
     fun onZoneDrag(x: Float, y: Float) = addDragPoint(x, y)
 
-    fun onZoneDragEnd() {
-        if (pendingCellIds.isNotEmpty()) showZonePicker = true
-    }
-
-    fun onZoneDragCancel() = clearPending()
-
-    fun confirmZone(zoneType: ZoneType) {
+    fun saveZones() {
+        val zoneType = selectedZoneType ?: return
         val ids = pendingCellIds
-        showZonePicker = false
         if (ids.isEmpty()) return
         viewModelScope.launch(Dispatchers.IO) {
             runCatching { zoneHexes(ids, zoneType) }
                 .onFailure { Log.e(TAG, "zoneHexes() failed", it) }
             withContext(Dispatchers.Main) { clearPending() }
         }
+        selectZoneType(null)
     }
 
-    fun dismissZonePicker() {
-        showZonePicker = false
+    fun cancelZones() {
         clearPending()
+        selectZoneType(null)
     }
 
     private fun addDragPoint(x: Float, y: Float) {
@@ -293,11 +300,11 @@ class MapViewModel(
         matrix.getValues(values)
         fun bucket(f: Float) = (f / 16f).roundToInt()
         return "${bucket(values[Matrix.MTRANS_X])}_${bucket(values[Matrix.MTRANS_Y])}_" +
-            "${(scale * 100).toInt()}_${width}_$height"
+                "${(scale * 100).toInt()}_${width}_$height"
     }
 
     private fun computeGridIfNeeded() {
-        if (interactionMode != InteractionMode.ZONE || scale < GRID_MIN_SCALE) {
+        if (!isEditMode || scale < GRID_MIN_SCALE) {
             if (gridHexPaths.isNotEmpty()) {
                 gridHexPaths = emptyList()
                 gridKey = ""
@@ -345,6 +352,7 @@ class MapViewModel(
             drawLocation = shouldDrawLocation,
             gridHexPaths = gridHexPaths,
             pendingHexPaths = pendingHexPaths,
+            pendingZoneType = selectedZoneType,
             claimedHexes = claimRenders,
         )
         useA = !useA
