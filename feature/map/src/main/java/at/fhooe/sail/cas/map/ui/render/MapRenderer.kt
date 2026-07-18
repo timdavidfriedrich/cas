@@ -15,7 +15,10 @@ import kotlinx.coroutines.isActive
 
 private const val LOCATION_RADIUS = 12f
 
-class MapRenderer(private val presentationSchema: PresentationSchema) {
+class MapRenderer(
+    private val presentationSchema: PresentationSchema,
+    private val zonePresentationSchema: ZonePresentationSchema = ZonePresentationSchema(),
+) {
 
     suspend fun draw(
         target: Bitmap,
@@ -24,6 +27,9 @@ class MapRenderer(private val presentationSchema: PresentationSchema) {
         pois: List<Poi>,
         locations: List<MapLocation>,
         drawLocation: Boolean,
+        gridHexPaths: List<Path> = emptyList(),
+        pendingHexPaths: List<Path> = emptyList(),
+        claimedHexes: List<ClaimHexRender> = emptyList(),
     ): Bitmap? {
         val canvas = Canvas(target)
         canvas.drawColor(Color.LTGRAY)
@@ -34,6 +40,32 @@ class MapRenderer(private val presentationSchema: PresentationSchema) {
                 val path = Path(feature.geometry).apply { transform(matrix) }
                 presentationSchema.paintsFor(feature, 1f).forEach { paint ->
                     drawPath(path, paint)
+                }
+            }
+
+            if (gridHexPaths.isNotEmpty()) {
+                val gridPaint = zonePresentationSchema.gridPaint()
+                gridHexPaths.forEach { world ->
+                    if (!currentCoroutineContext().isActive) return null
+                    drawPath(Path(world).apply { transform(matrix) }, gridPaint)
+                }
+            }
+
+            claimedHexes.forEach { claim ->
+                if (!currentCoroutineContext().isActive) return null
+                val path = Path(claim.worldPath).apply { transform(matrix) }
+                drawPath(path, zonePresentationSchema.claimFillPaint(claim.zoneType, claim.value))
+                drawPath(path, zonePresentationSchema.claimStrokePaint(claim.zoneType))
+            }
+
+            if (pendingHexPaths.isNotEmpty()) {
+                val fill = zonePresentationSchema.pendingFillPaint()
+                val stroke = zonePresentationSchema.pendingStrokePaint()
+                pendingHexPaths.forEach { world ->
+                    if (!currentCoroutineContext().isActive) return null
+                    val path = Path(world).apply { transform(matrix) }
+                    drawPath(path, fill)
+                    drawPath(path, stroke)
                 }
             }
 

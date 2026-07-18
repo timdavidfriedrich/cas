@@ -13,7 +13,8 @@ data class Poi(
     val type: Int = 42,
     val x: Float = 0f,
     val y: Float = 0f,
-    val icon: Bitmap = defaultIcon()
+    val icon: Bitmap = defaultIcon(),
+    val category: PoiCategory = PoiCategory.PARKING,
 )
 
 private fun defaultIcon(): Bitmap = createBitmap(40, 40).apply {

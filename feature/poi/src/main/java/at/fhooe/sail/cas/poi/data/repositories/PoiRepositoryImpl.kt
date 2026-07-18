@@ -10,9 +10,14 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.createBitmap
 import at.fhooe.sail.cas.poi.R
 import at.fhooe.sail.cas.poi.domain.entities.Poi
+import at.fhooe.sail.cas.poi.domain.entities.PoiCategory
 import at.fhooe.sail.cas.poi.domain.repositories.PoiRepository
 
 private const val TYPE_PARKING = 1000
+private const val TYPE_PARK = 1001
+private const val TYPE_BAKERY = 1002
+private const val TYPE_SCHOOL = 1003
+private const val TYPE_FACTORY = 1004
 private const val MARKER_SIZE = 60
 
 class PoiRepositoryImpl(
@@ -29,6 +34,12 @@ class PoiRepositoryImpl(
             Poi("poi-06", TYPE_PARKING, 1615458f, 6168318f, parkingMarker()),
             Poi("poi-07", TYPE_PARKING, 1615360f, 6168388f, parkingMarker()),
             Poi("poi-08", TYPE_PARKING, 1615845f, 6168394f, parkingMarker()),
+
+            Poi("poi-park-01", TYPE_PARK, 1615600f, 6168500f, parkMarker(), PoiCategory.PARK),
+            Poi("poi-park-02", TYPE_PARK, 1615980f, 6168450f, parkMarker(), PoiCategory.PARK),
+            Poi("poi-bakery-01", TYPE_BAKERY, 1615720f, 6168260f, bakeryMarker(), PoiCategory.BAKERY),
+            Poi("poi-school-01", TYPE_SCHOOL, 1615500f, 6168180f, schoolMarker(), PoiCategory.SCHOOL),
+            Poi("poi-factory-01", TYPE_FACTORY, 1616050f, 6168150f, factoryMarker(), PoiCategory.FACTORY),
         )
     }
 
@@ -36,8 +47,13 @@ class PoiRepositoryImpl(
 
     private fun parkingMarker(): Bitmap = createDecoratedBitmap(
         size = MARKER_SIZE,
-        resId = R.drawable.parking_24dp,
+        resId = R.drawable.ic_parking,
     )
+
+    private fun parkMarker(): Bitmap = createDecoratedBitmap(MARKER_SIZE, R.drawable.ic_park)
+    private fun bakeryMarker(): Bitmap = createDecoratedBitmap(MARKER_SIZE, R.drawable.ic_bakery)
+    private fun schoolMarker(): Bitmap = createDecoratedBitmap(MARKER_SIZE, R.drawable.ic_school)
+    private fun factoryMarker(): Bitmap = createDecoratedBitmap(MARKER_SIZE, R.drawable.ic_factory)
 
     private fun createDecoratedBitmap(size: Int, resId: Int): Bitmap {
         val drawable = AppCompatResources.getDrawable(context, resId)

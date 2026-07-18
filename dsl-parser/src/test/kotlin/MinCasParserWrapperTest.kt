@@ -1,12 +1,16 @@
 import at.fhooe.sail.android.dsl_parser.MinCasGrammarParserWrapper
+import at.fhooe.sail.android.dsl_parser.tree.command.ZoneCommand
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextDaytime
+import at.fhooe.sail.android.dsl_parser.tree.context.ContextNearbyCategories
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextObject
+import at.fhooe.sail.android.dsl_parser.tree.context.ContextZoneType
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.TestFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class MinCasParserWrapperTest {
 
@@ -56,6 +60,59 @@ class MinCasParserWrapperTest {
         return invalid.map { line ->
             DynamicTest.dynamicTest("parsing invalid: $line") {
                 assertNull(MinCasGrammarParserWrapper.evaluateExpression(line))
+            }
+        }
+    }
+
+    @Test
+    fun zoneCommand_parsesCellsAndZoneType() {
+        val tree = MinCasGrammarParserWrapper.evaluateExpression(
+            "zone 8b1e2340d2d1fff , 8b1e2340d2d0fff as Residential"
+        )
+        assertNotNull(tree, "expected zone command to parse")
+        val result = tree.calculate()
+        assertTrue(result is ZoneCommand, "expected a ZoneCommand, got $result")
+        assertEquals("Residential", result.zoneType)
+        assertEquals(listOf("8b1e2340d2d1fff", "8b1e2340d2d0fff"), result.cells)
+    }
+
+    @Test
+    fun zoneCommand_singleCell() {
+        val tree = MinCasGrammarParserWrapper.evaluateExpression("zone 8b1e2340d2d1fff as Industrial")
+        assertNotNull(tree)
+        val cmd = tree.calculate() as ZoneCommand
+        assertEquals("Industrial", cmd.zoneType)
+        assertEquals(listOf("8b1e2340d2d1fff"), cmd.cells)
+    }
+
+    private fun evalValueRule(rule: String, zone: String, nearby: Set<String>): Any? {
+        val tree = MinCasGrammarParserWrapper.evaluateExpression(rule)
+        assertNotNull(tree, "expected \"$rule\" to parse")
+        tree.clear()
+        tree.setVariableParameters(
+            arrayOf(ContextZoneType(zone), ContextNearbyCategories(nearby))
+        )
+        return tree.calculate()
+    }
+
+    @TestFactory
+    fun valueRule_evaluatesAgainstContext(): List<DynamicTest> {
+        data class Case(
+            val rule: String,
+            val zone: String,
+            val nearby: Set<String>,
+            val expected: Int,
+        )
+        val cases = listOf(
+            Case("Residential near Park gives 10", "Residential", setOf("Park"), 10),
+            Case("Residential near Park gives 10", "Residential", setOf("Bakery"), 0),
+            Case("Residential near Park gives 10", "Commercial", setOf("Park"), 0),
+            Case("Industrial near Bakery gives -8", "Industrial", setOf("Bakery", "School"), -8),
+            Case("Industrial near Bakery gives -8", "Industrial", emptySet(), 0),
+        )
+        return cases.map { c ->
+            DynamicTest.dynamicTest("'${c.rule}' zone=${c.zone} near=${c.nearby} -> ${c.expected}") {
+                assertEquals(c.expected, evalValueRule(c.rule, c.zone, c.nearby))
             }
         }
     }

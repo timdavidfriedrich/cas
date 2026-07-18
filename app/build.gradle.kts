@@ -20,6 +20,12 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            // The h3-java JAR only ships android-arm64 / android-arm native libs,
+            // so restrict packaging to the ABIs we actually have a libh3-java.so for.
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     buildTypes {
@@ -37,6 +43,13 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    packaging {
+        jniLibs {
+            // Keep native libs extractable so H3Core.newSystemInstance()'s
+            // System.loadLibrary("h3-java") can resolve them at runtime.
+            useLegacyPackaging = true
+        }
     }
 }
 
@@ -59,6 +72,7 @@ dependencies {
     implementation(project(":feature:map"))
     implementation(project(":feature:poi"))
     implementation(project(":feature:context"))
+    implementation(project(":feature:zoning"))
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

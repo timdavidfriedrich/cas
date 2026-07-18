@@ -2,6 +2,7 @@ package at.fhooe.sail.cas.map.ui
 
 import android.graphics.Bitmap
 import android.graphics.Matrix
+import android.graphics.Path
 import android.graphics.Rect
 import android.util.Log
 import androidx.compose.runtime.getValue
@@ -13,15 +14,26 @@ import androidx.core.graphics.createBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import at.fhooe.sail.cas.map.domain.controllers.MapController
+import at.fhooe.sail.cas.map.domain.entities.GeoCoordinate
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
 import at.fhooe.sail.cas.map.domain.entities.MapLocation
+import at.fhooe.sail.cas.map.domain.extensions.toGeoCoordinate
 import at.fhooe.sail.cas.map.domain.extensions.toMapLocation
 import at.fhooe.sail.cas.map.domain.repositories.GeoFeatureRepository
 import at.fhooe.sail.cas.map.domain.repositories.LocationRepository
 import at.fhooe.sail.cas.map.ui.extensions.getBoundingBox
 import at.fhooe.sail.cas.map.ui.extensions.toRect
+import at.fhooe.sail.cas.map.ui.render.ClaimHexRender
 import at.fhooe.sail.cas.map.ui.render.MapRenderer
 import at.fhooe.sail.cas.poi.domain.repositories.PoiRepository
+import at.fhooe.sail.cas.zoning.domain.controllers.ZoneController
+import at.fhooe.sail.cas.zoning.domain.entities.HexCell
+import at.fhooe.sail.cas.zoning.domain.entities.ZoningCoordinate
+import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
+import at.fhooe.sail.cas.zoning.domain.use_cases.LoadClaimsUseCase
+import at.fhooe.sail.cas.zoning.domain.use_cases.SelectHexesUseCase
+import at.fhooe.sail.cas.zoning.domain.use_cases.ViewportHexesUseCase
+import at.fhooe.sail.cas.zoning.domain.use_cases.ZoneHexesUseCase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -29,11 +41,14 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 private const val TAG = "MapViewModel"
 
 const val DELTA_DRAG: Float = 50f
 const val DELTA_ZOOM: Float = 1.5f
+
+private const val GRID_MIN_SCALE: Float = 3f
 
 class MapViewModel(
     private val geoFeatureRepository: GeoFeatureRepository,
@@ -41,6 +56,11 @@ class MapViewModel(
     private val locationRepository: LocationRepository,
     private val renderer: MapRenderer,
     private val mapController: MapController,
+    private val selectHexes: SelectHexesUseCase,
+    private val zoneHexes: ZoneHexesUseCase,
+    private val viewportHexes: ViewportHexesUseCase,
+    private val loadClaims: LoadClaimsUseCase,
+    private val zoneController: ZoneController,
 ) : ViewModel() {
 
     private val shouldDrawLocation: Boolean = true
@@ -49,6 +69,21 @@ class MapViewModel(
     private val mapLocations: MutableList<MapLocation> = mutableListOf()
 
     private var geoFeatures: List<GeoFeature> = emptyList()
+
+    var interactionMode by mutableStateOf(InteractionMode.PAN)
+        private set
+    var showZonePicker by mutableStateOf(false)
+        private set
+    var pendingCount by mutableStateOf(0)
+        private set
+
+    private val dragGeoPoints = mutableListOf<GeoCoordinate>()
+    private var pendingCellIds: List<String> = emptyList()
+    private var pendingHexPaths: List<Path> = emptyList()
+    private var claimRenders: List<ClaimHexRender> = emptyList()
+    private var gridHexPaths: List<Path> = emptyList()
+    private var gridKey: String = ""
+    private var pendingJob: Job? = null
 
     init {
         geoFeatures = geoFeatureRepository.loadFeatures()
@@ -70,6 +105,29 @@ class MapViewModel(
             mapController.colorMode.collect { mode ->
                 Log.i(TAG, "colorMode --> $mode")
             }
+        }
+
+        viewModelScope.launch {
+            zoneController.claims.collect { cells ->
+                val renders = withContext(Dispatchers.IO) {
+                    cells.mapNotNull { cell ->
+                        cell.zoneType?.let { zoneType ->
+                            ClaimHexRender(
+                                worldPath = hexToWorldPath(cell),
+                                zoneType = zoneType,
+                                value = cell.value,
+                            )
+                        }
+                    }
+                }
+                claimRenders = renders
+                repaintAsync()
+            }
+        }
+
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { loadClaims() }
+                .onFailure { Log.e(TAG, "loadClaims() failed", it) }
         }
     }
 
@@ -141,6 +199,126 @@ class MapViewModel(
         repaintAsync()
     }
 
+    fun toggleInteractionMode() {
+        interactionMode =
+            if (interactionMode == InteractionMode.PAN) InteractionMode.ZONE else InteractionMode.PAN
+        if (interactionMode == InteractionMode.PAN) clearPending()
+        repaintAsync() // grid appears/disappears with the mode
+    }
+
+    fun onZoneDragStart(x: Float, y: Float) {
+        dragGeoPoints.clear()
+        addDragPoint(x, y)
+    }
+
+    fun onZoneDrag(x: Float, y: Float) = addDragPoint(x, y)
+
+    fun onZoneDragEnd() {
+        if (pendingCellIds.isNotEmpty()) showZonePicker = true
+    }
+
+    fun onZoneDragCancel() = clearPending()
+
+    fun confirmZone(zoneType: ZoneType) {
+        val ids = pendingCellIds
+        showZonePicker = false
+        if (ids.isEmpty()) return
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { zoneHexes(ids, zoneType) }
+                .onFailure { Log.e(TAG, "zoneHexes() failed", it) }
+            withContext(Dispatchers.Main) { clearPending() }
+        }
+    }
+
+    fun dismissZonePicker() {
+        showZonePicker = false
+        clearPending()
+    }
+
+    private fun addDragPoint(x: Float, y: Float) {
+        dragGeoPoints.add(screenToGeo(x, y))
+        pendingJob?.cancel()
+        pendingJob = viewModelScope.launch {
+            val points = dragGeoPoints.map { ZoningCoordinate(it.latitude, it.longitude) }
+            val cells = withContext(Dispatchers.IO) { selectHexes(points) }
+            pendingCellIds = cells.map { it.id }
+            pendingHexPaths = withContext(Dispatchers.IO) { cells.map { hexToWorldPath(it) } }
+            pendingCount = cells.size
+            repaintAsync()
+        }
+    }
+
+    private fun clearPending() {
+        dragGeoPoints.clear()
+        pendingCellIds = emptyList()
+        pendingHexPaths = emptyList()
+        pendingCount = 0
+        repaintAsync()
+    }
+
+    fun screenToGeo(x: Float, y: Float): GeoCoordinate {
+        val inverse = Matrix()
+        matrix.invert(inverse)
+        val point = floatArrayOf(x, y)
+        inverse.mapPoints(point)
+        return MapLocation(point[0], point[1]).toGeoCoordinate()
+    }
+
+    private fun hexToWorldPath(cell: HexCell): Path {
+        val path = Path()
+        cell.boundary.forEachIndexed { i, ll ->
+            val location = GeoCoordinate(ll.latitude, ll.longitude).toMapLocation()
+            if (i == 0) path.moveTo(location.x, location.y) else path.lineTo(location.x, location.y)
+        }
+        path.close()
+        return path
+    }
+
+    private fun viewportBoundsGeo(): DoubleArray? {
+        if (width == 0 || height == 0) return null
+        val corners = listOf(
+            screenToGeo(0f, 0f),
+            screenToGeo(width.toFloat(), 0f),
+            screenToGeo(0f, height.toFloat()),
+            screenToGeo(width.toFloat(), height.toFloat()),
+        )
+        val latitudes = corners.map { it.latitude }
+        val longitudes = corners.map { it.longitude }
+        // [south, west, north, east]
+        return doubleArrayOf(latitudes.min(), longitudes.min(), latitudes.max(), longitudes.max())
+    }
+
+    private fun gridKeyFor(): String {
+        val values = FloatArray(9)
+        matrix.getValues(values)
+        fun bucket(f: Float) = (f / 16f).roundToInt()
+        return "${bucket(values[Matrix.MTRANS_X])}_${bucket(values[Matrix.MTRANS_Y])}_" +
+            "${(scale * 100).toInt()}_${width}_$height"
+    }
+
+    private fun computeGridIfNeeded() {
+        if (interactionMode != InteractionMode.ZONE || scale < GRID_MIN_SCALE) {
+            if (gridHexPaths.isNotEmpty()) {
+                gridHexPaths = emptyList()
+                gridKey = ""
+            }
+            return
+        }
+        val key = gridKeyFor()
+        if (key == gridKey) return
+        val b = viewportBoundsGeo() ?: return
+        val cells = runCatching {
+            viewportHexes(
+                south = b[0],
+                west = b[1],
+                north = b[2],
+                east = b[3],
+            )
+        }.getOrDefault(emptyList())
+        gridHexPaths = cells.map { hexToWorldPath(it) }
+        gridKey = key
+    }
+
     private val drawingMutex: Mutex = Mutex()
     private var repaintJob: Job? = null
 
@@ -156,6 +334,7 @@ class MapViewModel(
 
     private suspend fun repaint(): Bitmap? = drawingMutex.withLock {
         val workingBitmap = (if (useA) bitmapA else bitmapB) ?: return null
+        computeGridIfNeeded()
         val locationsSnapshot = synchronized(locationLock) { mapLocations.toList() }
         val result = renderer.draw(
             target = workingBitmap,
@@ -164,6 +343,9 @@ class MapViewModel(
             pois = poiRepository.fetchPois(),
             locations = locationsSnapshot,
             drawLocation = shouldDrawLocation,
+            gridHexPaths = gridHexPaths,
+            pendingHexPaths = pendingHexPaths,
+            claimedHexes = claimRenders,
         )
         useA = !useA
         result

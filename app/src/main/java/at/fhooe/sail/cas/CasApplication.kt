@@ -6,6 +6,7 @@ import at.fhooe.sail.cas.di.appModule
 import at.fhooe.sail.cas.domain.rules.ContextRulesCoordinator
 import at.fhooe.sail.cas.map.di.mapModule
 import at.fhooe.sail.cas.poi.di.poiModule
+import at.fhooe.sail.cas.zoning.di.zoningModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -19,6 +20,7 @@ class CasApplication : Application() {
                 mapModule,
                 poiModule,
                 contextModule,
+                zoningModule,
             )
         }
         koinApp.koin.get<ContextRulesCoordinator>().start()

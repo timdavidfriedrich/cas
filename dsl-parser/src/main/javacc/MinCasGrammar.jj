@@ -15,6 +15,9 @@ import at.fhooe.sail.android.dsl_parser.tree.constants.ConstantDaytimeNode;
 import at.fhooe.sail.android.dsl_parser.tree.variables.VariableDaytimeNode;
 import at.fhooe.sail.android.dsl_parser.tree.operators.OperatorEqualsNode;
 
+import at.fhooe.sail.android.dsl_parser.tree.command.ZoneCommandNode;
+import at.fhooe.sail.android.dsl_parser.tree.value.ValueRuleNode;
+
 public class MinCasGrammarParser {
 
 }
@@ -43,10 +46,48 @@ TOKEN : {
     <EQUALS: ("EQUALS")> {   }
 }
 
+TOKEN : {
+    <ZONE: "zone">
+  | <AS: "as">
+  | <NEAR: "near">
+  | <GIVES: "gives">
+  | <COMMA: ",">
+}
+
+TOKEN : {
+    <ZONE_TYPE: (
+    "Residential"
+    | "Commercial"
+    | "Industrial"
+    )>
+}
+
+TOKEN : {
+    <POI_CAT: (
+    "Park"
+    | "Bakery"
+    | "School"
+    | "Factory"
+    | "Parking"
+    )>
+}
+
+TOKEN : {
+    <INT: ("-")? (["0"-"9"])+>
+}
+
+TOKEN : {
+    <CELL: (["0"-"9","a"-"f"])+>
+}
+
 TreeNode expression() : {
     TreeNode root = null;
  } {
-    root = stmt() <EOF> {
+    (
+        root = stmt()
+      | root = zone_cmd()
+      | root = value_rule()
+    ) <EOF> {
         return root;
     }
 }
@@ -81,5 +122,35 @@ TreeNode daytime_stmt() : {
   | <C_DT> {
 
         return new VariableDaytimeNode();
+    }
+}
+
+TreeNode zone_cmd() : {
+    Token zt = null;
+    String c = null;
+    java.util.List<String> cells = new java.util.ArrayList<String>();
+} {
+    <ZONE> c = cell_ref() { cells.add(c); }
+    ( <COMMA> c = cell_ref() { cells.add(c); } )*
+    <AS> zt = <ZONE_TYPE> {
+        return new ZoneCommandNode(zt.image, cells);
+    }
+}
+
+String cell_ref() : {
+    Token t = null;
+} {
+    ( t = <CELL> | t = <INT> ) {
+        return t.image;
+    }
+}
+
+TreeNode value_rule() : {
+    Token zt = null;
+    Token pc = null;
+    Token d = null;
+} {
+    zt = <ZONE_TYPE> <NEAR> pc = <POI_CAT> <GIVES> d = <INT> {
+        return new ValueRuleNode(zt.image, pc.image, Integer.parseInt(d.image));
     }
 }

@@ -2,6 +2,7 @@ package at.fhooe.sail.cas.map.ui
 
 import android.util.Log
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
@@ -15,8 +16,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import at.fhooe.sail.cas.map.ui.components.DebugControls
+import at.fhooe.sail.cas.map.ui.components.ModeControls
 import at.fhooe.sail.cas.map.ui.components.NavControls
 import at.fhooe.sail.cas.map.ui.components.ScaleControls
+import at.fhooe.sail.cas.map.ui.components.ZonePickerDialog
 
 private const val TAG = "MapScreen"
 
@@ -35,11 +38,23 @@ fun MapScreen(
                 .pointerInput(Unit) {
                     detectTapGestures { pos -> Log.i(TAG, "tap at $pos") }
                 }
-                .pointerInput(Unit) {
-                    detectTransformGestures { _, pan, zoom, _ ->
-                        if (pan.x != 0f) mapViewModel.scrollHorizontal(pan.x)
-                        if (pan.y != 0f) mapViewModel.scrollVertical(pan.y)
-                        if (zoom != 1f) mapViewModel.zoom(zoom)
+                .pointerInput(mapViewModel.interactionMode) {
+                    when (mapViewModel.interactionMode) {
+                        InteractionMode.PAN -> detectTransformGestures { _, pan, zoom, _ ->
+                            if (pan.x != 0f) mapViewModel.scrollHorizontal(pan.x)
+                            if (pan.y != 0f) mapViewModel.scrollVertical(pan.y)
+                            if (zoom != 1f) mapViewModel.zoom(zoom)
+                        }
+
+                        InteractionMode.ZONE -> detectDragGestures(
+                            onDragStart = { offset ->
+                                mapViewModel.onZoneDragStart(offset.x, offset.y)
+                            },
+                            onDragEnd = { mapViewModel.onZoneDragEnd() },
+                            onDragCancel = { mapViewModel.onZoneDragCancel() },
+                        ) { change, _ ->
+                            mapViewModel.onZoneDrag(change.position.x, change.position.y)
+                        }
                     }
                 },
         ) {
@@ -58,6 +73,12 @@ fun MapScreen(
                     onZoomOut = { mapViewModel.zoom(1 / DELTA_ZOOM) },
                 )
             }
+            Row(modifier = Modifier.align(Alignment.TopStart)) {
+                ModeControls(
+                    mode = mapViewModel.interactionMode,
+                    onToggle = { mapViewModel.toggleInteractionMode() },
+                )
+            }
             Row(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
@@ -74,6 +95,14 @@ fun MapScreen(
                 Spacer(modifier = Modifier.weight(1f))
                 DebugControls(onRepaint = { mapViewModel.repaintAsync() })
             }
+        }
+
+        if (mapViewModel.showZonePicker) {
+            ZonePickerDialog(
+                pendingCount = mapViewModel.pendingCount,
+                onPick = { zone -> mapViewModel.confirmZone(zone) },
+                onDismiss = { mapViewModel.dismissZonePicker() },
+            )
         }
     }
 }

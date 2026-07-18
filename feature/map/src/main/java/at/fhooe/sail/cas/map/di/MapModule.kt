@@ -32,6 +32,11 @@ val mapModule = module {
             locationRepository = get(),
             renderer = get(),
             mapController = get(),
+            selectHexes = get(),
+            zoneHexes = get(),
+            viewportHexes = get(),
+            loadClaims = get(),
+            zoneController = get(),
         )
     }
 }
