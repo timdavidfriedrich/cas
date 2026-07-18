@@ -5,26 +5,24 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import at.fhooe.sail.cas.ui.navigation.Screens
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import at.fhooe.sail.cas.ui.navigation.NavigationAnchor
+import at.fhooe.sail.cas.ui.navigation.Screens
 import at.fhooe.sail.cas.ui.navigation.navItems
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,11 +49,7 @@ fun MainScaffold(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text(text = "CAS App") },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.primary,
-                ),
+                title = { Text(text = "Hagenberg im Mühlhexagon") },
                 actions = { appBarActionsSlot?.invoke() }
             )
         },
