@@ -1,7 +1,7 @@
 package at.fhooe.sail.cas.zoning.data.controllers
 
-import at.fhooe.sail.cas.zoning.domain.controllers.ZoneController
-import at.fhooe.sail.cas.zoning.domain.entities.HexCell
+import at.fhooe.sail.cas.core.domain.controllers.ZoneController
+import at.fhooe.sail.cas.core.domain.entities.HexCell
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,5 +23,10 @@ class ZoneControllerImpl : ZoneController {
             cells.forEach { byId[it.id] = it }
             byId.values.toList()
         }
+    }
+
+    override fun remove(cellIds: List<String>) {
+        val ids = cellIds.toHashSet()
+        _claims.update { current -> current.filterNot { it.id in ids } }
     }
 }

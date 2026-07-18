@@ -9,9 +9,9 @@ import android.graphics.RectF
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.createBitmap
 import at.fhooe.sail.cas.poi.R
-import at.fhooe.sail.cas.poi.domain.entities.Poi
-import at.fhooe.sail.cas.poi.domain.entities.PoiCategory
-import at.fhooe.sail.cas.poi.domain.repositories.PoiRepository
+import at.fhooe.sail.cas.core.domain.entities.Poi
+import at.fhooe.sail.cas.core.domain.entities.PoiCategory
+import at.fhooe.sail.cas.core.domain.repositories.PoiRepository
 
 private const val TYPE_PARKING = 1000
 private const val TYPE_PARK = 1001

@@ -2,9 +2,9 @@ package at.fhooe.sail.cas.zoning.data.repositories
 
 import android.content.Context
 import android.util.Log
-import at.fhooe.sail.cas.zoning.domain.entities.HexClaim
-import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
-import at.fhooe.sail.cas.zoning.domain.repositories.ZoneRepository
+import at.fhooe.sail.cas.core.domain.entities.HexClaim
+import at.fhooe.sail.cas.core.domain.entities.ZoneType
+import at.fhooe.sail.cas.core.domain.repositories.ZoneRepository
 import mil.nga.geopackage.GeoPackage
 import mil.nga.geopackage.GeoPackageFactory
 import mil.nga.geopackage.attributes.AttributesColumn
@@ -87,6 +87,15 @@ class ZoneRepositoryImpl(
             dao.insert(row)
         } catch (e: Exception) {
             Log.e(TAG, "saveClaim() failed for $cellId", e)
+        }
+    }
+
+    override fun deleteClaim(cellId: String) {
+        val dao = dao() ?: return
+        try {
+            dao.delete("$COL_H3 = ?", arrayOf(cellId))
+        } catch (e: Exception) {
+            Log.e(TAG, "deleteClaim() failed for $cellId", e)
         }
     }
 }

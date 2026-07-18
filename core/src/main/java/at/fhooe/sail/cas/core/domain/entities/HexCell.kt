@@ -1,5 +1,4 @@
-package at.fhooe.sail.cas.zoning.domain.entities
-
+package at.fhooe.sail.cas.core.domain.entities
 
 data class HexCell(
     val id: String,

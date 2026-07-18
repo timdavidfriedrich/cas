@@ -26,15 +26,12 @@ import at.fhooe.sail.cas.map.ui.extensions.getBoundingBox
 import at.fhooe.sail.cas.map.ui.extensions.toRect
 import at.fhooe.sail.cas.map.ui.render.ClaimHexRender
 import at.fhooe.sail.cas.map.ui.render.MapRenderer
-import at.fhooe.sail.cas.poi.domain.repositories.PoiRepository
-import at.fhooe.sail.cas.zoning.domain.controllers.ZoneController
-import at.fhooe.sail.cas.zoning.domain.entities.HexCell
-import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
-import at.fhooe.sail.cas.zoning.domain.entities.ZoningCoordinate
-import at.fhooe.sail.cas.zoning.domain.use_cases.LoadClaimsUseCase
-import at.fhooe.sail.cas.zoning.domain.use_cases.SelectHexesUseCase
-import at.fhooe.sail.cas.zoning.domain.use_cases.ViewportHexesUseCase
-import at.fhooe.sail.cas.zoning.domain.use_cases.ZoneHexesUseCase
+import at.fhooe.sail.cas.map.ui.render.PendingHexRender
+import at.fhooe.sail.cas.core.domain.controllers.ZoneController
+import at.fhooe.sail.cas.core.domain.editors.ZoneEditor
+import at.fhooe.sail.cas.core.domain.entities.HexCell
+import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
+import at.fhooe.sail.cas.core.domain.repositories.PoiRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -48,16 +45,15 @@ private const val TAG = "MapViewModel"
 
 private const val GRID_MIN_SCALE: Float = 0.75f
 
+private data class PendingHex(val worldPath: Path, val brush: PaintBrush)
+
 class MapViewModel(
     private val geoFeatureRepository: GeoFeatureRepository,
     private val poiRepository: PoiRepository,
     private val locationRepository: LocationRepository,
     private val renderer: MapRenderer,
     private val mapController: MapController,
-    private val selectHexes: SelectHexesUseCase,
-    private val zoneHexes: ZoneHexesUseCase,
-    private val viewportHexes: ViewportHexesUseCase,
-    private val loadClaims: LoadClaimsUseCase,
+    private val zoneEditor: ZoneEditor,
     private val zoneController: ZoneController,
 ) : ViewModel() {
 
@@ -70,18 +66,16 @@ class MapViewModel(
 
     var isEditMode by mutableStateOf(false)
         private set
-    var selectedZoneType by mutableStateOf<ZoneType?>(null)
+    var selectedBrush by mutableStateOf<PaintBrush?>(null)
         private set
     var pendingCount by mutableIntStateOf(0)
         private set
 
-    private val dragGeoPoints = mutableListOf<GeoCoordinate>()
-    private var pendingCellIds: List<String> = emptyList()
-    private var pendingHexPaths: List<Path> = emptyList()
+    private val pendingByCell = linkedMapOf<String, PendingHex>()
+    private var pendingRenders: List<PendingHexRender> = emptyList()
     private var claimRenders: List<ClaimHexRender> = emptyList()
     private var gridHexPaths: List<Path> = emptyList()
     private var gridKey: String = ""
-    private var pendingJob: Job? = null
 
     init {
         geoFeatures = geoFeatureRepository.loadFeatures()
@@ -124,7 +118,7 @@ class MapViewModel(
         }
 
         viewModelScope.launch(Dispatchers.IO) {
-            runCatching { loadClaims() }
+            runCatching { zoneEditor.loadClaims() }
                 .onFailure { Log.e(TAG, "loadClaims() failed", it) }
         }
     }
@@ -210,12 +204,12 @@ class MapViewModel(
 
     fun exitEditMode() {
         isEditMode = false
-        selectedZoneType = null
+        selectedBrush = null
         clearPending()
     }
 
-    fun selectZoneType(zoneType: ZoneType?) {
-        selectedZoneType = if (zoneType == selectedZoneType) null else zoneType
+    fun selectBrush(brush: PaintBrush) {
+        selectedBrush = if (brush == selectedBrush) null else brush
         repaintAsync()
     }
 
@@ -226,39 +220,64 @@ class MapViewModel(
     fun onZoneDrag(x: Float, y: Float) = addDragPoint(x, y)
 
     fun saveZones() {
-        val zoneType = selectedZoneType ?: return
-        val ids = pendingCellIds
-        if (ids.isEmpty()) return
+        if (pendingByCell.isEmpty()) return
+        val snapshot = pendingByCell.map { (cellId, pending) -> cellId to pending.brush }
         viewModelScope.launch(Dispatchers.IO) {
-            runCatching { zoneHexes(ids, zoneType) }
-                .onFailure { Log.e(TAG, "zoneHexes() failed", it) }
-            withContext(Dispatchers.Main) { clearPending() }
+            val zonesByType = snapshot
+                .mapNotNull { (cellId, brush) -> (brush as? PaintBrush.Zone)?.let { it.zoneType to cellId } }
+                .groupBy({ it.first }, { it.second })
+            val eraseIds = snapshot.filter { it.second is PaintBrush.Erase }.map { it.first }
+            runCatching {
+                zonesByType.forEach { (zoneType, cellIds) -> zoneEditor.zone(cellIds, zoneType) }
+                if (eraseIds.isNotEmpty()) zoneEditor.erase(eraseIds)
+            }.onFailure { Log.e(TAG, "saveZones() failed", it) }
+            withContext(Dispatchers.Main) {
+                clearPending()
+                selectedBrush = null
+            }
         }
-        selectZoneType(null)
     }
 
     fun cancelZones() {
         clearPending()
-        selectZoneType(null)
+        selectedBrush = null
     }
 
     private fun addDragPoint(x: Float, y: Float) {
-        dragGeoPoints.add(screenToGeo(x, y))
-        pendingJob?.cancel()
-        pendingJob = viewModelScope.launch {
-            val points = dragGeoPoints.map { ZoningCoordinate(it.latitude, it.longitude) }
-            val cells = withContext(Dispatchers.IO) { selectHexes(points) }
-            pendingCellIds = cells.map { it.id }
-            pendingHexPaths = withContext(Dispatchers.IO) { cells.map { hexToWorldPath(it) } }
-            pendingCount = cells.size
-            repaintAsync()
+        val brush = selectedBrush ?: return
+        val geo = screenToGeo(x, y)
+        viewModelScope.launch {
+            val hexes = withContext(Dispatchers.IO) {
+                zoneEditor.selectHexes(listOf(ZoningCoordinate(geo.latitude, geo.longitude)))
+                    .map { it.id to hexToWorldPath(it) }
+            }
+            var changed = false
+            hexes.forEach { (cellId, worldPath) ->
+                if (pendingByCell[cellId]?.brush != brush) {
+                    pendingByCell[cellId] = PendingHex(worldPath, brush)
+                    changed = true
+                }
+            }
+            if (changed) {
+                pendingCount = pendingByCell.size
+                rebuildPendingRenders()
+                repaintAsync()
+            }
+        }
+    }
+
+    private fun rebuildPendingRenders() {
+        pendingRenders = pendingByCell.values.map { pending ->
+            PendingHexRender(
+                worldPath = pending.worldPath,
+                zoneType = (pending.brush as? PaintBrush.Zone)?.zoneType,
+            )
         }
     }
 
     private fun clearPending() {
-        dragGeoPoints.clear()
-        pendingCellIds = emptyList()
-        pendingHexPaths = emptyList()
+        pendingByCell.clear()
+        pendingRenders = emptyList()
         pendingCount = 0
         repaintAsync()
     }
@@ -315,7 +334,7 @@ class MapViewModel(
         if (key == gridKey) return
         val b = viewportBoundsGeo() ?: return
         val cells = runCatching {
-            viewportHexes(
+            zoneEditor.viewportHexes(
                 south = b[0],
                 west = b[1],
                 north = b[2],
@@ -351,8 +370,7 @@ class MapViewModel(
             locations = locationsSnapshot,
             drawLocation = shouldDrawLocation,
             gridHexPaths = gridHexPaths,
-            pendingHexPaths = pendingHexPaths,
-            pendingZoneType = selectedZoneType,
+            pendingHexes = pendingRenders,
             claimedHexes = claimRenders,
         )
         useA = !useA

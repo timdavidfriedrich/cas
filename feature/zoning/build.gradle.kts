@@ -21,7 +21,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":feature:poi"))
+    implementation(project(":core"))
     implementation(project(":dsl-parser"))
 
     implementation(libs.androidx.core.ktx)

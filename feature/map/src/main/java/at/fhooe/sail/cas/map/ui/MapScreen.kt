@@ -8,25 +8,30 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
-import at.fhooe.sail.cas.map.ui.components.CloseFab
-import at.fhooe.sail.cas.map.ui.components.EditFab
+import at.fhooe.sail.cas.map.ui.components.EditModeFab
 import at.fhooe.sail.cas.map.ui.components.SaveCancelControls
 import at.fhooe.sail.cas.map.ui.components.ZoneTypeSelector
+
+private val EDIT_CONTROL_HEIGHT = 72.dp
 
 @Composable
 fun MapScreen(
     mapViewModel: MapViewModel,
     modifier: Modifier = Modifier,
 ) {
-    val drawing = mapViewModel.isEditMode && mapViewModel.selectedZoneType != null
+    val drawing = mapViewModel.isEditMode && mapViewModel.selectedBrush != null
 
     BoxWithConstraints(
         modifier = modifier,
@@ -62,41 +67,46 @@ fun MapScreen(
         }
 
         Box(modifier = Modifier.fillMaxSize()) {
-            if (mapViewModel.isEditMode) {
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (mapViewModel.pendingCount > 0) {
-                        SaveCancelControls(
-                            modifier = Modifier.align(Alignment.Start),
-                            onSave = { mapViewModel.saveZones() },
-                            onCancel = { mapViewModel.cancelZones() },
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.Bottom,
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (mapViewModel.isEditMode) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        ZoneTypeSelector(
-                            selected = mapViewModel.selectedZoneType,
-                            onSelect = { zone -> mapViewModel.selectZoneType(zone) },
-                        )
-                        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.BottomEnd) {
-                            CloseFab(onClick = { mapViewModel.exitEditMode() })
+                        if (mapViewModel.isEditMode && mapViewModel.pendingCount > 0) {
+                            SaveCancelControls(
+                                onSave = { mapViewModel.saveZones() },
+                                onCancel = { mapViewModel.cancelZones() },
+                            )
                         }
+                        ZoneTypeSelector(
+                            selected = mapViewModel.selectedBrush,
+                            onSelect = { brush -> mapViewModel.selectBrush(brush) },
+                            modifier = Modifier
+                                .height(EDIT_CONTROL_HEIGHT),
+                        )
                     }
+                } else {
+                    Spacer(modifier = Modifier.weight(1f))
                 }
-            } else {
-                EditFab(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(16.dp),
-                    onClick = { mapViewModel.enterEditMode() },
-                )
+                key("editModeFab") {
+                    EditModeFab(
+                        editMode = mapViewModel.isEditMode,
+                        onClick = {
+                            if (mapViewModel.isEditMode) mapViewModel.exitEditMode()
+                            else mapViewModel.enterEditMode()
+                        },
+                        modifier = Modifier.size(EDIT_CONTROL_HEIGHT),
+                    )
+                }
             }
         }
     }

@@ -1,7 +1,7 @@
 package at.fhooe.sail.cas.zoning.domain.extensions
 
-import at.fhooe.sail.cas.poi.domain.entities.Poi
-import at.fhooe.sail.cas.zoning.domain.entities.ZoningCoordinate
+import at.fhooe.sail.cas.core.domain.entities.Poi
+import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
 import mil.nga.proj.ProjectionConstants.EPSG_WEB_MERCATOR
 import mil.nga.proj.ProjectionConstants.EPSG_WORLD_GEODETIC_SYSTEM
 import mil.nga.proj.ProjectionFactory

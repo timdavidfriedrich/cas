@@ -1,4 +1,4 @@
-package at.fhooe.sail.cas.poi.domain.entities
+package at.fhooe.sail.cas.core.domain.entities
 
 import android.graphics.Bitmap
 import android.graphics.Canvas

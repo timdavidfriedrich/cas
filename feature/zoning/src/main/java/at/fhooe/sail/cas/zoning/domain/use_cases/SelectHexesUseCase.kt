@@ -1,8 +1,8 @@
 package at.fhooe.sail.cas.zoning.domain.use_cases
 
 import at.fhooe.sail.cas.zoning.domain.constants.H3_RESOLUTION
-import at.fhooe.sail.cas.zoning.domain.entities.HexCell
-import at.fhooe.sail.cas.zoning.domain.entities.ZoningCoordinate
+import at.fhooe.sail.cas.core.domain.entities.HexCell
+import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
 import at.fhooe.sail.cas.zoning.domain.extensions.toZoningCoordinate
 import com.uber.h3core.H3Core
 

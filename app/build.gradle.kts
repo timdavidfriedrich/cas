@@ -69,6 +69,7 @@ dependencies {
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
+    implementation(project(":core"))
     implementation(project(":feature:map"))
     implementation(project(":feature:poi"))
     implementation(project(":feature:context"))

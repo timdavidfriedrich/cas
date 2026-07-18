@@ -24,6 +24,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "CAS_Project"
 include(":app")
+include(":core")
 include(":dsl-parser")
 include(":feature:map")
 include(":feature:poi")

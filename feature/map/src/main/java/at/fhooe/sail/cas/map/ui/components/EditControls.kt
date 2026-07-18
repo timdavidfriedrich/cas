@@ -1,40 +1,56 @@
 package at.fhooe.sail.cas.map.ui.components
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import at.fhooe.sail.cas.core.ui.theme.CASProjectTheme
 import at.fhooe.sail.cas.map.R
 
 @Composable
-fun EditFab(
+fun EditModeFab(
+    editMode: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
 ) {
-    FloatingActionButton(
-        modifier = modifier.padding(4.dp),
-        onClick = onClick,
+    val cornerPercent by animateIntAsState(
+        targetValue = if (editMode) 50 else 28,
+        label = "editModeFabCorner",
+    )
+    Box(
+        modifier = modifier
+            .shadow(
+                elevation = 4.dp,
+                shape = RoundedCornerShape(percent = cornerPercent),
+            )
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
-        Icon(painter = painterResource(R.drawable.ic_edit), contentDescription = "Edit zones")
-    }
-}
-
-@Composable
-fun CloseFab(
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit = {},
-) {
-    FloatingActionButton(
-        modifier = modifier.padding(4.dp),
-        onClick = onClick,
-    ) {
-        Icon(painter = painterResource(R.drawable.ic_close), contentDescription = "Close editor")
+        Crossfade(targetState = editMode, label = "editModeFabIcon") { isEditMode ->
+            Icon(
+                painter = painterResource(if (isEditMode) R.drawable.ic_close else R.drawable.ic_edit),
+                contentDescription = if (isEditMode) "Close editor" else "Edit zones",
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+        }
     }
 }
 
@@ -60,5 +76,29 @@ fun SaveCancelControls(
         ) {
             Icon(painter = painterResource(R.drawable.ic_check), contentDescription = "Save")
         }
+    }
+}
+
+@Preview
+@Composable
+private fun EditModeFabNormalPreview() {
+    CASProjectTheme {
+        EditModeFab(editMode = false, modifier = Modifier.size(72.dp))
+    }
+}
+
+@Preview
+@Composable
+private fun EditModeFabEditPreview() {
+    CASProjectTheme {
+        EditModeFab(editMode = true, modifier = Modifier.size(72.dp))
+    }
+}
+
+@Preview
+@Composable
+private fun SaveCancelControlsPreview() {
+    CASProjectTheme {
+        SaveCancelControls()
     }
 }

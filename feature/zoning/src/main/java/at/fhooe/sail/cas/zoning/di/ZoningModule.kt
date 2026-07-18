@@ -1,10 +1,13 @@
 package at.fhooe.sail.cas.zoning.di
 
+import at.fhooe.sail.cas.core.domain.controllers.ZoneController
+import at.fhooe.sail.cas.core.domain.editors.ZoneEditor
+import at.fhooe.sail.cas.core.domain.repositories.ZoneRepository
 import at.fhooe.sail.cas.zoning.data.controllers.ZoneControllerImpl
 import at.fhooe.sail.cas.zoning.data.data_sources.ZoneValueRulesDataSource
+import at.fhooe.sail.cas.zoning.data.editors.ZoneEditorImpl
 import at.fhooe.sail.cas.zoning.data.repositories.ZoneRepositoryImpl
-import at.fhooe.sail.cas.zoning.domain.controllers.ZoneController
-import at.fhooe.sail.cas.zoning.domain.repositories.ZoneRepository
+import at.fhooe.sail.cas.zoning.domain.use_cases.EraseHexesUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.LoadClaimsUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.ScoreZoneUseCase
 import at.fhooe.sail.cas.zoning.domain.use_cases.SelectHexesUseCase
@@ -44,6 +47,21 @@ val zoningModule = module {
             h3 = get(),
             zoneRepository = get(),
             zoneController = get(),
+        )
+    }
+    single {
+        EraseHexesUseCase(
+            zoneRepository = get(),
+            zoneController = get(),
+        )
+    }
+    single<ZoneEditor> {
+        ZoneEditorImpl(
+            selectHexesUseCase = get(),
+            zoneHexesUseCase = get(),
+            eraseHexesUseCase = get(),
+            viewportHexesUseCase = get(),
+            loadClaimsUseCase = get(),
         )
     }
 }

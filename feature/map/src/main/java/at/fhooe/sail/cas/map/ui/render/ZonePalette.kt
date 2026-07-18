@@ -1,7 +1,7 @@
 package at.fhooe.sail.cas.map.ui.render
 
 import androidx.compose.ui.graphics.Color
-import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
+import at.fhooe.sail.cas.core.domain.entities.ZoneType
 
 object ZonePalette {
 

@@ -2,13 +2,16 @@ package at.fhooe.sail.cas.map.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,66 +19,113 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import at.fhooe.sail.cas.core.domain.entities.ZoneType
+import at.fhooe.sail.cas.core.ui.theme.CASProjectTheme
+import at.fhooe.sail.cas.map.ui.PaintBrush
 import at.fhooe.sail.cas.map.ui.render.ZonePalette
-import at.fhooe.sail.cas.ui.theme.CASProjectTheme
-import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
 import kotlin.math.cos
 import kotlin.math.sin
 import androidx.compose.foundation.Canvas as DrawCanvas
 
 @Composable
 fun ZoneTypeSelector(
-    selected: ZoneType?,
+    selected: PaintBrush?,
     modifier: Modifier = Modifier,
-    onSelect: (ZoneType) -> Unit = {},
+    onSelect: (PaintBrush) -> Unit = {},
 ) {
-    Row(
+    val scrollState = rememberScrollState()
+    val fadeColor = MaterialTheme.colorScheme.surface
+
+    Box(
         modifier = modifier
-            .background(
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
-                shape = RoundedCornerShape(96.dp),
-            )
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+            .clip(RoundedCornerShape(96.dp))
+            .background(fadeColor)
+            .drawWithContent {
+                drawContent()
+                val fadeWidth = 64.dp.toPx()
+                if (scrollState.value > 0) {
+                    drawRect(
+                        brush = Brush.horizontalGradient(
+                            colors = listOf(fadeColor, Color.Transparent),
+                            startX = 0f,
+                            endX = fadeWidth,
+                        ),
+                        size = Size(fadeWidth, size.height),
+                    )
+                }
+                if (scrollState.value < scrollState.maxValue) {
+                    drawRect(
+                        brush = Brush.horizontalGradient(
+                            colors = listOf(Color.Transparent, fadeColor),
+                            startX = size.width - fadeWidth,
+                            endX = size.width,
+                        ),
+                        topLeft = Offset(size.width - fadeWidth, 0f),
+                        size = Size(fadeWidth, size.height),
+                    )
+                }
+            },
+        contentAlignment = Alignment.CenterStart,
     ) {
-        ZoneType.entries.forEach { zoneType ->
-            ZoneTypeChip(
-                zoneType = zoneType,
-                isSelected = zoneType == selected,
-                onClick = { onSelect(zoneType) },
+        Row(
+            modifier = Modifier
+                .horizontalScroll(scrollState)
+                .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            PaintChip(
+                fillColor = Color.White,
+                label = "Delete",
+                isSelected = selected == PaintBrush.Erase,
+                onClick = { onSelect(PaintBrush.Erase) },
             )
+            ZoneType.entries.forEach { zoneType ->
+                PaintChip(
+                    fillColor = ZonePalette.color(zoneType),
+                    label = zoneType.dslToken,
+                    isSelected = selected == PaintBrush.Zone(zoneType),
+                    onClick = { onSelect(PaintBrush.Zone(zoneType)) },
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun ZoneTypeChip(
-    zoneType: ZoneType,
+private fun PaintChip(
+    fillColor: Color,
+    label: String,
     isSelected: Boolean,
     onClick: () -> Unit,
 ) {
-    val fillColor = ZonePalette.color(zoneType)
     val ringColor =
         if (isSelected) MaterialTheme.colorScheme.onSurface else Color.Black.copy(alpha = 0.3f)
-    val ringWidth = if (isSelected) 10f else 2f
-    val labelColor =
-        if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+    val ringWidth = if (isSelected) 6f else 4f
 
     Column(
         modifier = Modifier
             .clip(
                 shape = RoundedCornerShape(64.dp),
             )
+            .background(
+                color = if (isSelected) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
+            )
             .clickable(onClick = onClick)
-            .padding(horizontal = 32.dp, vertical = 16.dp),
+            .padding(horizontal = 20.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        DrawCanvas(modifier = Modifier.size(44.dp)) {
+        DrawCanvas(modifier = Modifier.size(24.dp)) {
             val hex = hexagonPath(size.width / 2f, size.height / 2f, size.minDimension / 2f)
             drawPath(hex, color = fillColor)
             drawPath(
@@ -86,11 +136,12 @@ private fun ZoneTypeChip(
                 ),
             )
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         Text(
-            text = zoneType.dslToken,
-            style = MaterialTheme.typography.labelMedium,
-            color = labelColor,
+            text = label,
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+            ),
         )
     }
 }
@@ -108,10 +159,10 @@ private fun hexagonPath(centerX: Float, centerY: Float, radius: Float): Path {
 }
 
 
-@Preview(widthDp = 600)
+@Preview(widthDp = 310)
 @Composable
-fun ZoneTypeSelectorPreview() {
+private fun ZoneTypeSelectorPreview() {
     CASProjectTheme {
-        ZoneTypeSelector(ZoneType.RESIDENTIAL)
+        ZoneTypeSelector(PaintBrush.Zone(ZoneType.RESIDENTIAL))
     }
 }

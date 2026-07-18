@@ -5,10 +5,10 @@ import at.fhooe.sail.android.dsl_parser.MinCasGrammarParserWrapper
 import at.fhooe.sail.android.dsl_parser.tree.TreeNode
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextNearbyCategories
 import at.fhooe.sail.android.dsl_parser.tree.context.ContextZoneType
-import at.fhooe.sail.cas.poi.domain.repositories.PoiRepository
+import at.fhooe.sail.cas.core.domain.repositories.PoiRepository
 import at.fhooe.sail.cas.zoning.data.data_sources.ZoneValueRulesDataSource
 import at.fhooe.sail.cas.zoning.domain.constants.H3_RESOLUTION
-import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
+import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import at.fhooe.sail.cas.zoning.domain.extensions.toZoningCoordinate
 import com.uber.h3core.H3Core
 

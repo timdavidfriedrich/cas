@@ -2,13 +2,9 @@ package at.fhooe.sail.cas.map.ui.render
 
 import android.graphics.Color
 import android.graphics.Paint
-import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
+import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import kotlin.math.max
 import kotlin.math.min
-
-private const val PENDING_FALLBACK_RED = 33
-private const val PENDING_FALLBACK_GREEN = 150
-private const val PENDING_FALLBACK_BLUE = 243
 
 class ZonePresentationSchema {
 
@@ -20,18 +16,20 @@ class ZonePresentationSchema {
 
     fun pendingFillPaint(zoneType: ZoneType?): Paint {
         val (red, green, blue) = pendingRgb(zoneType)
+        val alpha = if (zoneType == null) 150 else 70
         return Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
-            color = Color.argb(70, red, green, blue)
+            color = Color.argb(alpha, red, green, blue)
         }
     }
 
     fun pendingStrokePaint(zoneType: ZoneType?): Paint {
         val (red, green, blue) = pendingRgb(zoneType)
+        val alpha = if (zoneType == null) 235 else 150
         return Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 12f
-            color = Color.argb(150, red, green, blue)
+            color = Color.argb(alpha, red, green, blue)
         }
     }
 
@@ -53,8 +51,7 @@ class ZonePresentationSchema {
     }
 
     private fun pendingRgb(zoneType: ZoneType?): Triple<Int, Int, Int> =
-        zoneType?.let { ZonePalette.rgb(it) }
-            ?: Triple(PENDING_FALLBACK_RED, PENDING_FALLBACK_GREEN, PENDING_FALLBACK_BLUE)
+        zoneType?.let { ZonePalette.rgb(it) } ?: Triple(255, 255, 255)
 
     private fun valueToAlpha(value: Int): Int {
         val clamped = min(100, max(0, value))

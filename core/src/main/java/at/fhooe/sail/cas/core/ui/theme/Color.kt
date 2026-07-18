@@ -1,4 +1,4 @@
-package at.fhooe.sail.cas.ui.theme
+package at.fhooe.sail.cas.core.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

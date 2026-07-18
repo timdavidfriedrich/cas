@@ -3,11 +3,11 @@ package at.fhooe.sail.cas.zoning.domain.use_cases
 import android.util.Log
 import at.fhooe.sail.android.dsl_parser.MinCasGrammarParserWrapper
 import at.fhooe.sail.android.dsl_parser.tree.command.ZoneCommand
-import at.fhooe.sail.cas.zoning.domain.controllers.ZoneController
-import at.fhooe.sail.cas.zoning.domain.entities.HexCell
-import at.fhooe.sail.cas.zoning.domain.entities.ZoneType
+import at.fhooe.sail.cas.core.domain.controllers.ZoneController
+import at.fhooe.sail.cas.core.domain.entities.HexCell
+import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import at.fhooe.sail.cas.zoning.domain.extensions.toZoningCoordinate
-import at.fhooe.sail.cas.zoning.domain.repositories.ZoneRepository
+import at.fhooe.sail.cas.core.domain.repositories.ZoneRepository
 import com.uber.h3core.H3Core
 
 

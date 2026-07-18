@@ -17,7 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import at.fhooe.sail.cas.data.services.MainServiceConnection
 import at.fhooe.sail.cas.ui.permission.PermissionWrapper
 import at.fhooe.sail.cas.ui.MainScaffold
-import at.fhooe.sail.cas.ui.theme.CASProjectTheme
+import at.fhooe.sail.cas.core.ui.theme.CASProjectTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

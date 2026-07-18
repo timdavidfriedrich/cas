@@ -25,9 +25,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":app"))
-    implementation(project(":feature:poi"))
-    implementation(project(":feature:zoning"))
+    implementation(project(":core"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)

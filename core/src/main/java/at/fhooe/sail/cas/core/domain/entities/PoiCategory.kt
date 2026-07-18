@@ -1,5 +1,4 @@
-package at.fhooe.sail.cas.poi.domain.entities
-
+package at.fhooe.sail.cas.core.domain.entities
 
 enum class PoiCategory(val dslToken: String) {
     PARKING("Parking"),
