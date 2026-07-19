@@ -13,12 +13,44 @@ import at.fhooe.sail.cas.map.domain.entities.GeoFeature
 import at.fhooe.sail.cas.map.domain.entities.MapLocation
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sin
 
 private const val LOCATION_RADIUS = 12f
 private const val FLAG_RADIUS = 22f
 private const val FLAG_SPACING = 54f
 
+private const val POI_COLLISION_DISTANCE = 48f
+private const val POI_FAN_MIN_RADIUS = 46f
+private const val POI_FAN_SPACING = 46f
+private const val POI_CLUSTER_CAP = 4
+private const val POI_ANCHOR_DOT_RADIUS = 5f
+private const val POI_STEM_WIDTH = 2.5f
+private const val POI_BADGE_RADIUS = 22f
+
 private enum class LandFlag { WATER, FOREST, ROAD }
+
+private class PoiPlacement(
+    val icon: Bitmap,
+    val left: Float,
+    val top: Float,
+    val originX: Float,
+    val originY: Float,
+    val tipX: Float,
+    val tipY: Float,
+    val stem: Boolean,
+)
+
+private class PoiBadge(
+    val x: Float,
+    val y: Float,
+    val count: Int,
+    val originX: Float,
+    val originY: Float,
+)
 
 class MapRenderer(
     private val presentationSchema: PresentationSchema,
@@ -33,6 +65,25 @@ class MapRenderer(
     private val waterFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(30, 136, 229) }
     private val forestFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(56, 142, 60) }
     private val roadFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(97, 97, 97) }
+
+    private val poiStemPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = POI_STEM_WIDTH
+        color = Color.rgb(97, 97, 97)
+    }
+    private val poiAnchorPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(97, 97, 97) }
+    private val poiBadgeFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+    private val poiBadgeStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 2f
+        color = Color.BLACK
+    }
+    private val poiBadgeTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.BLACK
+        textAlign = Paint.Align.CENTER
+        textSize = 26f
+        isFakeBoldText = true
+    }
 
     suspend fun draw(
         target: Bitmap,
@@ -103,16 +154,32 @@ class MapRenderer(
             }
 
             if (lens == MapLens.POI) {
-                pois.forEach { poi ->
+                val (placements, badges) = layoutPois(pois, matrix)
+                placements.forEach { placement ->
+                    if (placement.stem) {
+                        drawLine(placement.originX, placement.originY, placement.tipX, placement.tipY, poiStemPaint)
+                    }
+                }
+                badges.forEach { badge ->
+                    drawLine(badge.originX, badge.originY, badge.x, badge.y, poiStemPaint)
+                }
+                placements.forEach { placement ->
+                    if (placement.stem) {
+                        drawCircle(placement.originX, placement.originY, POI_ANCHOR_DOT_RADIUS, poiAnchorPaint)
+                    }
+                }
+                badges.forEach { badge ->
+                    drawCircle(badge.originX, badge.originY, POI_ANCHOR_DOT_RADIUS, poiAnchorPaint)
+                }
+                placements.forEach { placement ->
                     if (!currentCoroutineContext().isActive) return null
-                    val point = FloatArray(2)
-                    matrix.mapPoints(point, floatArrayOf(poi.x, poi.y))
-                    drawBitmap(
-                        poi.icon,
-                        point[0] - poi.icon.width / 2f,
-                        point[1] - poi.icon.height,
-                        null,
-                    )
+                    drawBitmap(placement.icon, placement.left, placement.top, null)
+                }
+                badges.forEach { badge ->
+                    drawCircle(badge.x, badge.y, POI_BADGE_RADIUS, poiBadgeFillPaint)
+                    drawCircle(badge.x, badge.y, POI_BADGE_RADIUS, poiBadgeStrokePaint)
+                    val baseline = badge.y - (poiBadgeTextPaint.descent() + poiBadgeTextPaint.ascent()) / 2f
+                    drawText("+${badge.count}", badge.x, baseline, poiBadgeTextPaint)
                 }
             }
 
@@ -148,6 +215,109 @@ class MapRenderer(
 
         }
         return target
+    }
+
+    private fun layoutPois(pois: List<Poi>, matrix: Matrix): Pair<List<PoiPlacement>, List<PoiBadge>> {
+        if (pois.isEmpty()) return emptyList<PoiPlacement>() to emptyList()
+
+        val screenX = FloatArray(pois.size)
+        val screenY = FloatArray(pois.size)
+        val point = FloatArray(2)
+        pois.forEachIndexed { index, poi ->
+            point[0] = poi.x
+            point[1] = poi.y
+            matrix.mapPoints(point)
+            screenX[index] = point[0]
+            screenY[index] = point[1]
+        }
+
+        val parent = IntArray(pois.size) { it }
+        fun find(node: Int): Int {
+            var root = node
+            while (parent[root] != root) root = parent[root]
+            var current = node
+            while (parent[current] != root) {
+                val next = parent[current]
+                parent[current] = root
+                current = next
+            }
+            return root
+        }
+        for (i in pois.indices) {
+            for (j in i + 1 until pois.size) {
+                val dx = screenX[i] - screenX[j]
+                val dy = screenY[i] - screenY[j]
+                if (dx * dx + dy * dy < POI_COLLISION_DISTANCE * POI_COLLISION_DISTANCE) {
+                    parent[find(i)] = find(j)
+                }
+            }
+        }
+
+        val placements = mutableListOf<PoiPlacement>()
+        val badges = mutableListOf<PoiBadge>()
+        pois.indices.groupBy { find(it) }.values.forEach { group ->
+            if (group.size == 1) {
+                val index = group.first()
+                val icon = pois[index].icon
+                placements.add(
+                    PoiPlacement(
+                        icon = icon,
+                        left = screenX[index] - icon.width / 2f,
+                        top = screenY[index] - icon.height,
+                        originX = 0f,
+                        originY = 0f,
+                        tipX = 0f,
+                        tipY = 0f,
+                        stem = false,
+                    )
+                )
+                return@forEach
+            }
+
+            val ordered = group.sortedWith(compareBy({ pois[it].category.ordinal }, { pois[it].id }))
+            val centroidX = group.sumOf { screenX[it].toDouble() }.toFloat() / group.size
+            val centroidY = group.sumOf { screenY[it].toDouble() }.toFloat() / group.size
+            val shown = min(ordered.size, POI_CLUSTER_CAP)
+            val hasBadge = ordered.size > POI_CLUSTER_CAP
+            val slots = shown + if (hasBadge) 1 else 0
+            val radius = max(POI_FAN_MIN_RADIUS, slots * POI_FAN_SPACING / (2f * PI.toFloat()))
+            val step = 2f * PI.toFloat() / slots
+            val start = -PI.toFloat() / 2f
+
+            for (slot in 0 until shown) {
+                val angle = start + slot * step
+                val slotX = centroidX + radius * cos(angle)
+                val slotY = centroidY + radius * sin(angle)
+                val icon = pois[ordered[slot]].icon
+                placements.add(
+                    PoiPlacement(
+                        icon = icon,
+                        left = slotX - icon.width / 2f,
+                        top = slotY - icon.height / 2f,
+                        originX = centroidX,
+                        originY = centroidY,
+                        tipX = slotX,
+                        tipY = slotY + icon.height / 2f,
+                        stem = true,
+                    )
+                )
+            }
+
+            if (hasBadge) {
+                val angle = start + shown * step
+                badges.add(
+                    PoiBadge(
+                        x = centroidX + radius * cos(angle),
+                        y = centroidY + radius * sin(angle),
+                        count = ordered.size - shown,
+                        originX = centroidX,
+                        originY = centroidY,
+                    )
+                )
+            }
+        }
+
+        return placements to badges
     }
 
     private fun drawLandFlag(canvas: Canvas, x: Float, y: Float, flag: LandFlag) {
