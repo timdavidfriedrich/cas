@@ -11,7 +11,7 @@ import at.fhooe.sail.cas.core.domain.entities.CityStats
 import at.fhooe.sail.cas.core.domain.entities.HexCell
 import at.fhooe.sail.cas.core.domain.entities.HexClaim
 import at.fhooe.sail.cas.core.domain.entities.Poi
-import at.fhooe.sail.cas.core.domain.entities.QuotaProgress
+import at.fhooe.sail.cas.core.domain.entities.Progression
 import at.fhooe.sail.cas.core.domain.entities.ScoreBreakdown
 import at.fhooe.sail.cas.core.domain.entities.ScoreLine
 import at.fhooe.sail.cas.core.domain.entities.ZoneSummary
@@ -31,6 +31,9 @@ private const val REFERENCE_SCORE = 60
 
 private const val KIND_TERRAIN = "TERRAIN"
 private const val KIND_ROAD = "ROAD"
+private const val KIND_CATCHMENT = "CATCHMENT"
+
+private const val CATCHMENT_RINGS = 2
 
 private const val NATURAL_THRESHOLD = 0.5f
 private const val MAX_TERRAIN_PENALTY = 8f
@@ -39,12 +42,6 @@ private const val WATERFRONT_NEIGHBOUR_MIN = 0.5f
 private const val WATERFRONT_BONUS = 5
 private const val ROAD_WEIGHT = 5f
 
-private val QUOTA_TARGETS = mapOf(
-    ZoneType.RESIDENTIAL to 30,
-    ZoneType.CORPORATE to 15,
-    ZoneType.EDUCATIONAL to 5,
-)
-
 private val KIND_LABELS = linkedMapOf(
     ScoreContribution.KIND_BASE to "Base value",
     ScoreContribution.KIND_ANCHOR to "POI anchors",
@@ -52,6 +49,7 @@ private val KIND_LABELS = linkedMapOf(
     ScoreContribution.KIND_SPRAWL to "Sprawl",
     KIND_TERRAIN to "Land",
     KIND_ROAD to "Roads",
+    KIND_CATCHMENT to "Nearby anchors",
 )
 
 data class CityScoreResult(
@@ -176,7 +174,51 @@ class CityScoringEngine(
         }
 
         val zonedCells = assignZoneIds(scoredCells, previousZoneIds)
-        return CityScoreResult(scoredCells = zonedCells, stats = computeStats(zonedCells))
+        val servedCells = applyCatchment(zonedCells)
+        return CityScoreResult(scoredCells = servedCells, stats = computeStats(servedCells))
+    }
+
+    private fun applyCatchment(cells: List<HexCell>): List<HexCell> {
+        if (cells.isEmpty()) return cells
+
+        val indexById = cells.associate { it.id to h3.stringToH3(it.id) }
+        val idByIndex = indexById.entries.associate { (id, index) -> index to id }
+        val zoneIdById = cells.associate { it.id to it.zoneId }
+
+        val bonusById = HashMap<String, Int>()
+        cells.forEach { anchor ->
+            val anchorZoneId = anchor.zoneId ?: return@forEach
+            val isAnchor = anchor.breakdown?.lines?.any {
+                it.kind == ScoreContribution.KIND_ANCHOR && it.points > 0
+            } == true
+            if (!isAnchor) return@forEach
+
+            val rings = h3.gridDiskDistances(indexById.getValue(anchor.id), CATCHMENT_RINGS)
+            for (ring in 1..CATCHMENT_RINGS) {
+                val bonus = catchmentBonus(ring)
+                if (bonus == 0) continue
+                rings.getOrNull(ring)?.forEach { neighbourIndex ->
+                    val neighbourId = idByIndex[neighbourIndex] ?: return@forEach
+                    if (zoneIdById[neighbourId] == anchorZoneId) {
+                        bonusById[neighbourId] = maxOf(bonusById[neighbourId] ?: 0, bonus)
+                    }
+                }
+            }
+        }
+
+        if (bonusById.isEmpty()) return cells
+        return cells.map { cell ->
+            val bonus = bonusById[cell.id] ?: return@map cell
+            val newTotal = cell.value + bonus
+            val lines = cell.breakdown?.lines.orEmpty() + ScoreLine(KIND_CATCHMENT, "Nearby anchor", bonus)
+            cell.copy(value = newTotal, breakdown = ScoreBreakdown(total = newTotal, lines = lines))
+        }
+    }
+
+    private fun catchmentBonus(ring: Int): Int = when (ring) {
+        1 -> 15
+        2 -> 7
+        else -> 0
     }
 
     private fun assignZoneIds(
@@ -292,13 +334,6 @@ class CityScoringEngine(
     private fun computeStats(scoredCells: List<HexCell>): CityStats {
         val totalScore = scoredCells.sumOf { it.value }
 
-        val quotas = QUOTA_TARGETS.mapValues { (zoneType, target) ->
-            QuotaProgress(
-                current = scoredCells.count { it.zoneType == zoneType },
-                target = target,
-            )
-        }
-
         val averageEfficiency = if (scoredCells.isEmpty()) {
             0
         } else {
@@ -306,27 +341,14 @@ class CityScoringEngine(
             (averageScore / REFERENCE_SCORE * 100).toInt().coerceIn(0, 100)
         }
 
-        val zones = buildZoneSummaries(scoredCells)
-
-        val cityTips = QUOTA_TARGETS.entries
-            .sortedBy { it.key.ordinal }
-            .mapNotNull { (zoneType, target) ->
-                val current = quotas[zoneType]?.current ?: 0
-                if (current < target) {
-                    "Need ${target - current} more ${zoneType.dslToken} hexes to meet the quota."
-                } else {
-                    null
-                }
-            }
-
         return CityStats(
             totalScore = totalScore,
             highestScore = 0,
-            quotas = quotas,
             averageEfficiency = averageEfficiency,
-            zones = zones,
-            cityTips = cityTips,
+            zones = buildZoneSummaries(scoredCells),
+            cityTips = emptyList(),
             vitality = vitalityCalculator.compute(scoredCells),
+            progression = Progression.EMPTY,
         )
     }
 

@@ -82,7 +82,7 @@ fun DashboardScreen(
     ) {
         item { ScoreHeaderCard(cityStats) }
         item { AroundTheClockCard(cityStats.vitality) }
-        item { QuotasCard(cityStats) }
+        item { GrowthCard(cityStats) }
 
         val warnings = cityStats.zones.flatMap { zone -> zone.warnings.map { zone.zoneId to it } }
         val zoneTips = cityStats.zones.flatMap { zone -> zone.tips.map { zone.zoneId to it } }
@@ -363,7 +363,8 @@ private fun hourLabel(hour: Int): String {
 }
 
 @Composable
-private fun QuotasCard(cityStats: CityStats) {
+private fun GrowthCard(cityStats: CityStats) {
+    val progression = cityStats.progression
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
@@ -377,54 +378,103 @@ private fun QuotasCard(cityStats: CityStats) {
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text(
-                text = "Zone quotas",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            ZoneType.entries.forEach { zoneType ->
-                val quota = cityStats.quotas[zoneType]
-                val current = quota?.current ?: 0
-                val target = quota?.target ?: 0
-                val reached = current >= target
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "Growth",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                 ) {
-                    ZoneIconBadge(zoneType = zoneType)
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(
-                                text = zoneType.dslToken,
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                text = "$current / $target",
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = if (reached) zoneColor(zoneType) else MaterialTheme.colorScheme.onSurface,
-                            )
-                        }
-                        LinearProgressIndicator(
-                            progress = { if (target > 0) (current.toFloat() / target).coerceIn(0f, 1f) else 0f },
-                            color = zoneColor(zoneType),
-                            trackColor = zoneColor(zoneType).copy(alpha = 0.20f),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(CircleShape),
-                        )
-                    }
+                    Text(
+                        text = "Tier ${progression.tier}",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                    )
                 }
             }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text("Zoning allowance", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        text = "${progression.zonedCount} / ${progression.allowanceCap}",
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                LinearProgressIndicator(
+                    progress = {
+                        if (progression.allowanceCap > 0) {
+                            (progression.zonedCount.toFloat() / progression.allowanceCap).coerceIn(0f, 1f)
+                        } else 0f
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(8.dp)
+                        .clip(CircleShape),
+                )
+            }
+
+            val next = progression.nextRequirement
+            if (next != null) {
+                HorizontalDivider()
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Next tier unlocks ${next.allowanceCap} allowance",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    RequirementRow("Total score", cityStats.totalScore, next.scoreThreshold, "")
+                    RequirementRow("Daily vitality", cityStats.vitality.dailyVitalityPercent, next.vitalityThreshold, "%")
+                }
+            } else {
+                Text(
+                    text = "Max tier reached",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RequirementRow(label: String, current: Int, target: Int, suffix: String) {
+    val met = current >= target
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyMedium)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "$current$suffix / $target$suffix",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Bold,
+                color = if (met) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            )
+            Box(
+                modifier = Modifier
+                    .size(10.dp)
+                    .clip(CircleShape)
+                    .background(if (met) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+            )
         }
     }
 }
@@ -663,24 +713,6 @@ private fun ZoneTile(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ZoneIconBadge(zoneType: ZoneType) {
-    Box(
-        modifier = Modifier
-            .size(40.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(zoneColor(zoneType).copy(alpha = 0.15f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            painter = painterResource(zoneIcon(zoneType)),
-            contentDescription = null,
-            tint = zoneColor(zoneType),
-            modifier = Modifier.size(22.dp),
-        )
     }
 }
 

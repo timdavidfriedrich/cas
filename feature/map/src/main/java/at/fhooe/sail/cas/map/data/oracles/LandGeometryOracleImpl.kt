@@ -4,8 +4,6 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Region
-import android.os.SystemClock
-import android.util.Log
 import at.fhooe.sail.cas.core.domain.repositories.LandGeometryOracle
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
 import at.fhooe.sail.cas.map.domain.repositories.GeoFeatureRepository
@@ -30,14 +28,12 @@ class LandGeometryOracleImpl(
     private val roadNearRegion: Region by lazy { roadRegion(ROAD_NEAR_WIDTH) }
 
     override fun prepare() {
-        val start = SystemClock.elapsedRealtime()
         runCatching {
             waterRegion
             forestRegion
             roadOnRegion
             roadNearRegion
         }
-        Log.i("LandGeometryOracle", "prepare() took ${SystemClock.elapsedRealtime() - start} ms")
     }
 
     override fun isWater(x: Float, y: Float): Boolean = waterRegion.contains(x.toInt(), y.toInt())

@@ -40,6 +40,7 @@ val zoningModule = module {
             zoneRepository = get(),
             poiRepository = get(),
             highScoreRepository = get(),
+            progressionRepository = get(),
             zoneController = get(),
             cityStatsController = get(),
         )
@@ -50,6 +51,7 @@ val zoningModule = module {
     single {
         ZoneHexesUseCase(
             zoneRepository = get(),
+            progressionRepository = get(),
             recomputeCity = get(),
         )
     }
