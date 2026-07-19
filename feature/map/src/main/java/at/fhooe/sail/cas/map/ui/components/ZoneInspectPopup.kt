@@ -26,14 +26,15 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
-import at.fhooe.sail.cas.core.domain.entities.HexCell
-import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
+import at.fhooe.sail.cas.core.domain.entities.ScoreLine
+import at.fhooe.sail.cas.core.domain.entities.ZoneSummary
+import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import at.fhooe.sail.cas.core.ui.theme.CASProjectTheme
 import at.fhooe.sail.cas.map.ui.render.ZonePalette
 
 @Composable
-fun HexInspectPopup(
-    hexCell: HexCell,
+fun ZoneInspectPopup(
+    zone: ZoneSummary,
     anchor: IntOffset,
     onDismiss: () -> Unit,
 ) {
@@ -42,50 +43,55 @@ fun HexInspectPopup(
         onDismissRequest = onDismiss,
     ) {
         Surface(
-            shadowElevation = 6.dp,
+            shadowElevation = 8.dp,
             tonalElevation = 2.dp,
             shape = MaterialTheme.shapes.medium,
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(
-                width = 3.dp,
-                color = hexCell.zoneType?.let { ZonePalette.color(it) }
-                    ?: MaterialTheme.colorScheme.outline,
+                width = 2.dp,
+                color = ZonePalette.color(zone.zoneType),
             ),
         ) {
             Column(
                 modifier = Modifier
                     .width(220.dp)
-                    .padding(12.dp),
+                    .padding(8.dp),
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            color = hexCell.zoneType?.let { ZonePalette.color(it) }
-                                ?: MaterialTheme.colorScheme.surface,
+                            color = ZonePalette.color(zone.zoneType),
                             shape = RoundedCornerShape(8.dp)
                         )
                         .padding(all = 8.dp),
                 ) {
                     Text(
-                        text = hexCell.zoneType.toString(),
+                        text = zone.zoneType.toString(),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimary,
                         fontWeight = FontWeight.Bold,
                     )
                     Spacer(Modifier.weight(1f))
                     Text(
-                        text = hexCell.zoneId ?: hexCell.zoneType?.dslToken ?: "Zone",
+                        text = zone.zoneId,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onPrimary,
                         fontWeight = FontWeight.Bold,
                     )
                 }
-                Spacer(Modifier.height(8.dp))
-                hexCell.breakdown?.lines.orEmpty().forEach { line ->
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = if (zone.hexCount == 1) "1 hex" else "${zone.hexCount} hexes",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                )
+                Spacer(Modifier.height(4.dp))
+                zone.breakdown.forEach { line ->
                     Row(
                         modifier = Modifier
-                            .width(196.dp)
+                            .fillMaxWidth()
                             .padding(horizontal = 8.dp, vertical = 2.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
@@ -110,7 +116,7 @@ fun HexInspectPopup(
                     )
                     Spacer(Modifier.weight(1f))
                     Text(
-                        text = hexCell.value.toString(),
+                        text = zone.totalScore.toString(),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                     )
@@ -139,15 +145,22 @@ private fun anchoredAbove(anchor: IntOffset): PopupPositionProvider =
 
 @Preview
 @Composable
-fun HexInspectPopupPreview() {
+fun ZoneInspectPopupPreview() {
     CASProjectTheme {
-        HexInspectPopup(
-            hexCell = HexCell(
-                id = "R-42",
-                boundary = listOf(
-                    ZoningCoordinate(42.0, 42.0),
-                    ZoningCoordinate(42.0, 42.0),
+        ZoneInspectPopup(
+            zone = ZoneSummary(
+                zoneId = "R-42",
+                zoneType = ZoneType.RESIDENTIAL,
+                hexCount = 7,
+                totalScore = 420,
+                breakdown = listOf(
+                    ScoreLine("BASE", "Base value", 210),
+                    ScoreLine("ANCHOR", "POI anchors", 90),
+                    ScoreLine("SPRAWL", "Sprawl", -30),
                 ),
+                tips = emptyList(),
+                warnings = emptyList(),
+                centerCellId = "R-42",
             ),
             anchor = IntOffset(x = 42, y = 42),
             onDismiss = {},

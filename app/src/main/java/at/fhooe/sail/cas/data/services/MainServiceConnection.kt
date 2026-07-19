@@ -28,7 +28,6 @@ object MainServiceConnection {
     fun bind(context: Application) {
         appContext = context
         val intent = Intent(context, MainServiceImpl::class.java)
-        context.startForegroundService(intent)
         context.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE)
     }
 

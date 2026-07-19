@@ -26,10 +26,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import at.fhooe.sail.cas.core.domain.scoring.ScoringConstants
 
 private val ResidentialColor = Color(76, 175, 80)
 private val CorporateColor = Color(33, 150, 243)
 private val EducationalColor = Color(255, 152, 0)
+
+private val RoadColor = Color(97, 97, 97)
+private val SprawlColor = Color(229, 57, 53)
 
 private data class ScoringRule(
     val badge: String,
@@ -42,33 +46,50 @@ private data class ZoneInfo(
     val name: String,
     val color: Color,
     val anchors: String,
-    val quota: Int,
 )
 
 private val scoringRules = listOf(
     ScoringRule(
-        badge = "+10",
+        badge = "+${ScoringConstants.BASE_VALUE}",
         badgeColor = ResidentialColor,
         title = "Base value",
-        description = "Every hex you zone starts by earning a flat +10.",
+        description = "Every hex you zone starts by earning a flat +${ScoringConstants.BASE_VALUE}.",
     ),
     ScoringRule(
-        badge = "+30",
+        badge = "+${ScoringConstants.POI_ANCHOR}",
         badgeColor = CorporateColor,
         title = "POI anchor",
-        description = "Zone a hex on top of a matching point of interest for a big +30 bonus.",
+        description = "Zone a hex on a matching point of interest for a big +${ScoringConstants.POI_ANCHOR} bonus.",
     ),
     ScoringRule(
-        badge = "+10",
+        badge = "+${ScoringConstants.CATCHMENT_RING_1}",
+        badgeColor = CorporateColor,
+        title = "Nearby anchors",
+        description = "Same-zone hexes within ${ScoringConstants.CATCHMENT_RINGS} rings of a matching POI share the bonus, fading with distance.",
+    ),
+    ScoringRule(
+        badge = "+${ScoringConstants.DIVERSITY_PER_NEIGHBOUR}",
         badgeColor = EducationalColor,
         title = "Diversity",
-        description = "Each neighbouring hex of a different zone type adds +10 for a mixed, lively city.",
+        description = "Each neighbouring hex of a different zone type adds +${ScoringConstants.DIVERSITY_PER_NEIGHBOUR} for a mixed, lively city.",
     ),
     ScoringRule(
-        badge = "−2",
-        badgeColor = Color(229, 57, 53),
+        badge = "+${ScoringConstants.NATURAL_BONUS_MAX}",
+        badgeColor = ResidentialColor,
+        title = "Green surroundings",
+        description = "Residential loves water and forest, up to +${ScoringConstants.NATURAL_BONUS_MAX} near nature. Other zones are penalised on it.",
+    ),
+    ScoringRule(
+        badge = "+${ScoringConstants.ROAD_BONUS}",
+        badgeColor = RoadColor,
+        title = "Roads",
+        description = "Hexes on the road network are well connected, up to +${ScoringConstants.ROAD_BONUS}.",
+    ),
+    ScoringRule(
+        badge = "−",
+        badgeColor = SprawlColor,
         title = "Sprawl",
-        description = "Huge blocks of one type lose a little per extra same-type neighbour. Keep zones varied.",
+        description = "Large blocks of one type lose points per extra same-type neighbour. Keep zones varied and compact.",
     ),
 )
 
@@ -76,20 +97,17 @@ private val zoneInfos = listOf(
     ZoneInfo(
         name = "Residential",
         color = ResidentialColor,
-        anchors = "Doctor · Bakery · Park",
-        quota = 30,
+        anchors = "Doctor · Bakery · Park · nature",
     ),
     ZoneInfo(
         name = "Corporate",
         color = CorporateColor,
-        anchors = "Company · Supermarket · Parking",
-        quota = 15,
+        anchors = "Company · Supermarket",
     ),
     ZoneInfo(
         name = "Educational",
         color = EducationalColor,
         anchors = "University · Park",
-        quota = 5,
     ),
 )
 
@@ -227,11 +245,5 @@ private fun ZoneRow(zone: ZoneInfo) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Text(
-            text = "Quota ${zone.quota}",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = zone.color,
-        )
     }
 }

@@ -8,9 +8,9 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import androidx.core.graphics.withSave
+import at.fhooe.sail.cas.core.domain.entities.Poi
 import at.fhooe.sail.cas.map.domain.entities.GeoFeature
 import at.fhooe.sail.cas.map.domain.entities.MapLocation
-import at.fhooe.sail.cas.core.domain.entities.Poi
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 
@@ -18,7 +18,7 @@ private const val LOCATION_RADIUS = 12f
 private const val FLAG_RADIUS = 22f
 private const val FLAG_SPACING = 54f
 
-private enum class LandFlag { WATER, FOREST, NO_ROAD }
+private enum class LandFlag { WATER, FOREST, ROAD }
 
 class MapRenderer(
     private val presentationSchema: PresentationSchema,
@@ -32,7 +32,7 @@ class MapRenderer(
     }
     private val waterFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(30, 136, 229) }
     private val forestFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(56, 142, 60) }
-    private val noRoadFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(239, 108, 0) }
+    private val roadFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(97, 97, 97) }
 
     suspend fun draw(
         target: Bitmap,
@@ -46,15 +46,16 @@ class MapRenderer(
         claimedHexes: List<ClaimHexRender> = emptyList(),
         highlightHexPath: Path? = null,
         lens: MapLens = MapLens.POI,
+        dark: Boolean = false,
     ): Bitmap? {
         val canvas = Canvas(target)
-        canvas.drawColor(Color.rgb(242, 239, 233))
+        canvas.drawColor(if (dark) Color.rgb(26, 28, 30) else Color.rgb(242, 239, 233))
         canvas.withSave {
 
             features.forEach { feature ->
                 if (!currentCoroutineContext().isActive) return null
                 val path = Path(feature.geometry).apply { transform(matrix) }
-                presentationSchema.paintsFor(feature, 1f).forEach { paint ->
+                presentationSchema.paintsFor(feature, 1f, dark).forEach { paint ->
                     drawPath(path, paint)
                 }
             }
@@ -121,7 +122,7 @@ class MapRenderer(
                     val flags = buildList {
                         if (claim.onWater) add(LandFlag.WATER)
                         if (claim.onForest) add(LandFlag.FOREST)
-                        if (claim.poorlyConnected) add(LandFlag.NO_ROAD)
+                        if (claim.onRoad) add(LandFlag.ROAD)
                     }
                     if (flags.isEmpty()) return@forEach
                     val worldBounds = RectF()
@@ -165,16 +166,10 @@ class MapRenderer(
                 canvas.drawPath(path, forestFlagPaint)
                 canvas.drawPath(path, flagOutlinePaint)
             }
-            LandFlag.NO_ROAD -> {
-                val path = Path().apply {
-                    moveTo(x, y - FLAG_RADIUS)
-                    lineTo(x + FLAG_RADIUS, y)
-                    lineTo(x, y + FLAG_RADIUS)
-                    lineTo(x - FLAG_RADIUS, y)
-                    close()
-                }
-                canvas.drawPath(path, noRoadFlagPaint)
-                canvas.drawPath(path, flagOutlinePaint)
+            LandFlag.ROAD -> {
+                val rect = RectF(x - FLAG_RADIUS, y - FLAG_RADIUS * 0.55f, x + FLAG_RADIUS, y + FLAG_RADIUS * 0.55f)
+                canvas.drawRoundRect(rect, FLAG_RADIUS * 0.35f, FLAG_RADIUS * 0.35f, roadFlagPaint)
+                canvas.drawRoundRect(rect, FLAG_RADIUS * 0.35f, FLAG_RADIUS * 0.35f, flagOutlinePaint)
             }
         }
     }

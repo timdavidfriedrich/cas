@@ -8,7 +8,7 @@ import kotlin.math.PI
 import kotlin.math.ln
 import kotlin.math.tan
 
-private const val SAMPLE_RESOLUTION = H3_RESOLUTION + 1
+private const val SAMPLE_RESOLUTION = H3_RESOLUTION + 2
 private const val EARTH_HALF_CIRCUMFERENCE = 20037508.342789244
 
 class LandCoverCalculator(

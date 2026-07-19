@@ -28,11 +28,12 @@ fun LensToggle(
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 3.dp,
+        shadowElevation = 4.dp,
         modifier = modifier,
     ) {
         Row(
-            modifier = Modifier.padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             LensSegment(label = "POIs", selected = current == MapLens.POI) { onSelect(MapLens.POI) }
             LensSegment(label = "Land", selected = current == MapLens.LAND) { onSelect(MapLens.LAND) }
@@ -49,11 +50,11 @@ private fun LensSegment(label: String, selected: Boolean, onClick: () -> Unit) {
             .clip(CircleShape)
             .background(background)
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .padding(horizontal = 22.dp, vertical = 12.dp),
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.titleMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             color = content,
         )

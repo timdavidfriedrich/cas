@@ -1,5 +1,10 @@
 package at.fhooe.sail.cas.map.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -8,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -40,68 +46,81 @@ import androidx.compose.foundation.Canvas as DrawCanvas
 
 @Composable
 fun ZoneTypeSelector(
+    visible: Boolean,
     selected: PaintBrush?,
     modifier: Modifier = Modifier,
     onSelect: (PaintBrush) -> Unit = {},
 ) {
-    val scrollState = rememberScrollState()
-    val fadeColor = MaterialTheme.colorScheme.surface
-
     Box(
-        modifier = modifier
-            .shadow(
-                elevation = 4.dp,
-                shape = RoundedCornerShape(96.dp),
-            )
-            .background(fadeColor)
-            .drawWithContent {
-                drawContent()
-                val fadeWidth = 64.dp.toPx()
-                if (scrollState.value > 0) {
-                    drawRect(
-                        brush = Brush.horizontalGradient(
-                            colors = listOf(fadeColor, Color.Transparent),
-                            startX = 0f,
-                            endX = fadeWidth,
-                        ),
-                        size = Size(fadeWidth, size.height),
-                    )
-                }
-                if (scrollState.value < scrollState.maxValue) {
-                    drawRect(
-                        brush = Brush.horizontalGradient(
-                            colors = listOf(Color.Transparent, fadeColor),
-                            startX = size.width - fadeWidth,
-                            endX = size.width,
-                        ),
-                        topLeft = Offset(size.width - fadeWidth, 0f),
-                        size = Size(fadeWidth, size.height),
-                    )
-                }
-            },
-        contentAlignment = Alignment.CenterStart,
+        modifier = modifier.fillMaxHeight(),
+        contentAlignment = Alignment.CenterEnd,
     ) {
-        Row(
+        val scrollState = rememberScrollState()
+        val fadeColor = MaterialTheme.colorScheme.surface
+
+        Box(
             modifier = Modifier
-                .horizontalScroll(scrollState)
-                .padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            PaintChip(
-                fillColor = Color.White,
-                labelColor = MaterialTheme.colorScheme.error,
-                label = "Delete",
-                isSelected = selected == PaintBrush.Erase,
-                onClick = { onSelect(PaintBrush.Erase) },
-            )
-            ZoneType.entries.forEach { zoneType ->
-                PaintChip(
-                    fillColor = ZonePalette.color(zoneType),
-                    label = zoneType.dslToken,
-                    isSelected = selected == PaintBrush.Zone(zoneType),
-                    onClick = { onSelect(PaintBrush.Zone(zoneType)) },
+                .fillMaxHeight()
+                .shadow(
+                    elevation = 4.dp,
+                    shape = RoundedCornerShape(96.dp),
                 )
+                .background(fadeColor)
+                .drawWithContent {
+                    drawContent()
+                    val fadeWidth = 64.dp.toPx()
+                    if (scrollState.value > 0) {
+                        drawRect(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(fadeColor, Color.Transparent),
+                                startX = 0f,
+                                endX = fadeWidth,
+                            ),
+                            size = Size(fadeWidth, size.height),
+                        )
+                    }
+                    if (scrollState.value < scrollState.maxValue) {
+                        drawRect(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(Color.Transparent, fadeColor),
+                                startX = size.width - fadeWidth,
+                                endX = size.width,
+                            ),
+                            topLeft = Offset(size.width - fadeWidth, 0f),
+                            size = Size(fadeWidth, size.height),
+                        )
+                    }
+                },
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            AnimatedVisibility(
+                visible = visible,
+                enter = expandHorizontally(expandFrom = Alignment.End) + fadeIn(),
+                exit = shrinkHorizontally(shrinkTowards = Alignment.End) + fadeOut(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .horizontalScroll(scrollState)
+                        .padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    PaintChip(
+                        fillColor = Color.White,
+                        labelColor = MaterialTheme.colorScheme.error,
+                        label = "Delete",
+                        isSelected = selected == PaintBrush.Erase,
+                        onClick = { onSelect(PaintBrush.Erase) },
+                    )
+                    ZoneType.entries.forEach { zoneType ->
+                        PaintChip(
+                            fillColor = ZonePalette.color(zoneType),
+                            label = zoneType.dslToken,
+                            isSelected = selected == PaintBrush.Zone(zoneType),
+                            onClick = { onSelect(PaintBrush.Zone(zoneType)) },
+                        )
+                    }
+                }
             }
         }
     }
@@ -170,6 +189,9 @@ private fun hexagonPath(centerX: Float, centerY: Float, radius: Float): Path {
 @Composable
 private fun ZoneTypeSelectorPreview() {
     CASProjectTheme {
-        ZoneTypeSelector(PaintBrush.Zone(ZoneType.RESIDENTIAL))
+        ZoneTypeSelector(
+            visible = true,
+            selected = PaintBrush.Zone(ZoneType.RESIDENTIAL),
+        )
     }
 }

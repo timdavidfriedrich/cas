@@ -1,15 +1,16 @@
 package at.fhooe.sail.cas.map.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,9 +22,10 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import at.fhooe.sail.cas.map.ui.components.EditModeFab
-import at.fhooe.sail.cas.map.ui.components.HexInspectPopup
+import at.fhooe.sail.cas.map.ui.components.ZoneInspectPopup
 import at.fhooe.sail.cas.map.ui.components.LensToggle
 import at.fhooe.sail.cas.map.ui.components.SaveCancelControls
 import at.fhooe.sail.cas.map.ui.components.ZoneTypeSelector
@@ -40,6 +42,18 @@ fun MapScreen(
 
     LaunchedEffect(resetSignal) {
         if (resetSignal > 0) mapViewModel.resetView()
+    }
+
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        mapViewModel.messages.collect { message ->
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val darkMode = isSystemInDarkTheme()
+    LaunchedEffect(darkMode) {
+        mapViewModel.updateDarkMode(darkMode)
     }
 
     BoxWithConstraints(
@@ -85,33 +99,34 @@ fun MapScreen(
         Box(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
+                    .align(Alignment.BottomEnd)
                     .fillMaxWidth()
                     .padding(16.dp),
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (mapViewModel.isEditMode) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        if (mapViewModel.isEditMode && mapViewModel.pendingCount > 0) {
-                            SaveCancelControls(
-                                onSave = { mapViewModel.saveZones() },
-                                onCancel = { mapViewModel.cancelZones() },
-                            )
-                        }
-                        ZoneTypeSelector(
-                            selected = mapViewModel.selectedBrush,
-                            onSelect = { brush -> mapViewModel.selectBrush(brush) },
-                            modifier = Modifier
-                                .height(EDIT_CONTROL_HEIGHT),
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalAlignment = Alignment.End,
+                ) {
+                    if (mapViewModel.isEditMode && mapViewModel.pendingCount > 0) {
+                        SaveCancelControls(
+                            onSave = { mapViewModel.saveZones() },
+                            onCancel = { mapViewModel.cancelZones() },
                         )
                     }
-                } else {
-                    Spacer(modifier = Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.CenterEnd,
+                    ) {
+                        ZoneTypeSelector(
+                            visible = mapViewModel.isEditMode,
+                            selected = mapViewModel.selectedBrush,
+                            onSelect = { brush -> mapViewModel.selectBrush(brush) },
+                            modifier = Modifier.height(EDIT_CONTROL_HEIGHT),
+                        )
+                    }
                 }
                 key("editModeFab") {
                     EditModeFab(
@@ -134,11 +149,11 @@ fun MapScreen(
                 .padding(16.dp),
         )
 
-        val inspectedHex = mapViewModel.inspectedHex
+        val inspectedZone = mapViewModel.inspectedZone
         val inspectedAnchor = mapViewModel.inspectedZoneScreenOffset
-        if (inspectedHex != null && inspectedAnchor != null) {
-            HexInspectPopup(
-                hexCell = inspectedHex,
+        if (inspectedZone != null && inspectedAnchor != null) {
+            ZoneInspectPopup(
+                zone = inspectedZone,
                 anchor = inspectedAnchor,
                 onDismiss = { mapViewModel.dismissInspect() },
             )

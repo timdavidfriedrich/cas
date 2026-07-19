@@ -12,7 +12,7 @@ data class ClaimHexRender(
     val label: String?,
     val onWater: Boolean = false,
     val onForest: Boolean = false,
-    val poorlyConnected: Boolean = false,
+    val onRoad: Boolean = false,
 )
 
 enum class MapLens { POI, LAND }

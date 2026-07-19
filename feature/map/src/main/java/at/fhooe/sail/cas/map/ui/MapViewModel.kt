@@ -17,9 +17,11 @@ import androidx.core.graphics.createBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import at.fhooe.sail.cas.core.domain.controllers.CityNavigationController
+import at.fhooe.sail.cas.core.domain.controllers.CityStatsController
 import at.fhooe.sail.cas.core.domain.controllers.ZoneController
 import at.fhooe.sail.cas.core.domain.editors.ZoneEditor
 import at.fhooe.sail.cas.core.domain.entities.HexCell
+import at.fhooe.sail.cas.core.domain.entities.ZoneSummary
 import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
 import at.fhooe.sail.cas.core.domain.repositories.LandGeometryOracle
 import at.fhooe.sail.cas.core.domain.repositories.PoiRepository
@@ -39,6 +41,8 @@ import at.fhooe.sail.cas.map.ui.render.MapRenderer
 import at.fhooe.sail.cas.map.ui.render.PendingHexRender
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -48,7 +52,9 @@ import kotlin.math.roundToInt
 
 private const val TAG = "MapViewModel"
 
-private const val GRID_MIN_SCALE: Float = 0.75f
+private const val GRID_MIN_SCALE: Float = 0.65f
+
+private const val ZOOM_TO_FIT_FRACTION: Float = 0.6f
 
 private data class PendingHex(val worldPath: Path, val brush: PaintBrush)
 
@@ -62,7 +68,11 @@ class MapViewModel(
     private val zoneController: ZoneController,
     private val cityNavigationController: CityNavigationController,
     private val landGeometryOracle: LandGeometryOracle,
+    private val cityStatsController: CityStatsController,
 ) : ViewModel() {
+
+    private val messagesFlow = MutableSharedFlow<String>(extraBufferCapacity = 8)
+    val messages = messagesFlow.asSharedFlow()
 
     private val shouldDrawLocation: Boolean = true
 
@@ -77,7 +87,8 @@ class MapViewModel(
         private set
     var pendingCount by mutableIntStateOf(0)
         private set
-    var inspectedHex by mutableStateOf<HexCell?>(null)
+    private var inspectedCell: HexCell? = null
+    var inspectedZone by mutableStateOf<ZoneSummary?>(null)
         private set
     var inspectedZoneScreenOffset by mutableStateOf<IntOffset?>(null)
         private set
@@ -87,6 +98,15 @@ class MapViewModel(
     fun selectLens(lens: MapLens) {
         if (lens == mapLens) return
         mapLens = lens
+        repaintAsync()
+    }
+
+    var darkMode by mutableStateOf(false)
+        private set
+
+    fun updateDarkMode(dark: Boolean) {
+        if (dark == darkMode) return
+        darkMode = dark
         repaintAsync()
     }
 
@@ -136,15 +156,15 @@ class MapViewModel(
                                 value = cell.value,
                                 zoneId = cell.zoneId,
                                 label = if (cell.isZoneCenter) cell.zoneId else null,
-                                onWater = (cell.landCover?.waterFraction ?: 0f) > 0.5f,
-                                onForest = (cell.landCover?.forestFraction ?: 0f) > 0.5f,
-                                poorlyConnected = (cell.landCover?.roadProximity ?: 1f) < 0.25f,
+                                onWater = (cell.landCover?.waterFraction ?: 0f) > 0f,
+                                onForest = (cell.landCover?.forestFraction ?: 0f) > 0.15f,
+                                onRoad = (cell.landCover?.roadProximity ?: 0f) > 0.75f,
                             )
                         }
                     }
                 }
                 claimRenders = renders
-                inspectedHex?.let { current ->
+                inspectedCell?.let { current ->
                     val updated = cells.firstOrNull { it.id == current.id }
                     if (updated != null) applyInspect(updated) else clearInspectState()
                 }
@@ -249,7 +269,7 @@ class MapViewModel(
 
         val scaleX = win.width().toFloat() / world.width().toFloat()
         val scaleY = win.height().toFloat() / world.height().toFloat()
-        scale = min(scaleX, scaleY) * 0.99f
+        scale = min(scaleX, scaleY) * ZOOM_TO_FIT_FRACTION
 
         matrix.reset()
         matrix.postTranslate(-world.exactCenterX(), -world.exactCenterY())
@@ -291,6 +311,19 @@ class MapViewModel(
     fun saveZones() {
         if (pendingByCell.isEmpty()) return
         val snapshot = pendingByCell.map { (cellId, pending) -> cellId to pending.brush }
+
+        val progression = cityStatsController.stats.value.progression
+        val existingClaimIds = zoneController.claims.value.map { it.id }.toHashSet()
+        val newZoneCellCount = snapshot.count { (cellId, brush) ->
+            brush is PaintBrush.Zone && cellId !in existingClaimIds
+        }
+        val remainingAllowance = progression.allowanceCap - existingClaimIds.size
+        if (newZoneCellCount > 0 && newZoneCellCount > remainingAllowance) {
+            messagesFlow.tryEmit(
+                "Zoning allowance reached (${existingClaimIds.size}/${progression.allowanceCap}). Some hexes were not placed.",
+            )
+        }
+
         viewModelScope.launch(Dispatchers.IO) {
             val zonesByType = snapshot
                 .mapNotNull { (cellId, brush) -> (brush as? PaintBrush.Zone)?.let { it.zoneType to cellId } }
@@ -377,7 +410,8 @@ class MapViewModel(
     }
 
     private fun applyInspect(cell: HexCell) {
-        inspectedHex = cell
+        inspectedCell = cell
+        inspectedZone = zoneSummaryFor(cell)
         val cluster = if (cell.zoneId != null) {
             zoneController.claims.value.filter { it.zoneId == cell.zoneId }
         } else {
@@ -392,8 +426,26 @@ class MapViewModel(
         refreshInspectAnchor()
     }
 
+    private fun zoneSummaryFor(cell: HexCell): ZoneSummary? {
+        val zoneType = cell.zoneType ?: return null
+        val summary = cell.zoneId?.let { zoneId ->
+            cityStatsController.stats.value.zones.firstOrNull { it.zoneId == zoneId }
+        }
+        return summary ?: ZoneSummary(
+            zoneId = cell.zoneId ?: zoneType.dslToken,
+            zoneType = zoneType,
+            hexCount = 1,
+            totalScore = cell.value,
+            breakdown = cell.breakdown?.lines.orEmpty(),
+            tips = emptyList(),
+            warnings = emptyList(),
+            centerCellId = cell.id,
+        )
+    }
+
     private fun clearInspectState() {
-        inspectedHex = null
+        inspectedCell = null
+        inspectedZone = null
         inspectedZoneScreenOffset = null
         highlightPath = null
         inspectedCentroidWorld = null
@@ -502,6 +554,7 @@ class MapViewModel(
             claimedHexes = claimRenders,
             highlightHexPath = highlightPath,
             lens = mapLens,
+            dark = darkMode,
         )
         useA = !useA
         result

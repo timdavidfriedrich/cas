@@ -5,6 +5,7 @@ import at.fhooe.sail.cas.data.data_sources.RuleSetDataSource
 import at.fhooe.sail.cas.data.repositories.ContextRepositoryImpl
 import at.fhooe.sail.cas.data.repositories.LocationRepositoryImpl
 import at.fhooe.sail.cas.domain.rules.CasRules
+import at.fhooe.sail.cas.domain.notifications.WarningNotifier
 import at.fhooe.sail.cas.domain.rules.ContextRulesCoordinator
 import at.fhooe.sail.cas.domain.use_cases.ApplyContextRulesUseCase
 import at.fhooe.sail.cas.map.domain.repositories.LocationRepository
@@ -33,6 +34,12 @@ val appModule = module {
         ContextRulesCoordinator(
             applyContextRules = get(),
             mapController = get(),
+        )
+    }
+    single {
+        WarningNotifier(
+            context = androidContext(),
+            cityStatsController = get(),
         )
     }
 }

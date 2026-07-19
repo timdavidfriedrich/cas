@@ -5,6 +5,7 @@ import at.fhooe.sail.cas.context.di.contextModule
 import at.fhooe.sail.cas.core.di.coreModule
 import at.fhooe.sail.cas.dashboard.di.dashboardModule
 import at.fhooe.sail.cas.di.appModule
+import at.fhooe.sail.cas.domain.notifications.WarningNotifier
 import at.fhooe.sail.cas.domain.rules.ContextRulesCoordinator
 import at.fhooe.sail.cas.map.di.mapModule
 import at.fhooe.sail.cas.zoning.di.zoningModule
@@ -26,5 +27,6 @@ class CasApplication : Application() {
             )
         }
         koinApp.koin.get<ContextRulesCoordinator>().start()
+        koinApp.koin.get<WarningNotifier>().start()
     }
 }

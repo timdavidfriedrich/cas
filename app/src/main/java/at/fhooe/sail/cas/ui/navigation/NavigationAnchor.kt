@@ -110,7 +110,7 @@ private fun ScoreAppBarAction(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
-                painter = painterResource(at.fhooe.sail.cas.dashboard.R.drawable.ic_trending_up),
+                painter = painterResource(at.fhooe.sail.cas.dashboard.R.drawable.ic_trending),
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
             )

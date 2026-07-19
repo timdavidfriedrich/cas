@@ -1,9 +1,24 @@
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#000000"
-        android:pathData="M17,11L17,3L7,3v4L3,7v14h8v-4h2v4h8L21,11h-4zM7,19L5,19v-2h2v2zm0,-4L5,15v-2h2v2zm0,-4L5,11L5,9h2v2zm0,-4L5,7L5,5h2v2zm4,12L9,19v-2h2v2zm0,-4L9,15v-2h2v2zm0,-4L9,11L9,9h2v2zm0,-4L9,7L9,5h2v2zm4,12h-2v-2h2v2zm0,-4h-2v-2h2v2zm0,-4h-2L13,9h2v2zm0,-4h-2L13,5h2v2zm4,12h-2v-2h2v2zm0,-4h-2v-2h2v2z" />
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+  <path
+      android:pathData="M120,840v-560h160v-160h400v320h160v400L520,840v-160h-80v160L120,840ZM200,760h80v-80h-80v80ZM200,600h80v-80h-80v80ZM200,440h80v-80h-80v80ZM360,600h80v-80h-80v80ZM360,440h80v-80h-80v80ZM360,280h80v-80h-80v80ZM520,600h80v-80h-80v80ZM520,440h80v-80h-80v80ZM520,280h80v-80h-80v80ZM680,760h80v-80h-80v80ZM680,600h80v-80h-80v80Z"
+      android:fillColor="#000000"/>
 </vector>

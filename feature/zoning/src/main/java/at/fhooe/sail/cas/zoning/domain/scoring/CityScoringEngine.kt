@@ -17,6 +17,7 @@ import at.fhooe.sail.cas.core.domain.entities.ScoreLine
 import at.fhooe.sail.cas.core.domain.entities.ZoneSummary
 import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import at.fhooe.sail.cas.core.domain.repositories.LandGeometryOracle
+import at.fhooe.sail.cas.core.domain.scoring.ScoringConstants
 import at.fhooe.sail.cas.zoning.data.data_sources.ZoneValueRulesDataSource
 import at.fhooe.sail.cas.zoning.domain.constants.H3_RESOLUTION
 import at.fhooe.sail.cas.zoning.domain.extensions.toZoningCoordinate
@@ -33,14 +34,9 @@ private const val KIND_TERRAIN = "TERRAIN"
 private const val KIND_ROAD = "ROAD"
 private const val KIND_CATCHMENT = "CATCHMENT"
 
-private const val CATCHMENT_RINGS = 2
-
 private const val NATURAL_THRESHOLD = 0.5f
-private const val MAX_TERRAIN_PENALTY = 8f
 private const val WATERFRONT_SELF_MAX = 0.3f
 private const val WATERFRONT_NEIGHBOUR_MIN = 0.5f
-private const val WATERFRONT_BONUS = 5
-private const val ROAD_WEIGHT = 5f
 
 private val KIND_LABELS = linkedMapOf(
     ScoreContribution.KIND_BASE to "Base value",
@@ -143,24 +139,30 @@ class CityScoringEngine(
 
             val landCover = landCoverCalculator.forCell(cell)
             val natural = (landCover.waterFraction + landCover.forestFraction).coerceAtMost(1f)
-            val (terrainPoints, terrainLabel) = when {
-                natural > NATURAL_THRESHOLD -> {
-                    val scaled = (natural - NATURAL_THRESHOLD) / (1f - NATURAL_THRESHOLD)
-                    -(scaled * MAX_TERRAIN_PENALTY).roundToInt() to "On water/forest"
+            val nearWater = neighbourWaterMax > WATERFRONT_NEIGHBOUR_MIN
+            val (terrainPoints, terrainLabel) = if (zoneType == ZoneType.RESIDENTIAL) {
+                val coverage = maxOf(natural, if (nearWater) 0.5f else 0f)
+                (coverage * ScoringConstants.NATURAL_BONUS_MAX).roundToInt() to "Green surroundings"
+            } else {
+                when {
+                    natural > NATURAL_THRESHOLD -> {
+                        val scaled = (natural - NATURAL_THRESHOLD) / (1f - NATURAL_THRESHOLD)
+                        -(scaled * ScoringConstants.NATURAL_PENALTY_MAX).roundToInt() to "On water/forest"
+                    }
+                    landCover.waterFraction < WATERFRONT_SELF_MAX && nearWater ->
+                        ScoringConstants.WATERFRONT_BONUS to "Waterfront"
+                    else -> 0 to ""
                 }
-                landCover.waterFraction < WATERFRONT_SELF_MAX && neighbourWaterMax > WATERFRONT_NEIGHBOUR_MIN ->
-                    WATERFRONT_BONUS to "Waterfront"
-                else -> 0 to ""
             }
             if (terrainPoints != 0) {
                 total += terrainPoints
                 lines.add(ScoreLine(KIND_TERRAIN, terrainLabel, terrainPoints))
             }
 
-            val roadPoints = ((landCover.roadProximity - 0.5f) * 2f * ROAD_WEIGHT).roundToInt()
+            val roadPoints = (landCover.roadProximity * ScoringConstants.ROAD_BONUS).roundToInt()
             if (roadPoints != 0) {
                 total += roadPoints
-                lines.add(ScoreLine(KIND_ROAD, if (roadPoints >= 0) "Road access" else "Poorly connected", roadPoints))
+                lines.add(ScoreLine(KIND_ROAD, "Road access", roadPoints))
             }
 
             HexCell(
@@ -193,8 +195,8 @@ class CityScoringEngine(
             } == true
             if (!isAnchor) return@forEach
 
-            val rings = h3.gridDiskDistances(indexById.getValue(anchor.id), CATCHMENT_RINGS)
-            for (ring in 1..CATCHMENT_RINGS) {
+            val rings = h3.gridDiskDistances(indexById.getValue(anchor.id), ScoringConstants.CATCHMENT_RINGS)
+            for (ring in 1..ScoringConstants.CATCHMENT_RINGS) {
                 val bonus = catchmentBonus(ring)
                 if (bonus == 0) continue
                 rings.getOrNull(ring)?.forEach { neighbourIndex ->
@@ -216,8 +218,8 @@ class CityScoringEngine(
     }
 
     private fun catchmentBonus(ring: Int): Int = when (ring) {
-        1 -> 15
-        2 -> 7
+        1 -> ScoringConstants.CATCHMENT_RING_1
+        2 -> ScoringConstants.CATCHMENT_RING_2
         else -> 0
     }
 
@@ -371,7 +373,7 @@ class CityScoringEngine(
                 val anchorPoints = pointsByKind[ScoreContribution.KIND_ANCHOR] ?: 0
 
                 val warnings = buildList {
-                    if (sprawlPoints < 0) add("Over-sprawled — losing ${-sprawlPoints} pts. Break it up.")
+                    if (sprawlPoints < 0) add("Over-sprawled, losing ${-sprawlPoints} pts. Break it up.")
                 }
                 val tips = buildList {
                     if (diversityPoints == 0) add("Border a different zone type for a diversity bonus.")

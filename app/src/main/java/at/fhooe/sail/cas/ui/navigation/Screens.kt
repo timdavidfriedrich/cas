@@ -9,10 +9,10 @@ sealed class Screens(
     val iconId: Int,
 ) {
     @Serializable
-    data object MapComponent : Screens(label = "Map", iconId = R.drawable.map_24dp)
+    data object MapComponent : Screens(label = "Map", iconId = R.drawable.ic_map)
 
     @Serializable
-    data object DashboardComponent : Screens(label = "Dashboard", iconId = R.drawable.dashboard_24dp)
+    data object DashboardComponent : Screens(label = "Dashboard", iconId = R.drawable.ic_dashboard)
 }
 
 val navItems = listOf(Screens.MapComponent, Screens.DashboardComponent)

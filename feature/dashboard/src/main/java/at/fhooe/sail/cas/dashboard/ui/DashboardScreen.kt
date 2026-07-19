@@ -2,7 +2,6 @@ package at.fhooe.sail.cas.dashboard.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -122,8 +121,8 @@ private fun ScoreHeaderCard(cityStats: CityStats) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         ),
     ) {
         Column(
@@ -137,12 +136,12 @@ private fun ScoreHeaderCard(cityStats: CityStats) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_trending_up),
+                    painter = painterResource(R.drawable.ic_trending),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
                 Text(
-                    text = "Total city score",
+                    text = "Total score",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                 )
@@ -156,8 +155,8 @@ private fun ScoreHeaderCard(cityStats: CityStats) {
                 progress = if (cityStats.highestScore > 0) {
                     cityStats.totalScore.toFloat() / cityStats.highestScore
                 } else 0f,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.25f),
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                trackColor = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.25f),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ScorePill(iconId = R.drawable.ic_trophy, text = "Best ${cityStats.highestScore}")
@@ -171,8 +170,8 @@ private fun ScoreHeaderCard(cityStats: CityStats) {
 private fun ScorePill(iconId: Int, text: String) {
     Surface(
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.10f),
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.10f),
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -206,11 +205,11 @@ private fun WavyProgressLine(
             .height(14.dp),
     ) {
         val midY = size.height / 2f
-        val strokeWidth = 3.dp.toPx()
+        val strokeWidth = 4.dp.toPx()
         val fraction = progress.coerceIn(0f, 1f)
         val splitX = size.width * fraction
         val amplitude = (size.height / 2f) - strokeWidth
-        val wavelength = 14.dp.toPx()
+        val wavelength = 24.dp.toPx()
 
         if (splitX > 0f) {
             val path = Path()
@@ -249,7 +248,7 @@ private fun AroundTheClockCard(vitality: CityVitality) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ),
     ) {
         Column(
@@ -329,10 +328,10 @@ private fun VitalityChart(
         if (vitality.referenceLevel > 0f) {
             val referenceY = yFor(vitality.referenceLevel)
             drawLine(
-                color = referenceColor.copy(alpha = 0.5f),
+                color = referenceColor.copy(alpha = 0.6f),
                 start = Offset(0f, referenceY),
                 end = Offset(width, referenceY),
-                strokeWidth = 1.5f,
+                strokeWidth = 8f,
             )
         }
 
@@ -341,9 +340,9 @@ private fun VitalityChart(
             color = nowColor,
             start = Offset(markerX, 0f),
             end = Offset(markerX, height),
-            strokeWidth = 2.5f,
+            strokeWidth = 4f,
         )
-        drawCircle(color = nowColor, radius = 5f, center = Offset(markerX, 0f))
+        drawCircle(color = nowColor, radius = 12f, center = Offset(markerX, 0f))
     }
 }
 
@@ -369,7 +368,7 @@ private fun GrowthCard(cityStats: CityStats) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ),
     ) {
         Column(
@@ -489,7 +488,7 @@ private fun InsightsCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
         ),
     ) {
         Column(
@@ -516,7 +515,7 @@ private fun InsightsCard(
             warnings.forEach { (zoneId, message) ->
                 InsightChip(
                     iconId = R.drawable.ic_warning,
-                    text = "$zoneId — $message",
+                    text = "$zoneId: $message",
                     containerColor = MaterialTheme.colorScheme.errorContainer,
                     contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 )
@@ -526,7 +525,7 @@ private fun InsightsCard(
                     iconId = if (message.contains("diversity", ignoreCase = true)) {
                         R.drawable.ic_lightbulb
                     } else R.drawable.ic_star,
-                    text = "$zoneId — $message",
+                    text = "$zoneId: $message",
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
@@ -634,6 +633,7 @@ private fun ZoneTile(
     onJump: () -> Unit,
 ) {
     Card(
+        onClick = onToggle,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
@@ -644,7 +644,6 @@ private fun ZoneTile(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onToggle)
                     .padding(vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -677,7 +676,7 @@ private fun ZoneTile(
                 }
                 IconButton(onClick = onJump) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_open_on_map),
+                        painter = painterResource(R.drawable.ic_map_search),
                         contentDescription = "Show ${zone.zoneId} on map",
                         tint = zoneColor(zone.zoneType),
                     )
