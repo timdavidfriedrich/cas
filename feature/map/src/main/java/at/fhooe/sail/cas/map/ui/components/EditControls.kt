@@ -35,8 +35,11 @@ fun EditModeFab(
         targetValue = if (editMode) 50 else 28,
         label = "editModeFabCorner",
     )
-    val color by animateColorAsState(
+    val backgroundColor by animateColorAsState(
         targetValue = if (editMode) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.primaryContainer
+    )
+    val foregroundColor by animateColorAsState(
+        targetValue = if (editMode) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onPrimaryContainer
     )
     Box(
         modifier = modifier
@@ -44,7 +47,7 @@ fun EditModeFab(
                 elevation = 4.dp,
                 shape = RoundedCornerShape(percent = cornerPercent),
             )
-            .background(color)
+            .background(backgroundColor)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -52,7 +55,7 @@ fun EditModeFab(
             Icon(
                 painter = painterResource(if (isEditMode) R.drawable.ic_close else R.drawable.ic_edit),
                 contentDescription = if (isEditMode) "Close editor" else "Edit zones",
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                tint = foregroundColor,
             )
         }
     }
