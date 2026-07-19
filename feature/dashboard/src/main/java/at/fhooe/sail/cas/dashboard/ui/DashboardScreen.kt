@@ -31,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,9 +45,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import at.fhooe.sail.cas.core.domain.entities.CityStats
+import at.fhooe.sail.cas.core.domain.entities.CityVitality
 import at.fhooe.sail.cas.core.domain.entities.ZoneSummary
 import at.fhooe.sail.cas.core.domain.entities.ZoneType
 import at.fhooe.sail.cas.dashboard.R
+import kotlinx.coroutines.delay
+import java.time.LocalTime
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -77,6 +81,7 @@ fun DashboardScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item { ScoreHeaderCard(cityStats) }
+        item { AroundTheClockCard(cityStats.vitality) }
         item { QuotasCard(cityStats) }
 
         val warnings = cityStats.zones.flatMap { zone -> zone.warnings.map { zone.zoneId to it } }
@@ -230,6 +235,131 @@ private fun WavyProgressLine(
             center = Offset(size.width, midY),
         )
     }
+}
+
+@Composable
+private fun AroundTheClockCard(vitality: CityVitality) {
+    val nowHour by produceState(initialValue = LocalTime.now().hour) {
+        while (true) {
+            value = LocalTime.now().hour
+            delay(60_000)
+        }
+    }
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = "Around the clock",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    text = "Alive ${vitality.dailyVitalityPercent}%",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    text = " of the day",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                )
+            }
+            VitalityChart(
+                vitality = vitality,
+                nowHour = nowHour,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp),
+            )
+            Text(
+                text = vitalityCaption(vitality, nowHour),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun VitalityChart(
+    vitality: CityVitality,
+    nowHour: Int,
+    modifier: Modifier,
+) {
+    val order = listOf(ZoneType.RESIDENTIAL, ZoneType.CORPORATE, ZoneType.EDUCATIONAL)
+    val hourly = vitality.hourly
+    val maxTotal = maxOf(hourly.maxOf { it.total }, vitality.referenceLevel).coerceAtLeast(1f)
+    val referenceColor = MaterialTheme.colorScheme.outline
+    val nowColor = MaterialTheme.colorScheme.primary
+    Canvas(modifier = modifier) {
+        val width = size.width
+        val height = size.height
+        fun xFor(hour: Int): Float = hour / 23f * width
+        fun yFor(value: Float): Float = height - (value / maxTotal * height)
+
+        val cumulative = FloatArray(24)
+        order.forEach { zoneType ->
+            fun bandValue(hour: Int): Float = hourly[hour].byZoneType[zoneType] ?: 0f
+            val path = Path()
+            for (hour in 0..23) {
+                val topY = yFor(cumulative[hour] + bandValue(hour))
+                if (hour == 0) path.moveTo(xFor(hour), topY) else path.lineTo(xFor(hour), topY)
+            }
+            for (hour in 23 downTo 0) {
+                path.lineTo(xFor(hour), yFor(cumulative[hour]))
+            }
+            path.close()
+            drawPath(path, color = zoneColor(zoneType).copy(alpha = 0.85f))
+            for (hour in 0..23) cumulative[hour] += bandValue(hour)
+        }
+
+        if (vitality.referenceLevel > 0f) {
+            val referenceY = yFor(vitality.referenceLevel)
+            drawLine(
+                color = referenceColor.copy(alpha = 0.5f),
+                start = Offset(0f, referenceY),
+                end = Offset(width, referenceY),
+                strokeWidth = 1.5f,
+            )
+        }
+
+        val markerX = xFor(nowHour)
+        drawLine(
+            color = nowColor,
+            start = Offset(markerX, 0f),
+            end = Offset(markerX, height),
+            strokeWidth = 2.5f,
+        )
+        drawCircle(color = nowColor, radius = 5f, center = Offset(markerX, 0f))
+    }
+}
+
+private fun vitalityCaption(vitality: CityVitality, nowHour: Int): String {
+    if (vitality.referenceLevel <= 0f) {
+        return "Zone your city to bring it to life."
+    }
+    val dominant = vitality.hourly[nowHour].byZoneType.maxByOrNull { it.value }?.key
+        ?: return "${hourLabel(nowHour)} · quiet across the whole city right now."
+    return "${hourLabel(nowHour)} · ${dominant.dslToken} districts are most active."
+}
+
+private fun hourLabel(hour: Int): String {
+    val hour12 = ((hour + 11) % 12) + 1
+    val meridiem = if (hour < 12) "AM" else "PM"
+    return "$hour12 $meridiem"
 }
 
 @Composable

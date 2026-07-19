@@ -16,14 +16,28 @@ import at.fhooe.sail.cas.core.domain.entities.ScoreBreakdown
 import at.fhooe.sail.cas.core.domain.entities.ScoreLine
 import at.fhooe.sail.cas.core.domain.entities.ZoneSummary
 import at.fhooe.sail.cas.core.domain.entities.ZoneType
+import at.fhooe.sail.cas.core.domain.repositories.LandGeometryOracle
 import at.fhooe.sail.cas.zoning.data.data_sources.ZoneValueRulesDataSource
 import at.fhooe.sail.cas.zoning.domain.constants.H3_RESOLUTION
 import at.fhooe.sail.cas.zoning.domain.extensions.toZoningCoordinate
+import at.fhooe.sail.cas.zoning.domain.landcover.LandCoverCalculator
+import at.fhooe.sail.cas.zoning.domain.vitality.VitalityCalculator
 import com.uber.h3core.H3Core
+import kotlin.math.roundToInt
 
 private const val TAG = "CityScoringEngine"
 
 private const val REFERENCE_SCORE = 60
+
+private const val KIND_TERRAIN = "TERRAIN"
+private const val KIND_ROAD = "ROAD"
+
+private const val NATURAL_THRESHOLD = 0.5f
+private const val MAX_TERRAIN_PENALTY = 8f
+private const val WATERFRONT_SELF_MAX = 0.3f
+private const val WATERFRONT_NEIGHBOUR_MIN = 0.5f
+private const val WATERFRONT_BONUS = 5
+private const val ROAD_WEIGHT = 5f
 
 private val QUOTA_TARGETS = mapOf(
     ZoneType.RESIDENTIAL to 30,
@@ -36,6 +50,8 @@ private val KIND_LABELS = linkedMapOf(
     ScoreContribution.KIND_ANCHOR to "POI anchors",
     ScoreContribution.KIND_DIVERSITY to "Diversity",
     ScoreContribution.KIND_SPRAWL to "Sprawl",
+    KIND_TERRAIN to "Land",
+    KIND_ROAD to "Roads",
 )
 
 data class CityScoreResult(
@@ -46,7 +62,12 @@ data class CityScoreResult(
 class CityScoringEngine(
     private val h3: H3Core,
     private val valueRulesDataSource: ZoneValueRulesDataSource,
+    private val landGeometryOracle: LandGeometryOracle,
 ) {
+    private val vitalityCalculator = VitalityCalculator()
+    private val landCoverCalculator = LandCoverCalculator(h3, landGeometryOracle)
+    private val scoreLock = Any()
+
     private val compiledRules: List<TreeNode> by lazy {
         valueRulesDataSource.load().mapNotNull { rule ->
             MinCasGrammarParserWrapper.evaluateExpression(rule).also {
@@ -56,6 +77,14 @@ class CityScoringEngine(
     }
 
     fun score(
+        claims: List<HexClaim>,
+        pointsOfInterest: List<Poi>,
+        previousZoneIds: Map<String, String>,
+    ): CityScoreResult = synchronized(scoreLock) {
+        scoreInternal(claims, pointsOfInterest, previousZoneIds)
+    }
+
+    private fun scoreInternal(
         claims: List<HexClaim>,
         pointsOfInterest: List<Poi>,
         previousZoneIds: Map<String, String>,
@@ -80,12 +109,14 @@ class CityScoringEngine(
 
             var sameNeighbourCount = 0
             var differentNeighbourCount = 0
+            var neighbourWaterMax = 0f
             h3.gridDisk(cell, 1).forEach { neighbour ->
                 if (neighbour != cell) {
                     val neighbourZone = zoneByCell[neighbour]
                     if (neighbourZone != null) {
                         if (neighbourZone == zoneType) sameNeighbourCount++ else differentNeighbourCount++
                     }
+                    neighbourWaterMax = maxOf(neighbourWaterMax, landCoverCalculator.forCell(neighbour).waterFraction)
                 }
             }
 
@@ -112,12 +143,35 @@ class CityScoringEngine(
                 }
             }
 
+            val landCover = landCoverCalculator.forCell(cell)
+            val natural = (landCover.waterFraction + landCover.forestFraction).coerceAtMost(1f)
+            val (terrainPoints, terrainLabel) = when {
+                natural > NATURAL_THRESHOLD -> {
+                    val scaled = (natural - NATURAL_THRESHOLD) / (1f - NATURAL_THRESHOLD)
+                    -(scaled * MAX_TERRAIN_PENALTY).roundToInt() to "On water/forest"
+                }
+                landCover.waterFraction < WATERFRONT_SELF_MAX && neighbourWaterMax > WATERFRONT_NEIGHBOUR_MIN ->
+                    WATERFRONT_BONUS to "Waterfront"
+                else -> 0 to ""
+            }
+            if (terrainPoints != 0) {
+                total += terrainPoints
+                lines.add(ScoreLine(KIND_TERRAIN, terrainLabel, terrainPoints))
+            }
+
+            val roadPoints = ((landCover.roadProximity - 0.5f) * 2f * ROAD_WEIGHT).roundToInt()
+            if (roadPoints != 0) {
+                total += roadPoints
+                lines.add(ScoreLine(KIND_ROAD, if (roadPoints >= 0) "Road access" else "Poorly connected", roadPoints))
+            }
+
             HexCell(
                 id = claim.cellId,
                 boundary = h3.cellToBoundary(cell).map { it.toZoningCoordinate() },
                 zoneType = zoneType,
                 value = total,
                 breakdown = ScoreBreakdown(total = total, lines = lines),
+                landCover = landCover,
             )
         }
 
@@ -272,6 +326,7 @@ class CityScoringEngine(
             averageEfficiency = averageEfficiency,
             zones = zones,
             cityTips = cityTips,
+            vitality = vitalityCalculator.compute(scoredCells),
         )
     }
 

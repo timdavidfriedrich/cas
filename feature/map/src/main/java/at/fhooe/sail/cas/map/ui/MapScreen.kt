@@ -24,6 +24,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import at.fhooe.sail.cas.map.ui.components.EditModeFab
 import at.fhooe.sail.cas.map.ui.components.HexInspectPopup
+import at.fhooe.sail.cas.map.ui.components.LensToggle
 import at.fhooe.sail.cas.map.ui.components.SaveCancelControls
 import at.fhooe.sail.cas.map.ui.components.ZoneTypeSelector
 
@@ -124,6 +125,14 @@ fun MapScreen(
                 }
             }
         }
+
+        LensToggle(
+            current = mapViewModel.mapLens,
+            onSelect = { mapViewModel.selectLens(it) },
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(16.dp),
+        )
 
         val inspectedHex = mapViewModel.inspectedHex
         val inspectedAnchor = mapViewModel.inspectedZoneScreenOffset

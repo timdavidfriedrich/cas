@@ -4,7 +4,6 @@ Educational base gives 10
 
 Corporate contains Company gives 30
 Corporate contains Supermarket gives 30
-Corporate contains Parking gives 30
 Residential contains Doctor gives 30
 Residential contains Bakery gives 30
 Residential contains Park gives 30

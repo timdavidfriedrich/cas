@@ -70,7 +70,6 @@ class PoiRepositoryImpl(
         val healthcare = properties.optString("healthcare")
         val hasOffice = properties.has("office")
         return when {
-            amenity == "parking" -> PoiCategory.PARKING
             amenity == "university" -> PoiCategory.UNIVERSITY
             amenity == "school" || amenity == "college" || amenity == "kindergarten" -> PoiCategory.SCHOOL
             amenity == "pharmacy" || amenity == "doctors" || amenity == "clinic" ||

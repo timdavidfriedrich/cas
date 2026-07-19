@@ -15,11 +15,24 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 
 private const val LOCATION_RADIUS = 12f
+private const val FLAG_RADIUS = 22f
+private const val FLAG_SPACING = 54f
+
+private enum class LandFlag { WATER, FOREST, NO_ROAD }
 
 class MapRenderer(
     private val presentationSchema: PresentationSchema,
     private val zonePresentationSchema: ZonePresentationSchema = ZonePresentationSchema(),
 ) {
+
+    private val flagOutlinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 3f
+        color = Color.WHITE
+    }
+    private val waterFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(30, 136, 229) }
+    private val forestFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(56, 142, 60) }
+    private val noRoadFlagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(239, 108, 0) }
 
     suspend fun draw(
         target: Bitmap,
@@ -32,6 +45,7 @@ class MapRenderer(
         pendingHexes: List<PendingHexRender> = emptyList(),
         claimedHexes: List<ClaimHexRender> = emptyList(),
         highlightHexPath: Path? = null,
+        lens: MapLens = MapLens.POI,
     ): Bitmap? {
         val canvas = Canvas(target)
         canvas.drawColor(Color.rgb(242, 239, 233))
@@ -87,16 +101,38 @@ class MapRenderer(
                 drawPath(path, zonePresentationSchema.pendingStrokePaint(pending.zoneType))
             }
 
-            pois.forEach { poi ->
-                if (!currentCoroutineContext().isActive) return null
-                val point = FloatArray(2)
-                matrix.mapPoints(point, floatArrayOf(poi.x, poi.y))
-                drawBitmap(
-                    poi.icon,
-                    point[0] - poi.icon.width / 2f,
-                    point[1] - poi.icon.height,
-                    null,
-                )
+            if (lens == MapLens.POI) {
+                pois.forEach { poi ->
+                    if (!currentCoroutineContext().isActive) return null
+                    val point = FloatArray(2)
+                    matrix.mapPoints(point, floatArrayOf(poi.x, poi.y))
+                    drawBitmap(
+                        poi.icon,
+                        point[0] - poi.icon.width / 2f,
+                        point[1] - poi.icon.height,
+                        null,
+                    )
+                }
+            }
+
+            if (lens == MapLens.LAND) {
+                claimedHexes.forEach { claim ->
+                    if (!currentCoroutineContext().isActive) return null
+                    val flags = buildList {
+                        if (claim.onWater) add(LandFlag.WATER)
+                        if (claim.onForest) add(LandFlag.FOREST)
+                        if (claim.poorlyConnected) add(LandFlag.NO_ROAD)
+                    }
+                    if (flags.isEmpty()) return@forEach
+                    val worldBounds = RectF()
+                    claim.worldPath.computeBounds(worldBounds, true)
+                    val centre = floatArrayOf(worldBounds.centerX(), worldBounds.centerY())
+                    matrix.mapPoints(centre)
+                    val startX = centre[0] - (flags.size - 1) * FLAG_SPACING / 2f
+                    flags.forEachIndexed { index, flag ->
+                        drawLandFlag(this, startX + index * FLAG_SPACING, centre[1], flag)
+                    }
+                }
             }
 
             if (drawLocation) {
@@ -111,5 +147,35 @@ class MapRenderer(
 
         }
         return target
+    }
+
+    private fun drawLandFlag(canvas: Canvas, x: Float, y: Float, flag: LandFlag) {
+        when (flag) {
+            LandFlag.WATER -> {
+                canvas.drawCircle(x, y, FLAG_RADIUS, waterFlagPaint)
+                canvas.drawCircle(x, y, FLAG_RADIUS, flagOutlinePaint)
+            }
+            LandFlag.FOREST -> {
+                val path = Path().apply {
+                    moveTo(x, y - FLAG_RADIUS)
+                    lineTo(x + FLAG_RADIUS, y + FLAG_RADIUS)
+                    lineTo(x - FLAG_RADIUS, y + FLAG_RADIUS)
+                    close()
+                }
+                canvas.drawPath(path, forestFlagPaint)
+                canvas.drawPath(path, flagOutlinePaint)
+            }
+            LandFlag.NO_ROAD -> {
+                val path = Path().apply {
+                    moveTo(x, y - FLAG_RADIUS)
+                    lineTo(x + FLAG_RADIUS, y)
+                    lineTo(x, y + FLAG_RADIUS)
+                    lineTo(x - FLAG_RADIUS, y)
+                    close()
+                }
+                canvas.drawPath(path, noRoadFlagPaint)
+                canvas.drawPath(path, flagOutlinePaint)
+            }
+        }
     }
 }

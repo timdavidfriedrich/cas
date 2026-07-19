@@ -31,6 +31,7 @@ val zoningModule = module {
         CityScoringEngine(
             h3 = get(),
             valueRulesDataSource = get(),
+            landGeometryOracle = get(),
         )
     }
     single {

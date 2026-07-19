@@ -21,6 +21,7 @@ import at.fhooe.sail.cas.core.domain.controllers.ZoneController
 import at.fhooe.sail.cas.core.domain.editors.ZoneEditor
 import at.fhooe.sail.cas.core.domain.entities.HexCell
 import at.fhooe.sail.cas.core.domain.entities.ZoningCoordinate
+import at.fhooe.sail.cas.core.domain.repositories.LandGeometryOracle
 import at.fhooe.sail.cas.core.domain.repositories.PoiRepository
 import at.fhooe.sail.cas.map.domain.controllers.MapController
 import at.fhooe.sail.cas.map.domain.entities.GeoCoordinate
@@ -33,6 +34,7 @@ import at.fhooe.sail.cas.map.domain.repositories.LocationRepository
 import at.fhooe.sail.cas.map.ui.extensions.getBoundingBox
 import at.fhooe.sail.cas.map.ui.extensions.toRect
 import at.fhooe.sail.cas.map.ui.render.ClaimHexRender
+import at.fhooe.sail.cas.map.ui.render.MapLens
 import at.fhooe.sail.cas.map.ui.render.MapRenderer
 import at.fhooe.sail.cas.map.ui.render.PendingHexRender
 import kotlinx.coroutines.Dispatchers
@@ -59,6 +61,7 @@ class MapViewModel(
     private val zoneEditor: ZoneEditor,
     private val zoneController: ZoneController,
     private val cityNavigationController: CityNavigationController,
+    private val landGeometryOracle: LandGeometryOracle,
 ) : ViewModel() {
 
     private val shouldDrawLocation: Boolean = true
@@ -78,6 +81,14 @@ class MapViewModel(
         private set
     var inspectedZoneScreenOffset by mutableStateOf<IntOffset?>(null)
         private set
+    var mapLens by mutableStateOf(MapLens.POI)
+        private set
+
+    fun selectLens(lens: MapLens) {
+        if (lens == mapLens) return
+        mapLens = lens
+        repaintAsync()
+    }
 
     private val pendingByCell = linkedMapOf<String, PendingHex>()
     private var pendingRenders: List<PendingHexRender> = emptyList()
@@ -89,6 +100,10 @@ class MapViewModel(
 
     init {
         geoFeatures = geoFeatureRepository.loadFeatures()
+
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { landGeometryOracle.prepare() }
+        }
 
         viewModelScope.launch {
             locationRepository.observeLocation().collect { coordinate ->
@@ -121,6 +136,9 @@ class MapViewModel(
                                 value = cell.value,
                                 zoneId = cell.zoneId,
                                 label = if (cell.isZoneCenter) cell.zoneId else null,
+                                onWater = (cell.landCover?.waterFraction ?: 0f) > 0.5f,
+                                onForest = (cell.landCover?.forestFraction ?: 0f) > 0.5f,
+                                poorlyConnected = (cell.landCover?.roadProximity ?: 1f) < 0.25f,
                             )
                         }
                     }
@@ -483,6 +501,7 @@ class MapViewModel(
             pendingHexes = pendingRenders,
             claimedHexes = claimRenders,
             highlightHexPath = highlightPath,
+            lens = mapLens,
         )
         useA = !useA
         result

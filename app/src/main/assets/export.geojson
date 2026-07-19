@@ -1,0 +1,4400 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-07-18T21:24:44Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/7009738",
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5202002,
+          48.3659706
+        ]
+      },
+      "id": "way/7009738"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/8009454",
+        "access": "private",
+        "amenity": "parking",
+        "created_by": "Potlatch 0.10",
+        "layer": "-1",
+        "parking": "underground",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5144879,
+          48.3683449
+        ]
+      },
+      "id": "way/8009454"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/8009455",
+        "access": "private",
+        "amenity": "parking",
+        "layer": "-1",
+        "parking": "underground",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5132626,
+          48.368165
+        ]
+      },
+      "id": "way/8009455"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/8009461",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5138717,
+          48.3690817
+        ]
+      },
+      "id": "way/8009461"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/8009462",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5145961,
+          48.369053
+        ]
+      },
+      "id": "way/8009462"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/8009463",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5152791,
+          48.3686181
+        ]
+      },
+      "id": "way/8009463"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/8009469",
+        "access": "yes",
+        "amenity": "parking",
+        "created_by": "JOSM",
+        "fee": "no",
+        "parking": "street_side",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5157969,
+          48.367434
+        ]
+      },
+      "id": "way/8009469"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/8010577",
+        "amenity": "parking",
+        "parking": "street_side",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5144789,
+          48.366656
+        ]
+      },
+      "id": "way/8010577"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/22868726",
+        "leisure": "pitch",
+        "lit": "yes",
+        "source": "survey",
+        "sport": "soccer",
+        "surface": "grass",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.518803,
+          48.3729371
+        ]
+      },
+      "id": "way/22868726"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/22868728",
+        "leisure": "pitch",
+        "source": "survey",
+        "sport": "soccer",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5185385,
+          48.3722278
+        ]
+      },
+      "id": "way/22868728"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/27566335",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "multi",
+        "surface": "grass",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5111592,
+          48.368933
+        ]
+      },
+      "id": "way/27566335"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/28158416",
+        "access": "restricted",
+        "amenity": "parking",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5155834,
+          48.3680193
+        ]
+      },
+      "id": "way/28158416"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/29450688",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5190263,
+          48.355791
+        ]
+      },
+      "id": "way/29450688"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/33631451",
+        "access": "customers",
+        "amenity": "parking",
+        "capacity:disabled": "2",
+        "fee": "no",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5204171,
+          48.3663796
+        ]
+      },
+      "id": "way/33631451"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/33631522",
+        "amenity": "grave_yard",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5182372,
+          48.3666773
+        ]
+      },
+      "id": "way/33631522"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/33679199",
+        "amenity": "parking",
+        "note": "Billaparkplatz",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5223558,
+          48.3573
+        ]
+      },
+      "id": "way/33679199"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/34748236",
+        "layer": "-1",
+        "leisure": "park",
+        "note": "Schlosspark",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5139799,
+          48.3669018
+        ]
+      },
+      "id": "way/34748236"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/35269654",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "catholic",
+        "name": "Schlosskirche",
+        "religion": "christian",
+        "wheelchair": "limited",
+        "wikidata": "Q61808476",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5148938,
+          48.3660994
+        ]
+      },
+      "id": "way/35269654"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/35270090",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "geoimage.at",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5167595,
+          48.3675696
+        ]
+      },
+      "id": "way/35270090"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/35277437",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.512757,
+          48.3696515
+        ]
+      },
+      "id": "way/35277437"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/35595650",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.511958,
+          48.3693161
+        ]
+      },
+      "id": "way/35595650"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/35595683",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5123153,
+          48.3693555
+        ]
+      },
+      "id": "way/35595683"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/38108987",
+        "access": "yes",
+        "leisure": "playground",
+        "wheelchair": "limited",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5171518,
+          48.3677589
+        ]
+      },
+      "id": "way/38108987"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/41567484",
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5155723,
+          48.371292
+        ]
+      },
+      "id": "way/41567484"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/41567485",
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5166216,
+          48.3710793
+        ]
+      },
+      "id": "way/41567485"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/41567487",
+        "access": "private",
+        "amenity": "parking",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5121527,
+          48.3706117
+        ]
+      },
+      "id": "way/41567487"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/41905066",
+        "leisure": "pitch",
+        "sport": "tennis",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5176797,
+          48.3718827
+        ]
+      },
+      "id": "way/41905066"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/41905070",
+        "leisure": "pitch",
+        "source": "survey",
+        "sport": "soccer",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5183517,
+          48.3716587
+        ]
+      },
+      "id": "way/41905070"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/41905077",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "beachvolleyball",
+        "surface": "sand",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5170632,
+          48.3710628
+        ]
+      },
+      "id": "way/41905077"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/41919174",
+        "amenity": "school",
+        "name": "Agrarbildungszentrum Hagenberg",
+        "source": "basemap.at Orthofoto",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5150894,
+          48.37452
+        ]
+      },
+      "id": "way/41919174"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/51137432",
+        "access": "customers",
+        "amenity": "parking",
+        "capacity:disabled": "1",
+        "fee": "no",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5168235,
+          48.3671186
+        ]
+      },
+      "id": "way/51137432"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/60116284",
+        "amenity": "bank",
+        "atm": "yes",
+        "brand": "Raiffeisen",
+        "brand:wikidata": "Q22093483",
+        "contact:fax": "+43 7236 2315-99",
+        "contact:phone": "+43 7236 2315",
+        "name": "Raiffeisenbank",
+        "operator": "Raiffeisen",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5164555,
+          48.3673578
+        ]
+      },
+      "id": "node/60116284"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/60116285",
+        "amenity": "pharmacy",
+        "check_date:opening_hours": "2021-06-13",
+        "contact:email": "office@apothekehagenberg.at",
+        "contact:fax": "+43 7236 20683-15",
+        "contact:phone": "+43 7236 20683",
+        "contact:website": "http://www.apothekehagenberg.at/",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "level": "0",
+        "name": "Apotheke Hagenberg",
+        "opening_hours": "Mo-Fr 08:00-12:30,14:00-18:00; Sa 08:00-12:00",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5167252,
+          48.3672097
+        ]
+      },
+      "id": "node/60116285"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/60116286",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "90",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "email": "hagenberg@struwelliese.at",
+        "level": "1",
+        "name": "Struwelliese Friseure",
+        "opening_hours": "Tu-Fr 09:00-18:00; Sa 08:00-13:00",
+        "operator": "Struwelliese Friseure GmbH",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+43 7236 20858",
+        "ref:vatin": "ATU63810237",
+        "shop": "hairdresser",
+        "website": "https://www.struwelliese.com",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.516875,
+          48.3672074
+        ]
+      },
+      "id": "node/60116286"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/60116289",
+        "addr:city": "Hagenberg",
+        "addr:country": "AT",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "female": "yes",
+        "male": "yes",
+        "name": "Salon Zauner",
+        "shop": "hairdresser",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5177595,
+          48.3669596
+        ]
+      },
+      "id": "node/60116289"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/60116290",
+        "addr:city": "Hagenberg",
+        "addr:housenumber": "89",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "amenity": "restaurant",
+        "created_by": "JOSM",
+        "name": "Hametner",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5174094,
+          48.3669065
+        ]
+      },
+      "id": "node/60116290"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/60116294",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "5",
+        "addr:postcode": "4232",
+        "addr:street": "Kirchenplatz",
+        "amenity": "restaurant",
+        "check_date": "2026-07-09",
+        "cuisine": "regional",
+        "name": "Schlossrestaurant",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5143567,
+          48.3661906
+        ]
+      },
+      "id": "node/60116294"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/60116296",
+        "amenity": "restaurant",
+        "contact:phone": "+43 7236 31551",
+        "contact:website": "https://www.station183.at",
+        "cuisine": "burger",
+        "name": "Station183",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr 11:00-22:00; Sa 12:00-22:00; Su 12:00-19:00",
+        "operator": "Station Gastro OG",
+        "smoking": "outside",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5146428,
+          48.370387
+        ]
+      },
+      "id": "node/60116296"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/80697330",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "104",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "building": "sports_centre",
+        "leisure": "sports_centre",
+        "name": "Stocksporthalle Hagenberg (ASKÖ)",
+        "sport": "ice_stock",
+        "sport:de": "Stocksport",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5160142,
+          48.3711118
+        ]
+      },
+      "id": "way/80697330"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/80697450",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housename": "Altstoffsammelzentrum",
+        "addr:housenumber": "88",
+        "addr:place": "Veichter",
+        "addr:postcode": "4232",
+        "amenity": "recycling",
+        "building": "yes",
+        "name": "Altstoffsammelzentrum Hagenberg",
+        "recycling_type": "centre",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.523925,
+          48.3711579
+        ]
+      },
+      "id": "way/80697450"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/80727195",
+        "amenity": "shelter",
+        "building": "yes",
+        "shelter_type": "public_transport",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5129601,
+          48.3746458
+        ]
+      },
+      "id": "way/80727195"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/80727196",
+        "amenity": "shelter",
+        "building": "yes",
+        "shelter_type": "public_transport",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5127871,
+          48.3745686
+        ]
+      },
+      "id": "way/80727196"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/80880968",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "18",
+        "addr:place": "Anitzberg",
+        "addr:postcode": "4232",
+        "amenity": "restaurant",
+        "at_bev:addr_date": "2022-10-01",
+        "building": "yes",
+        "contact:email": "m@dannerwirt.at",
+        "contact:phone": "+43 7236 2319",
+        "contact:website": "http://www.dannerwirt.at/",
+        "cuisine": "regional",
+        "name": "Gasthaus Dannerwirt",
+        "opening_hours": "Mo,Tu,We,Fr,Sa 09:00-22:00; Su,PH 09:00-15:00",
+        "operator": "Margot Schoißengeier",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4983014,
+          48.3795111
+        ]
+      },
+      "id": "way/80880968"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/114895868",
+        "access": "restricted",
+        "amenity": "parking",
+        "parking": "street_side",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5135135,
+          48.3690614
+        ]
+      },
+      "id": "way/114895868"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/114895875",
+        "access": "restricted",
+        "amenity": "parking",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5131933,
+          48.3690597
+        ]
+      },
+      "id": "way/114895875"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/118293812",
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5167582,
+          48.372465
+        ]
+      },
+      "id": "way/118293812"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271432",
+        "access": "permissive",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5147423,
+          48.3703783
+        ]
+      },
+      "id": "way/122271432"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271434",
+        "access": "private",
+        "amenity": "parking",
+        "layer": "-1",
+        "parking": "underground",
+        "source": "knowledge",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5129401,
+          48.3695835
+        ]
+      },
+      "id": "way/122271434"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271438",
+        "leisure": "garden",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5129976,
+          48.3693499
+        ]
+      },
+      "id": "way/122271438"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271442",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5146929,
+          48.3698182
+        ]
+      },
+      "id": "way/122271442"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271444",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5118329,
+          48.3683601
+        ]
+      },
+      "id": "way/122271444"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271447",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5133907,
+          48.3684342
+        ]
+      },
+      "id": "way/122271447"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271448",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.516354,
+          48.3675407
+        ]
+      },
+      "id": "way/122271448"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271449",
+        "access": "customers",
+        "amenity": "parking",
+        "description": "Kundenparkplatz IT-Center",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5137203,
+          48.3692463
+        ]
+      },
+      "id": "way/122271449"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271452",
+        "access": "private",
+        "amenity": "parking",
+        "park_ride": "no",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5151575,
+          48.368283
+        ]
+      },
+      "id": "way/122271452"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271454",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5138451,
+          48.3697974
+        ]
+      },
+      "id": "way/122271454"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271457",
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.515436,
+          48.3682389
+        ]
+      },
+      "id": "way/122271457"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271458",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5154467,
+          48.3680287
+        ]
+      },
+      "id": "way/122271458"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122271460",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5151306,
+          48.3694762
+        ]
+      },
+      "id": "way/122271460"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122379938",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5124562,
+          48.3686778
+        ]
+      },
+      "id": "way/122379938"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/122379939",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5118241,
+          48.3686504
+        ]
+      },
+      "id": "way/122379939"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/124198679",
+        "amenity": "university",
+        "name": "FH Oberösterreich Campus Hagenberg",
+        "toilets:wheelchair": "yes",
+        "website": "https://www.fh-hagenberg.at/",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5132219,
+          48.3681444
+        ]
+      },
+      "id": "way/124198679"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/138576842",
+        "access": "restricted",
+        "amenity": "parking",
+        "parking": "street_side",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5129938,
+          48.3687321
+        ]
+      },
+      "id": "way/138576842"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/138576844",
+        "access": "restricted",
+        "amenity": "parking",
+        "parking": "surface",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5129648,
+          48.3690166
+        ]
+      },
+      "id": "way/138576844"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/154681043",
+        "access": "restricted",
+        "leisure": "pitch",
+        "sport": "beachvolleyball",
+        "surface": "sand",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.511867,
+          48.3701567
+        ]
+      },
+      "id": "way/154681043"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/190198520",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.512814,
+          48.3684933
+        ]
+      },
+      "id": "way/190198520"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/190198522",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5134304,
+          48.3685036
+        ]
+      },
+      "id": "way/190198522"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/190198525",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5113354,
+          48.3685991
+        ]
+      },
+      "id": "way/190198525"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/190198527",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "source": "knowledge;geoimage.at",
+        "surface": "gravel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5112397,
+          48.3685271
+        ]
+      },
+      "id": "way/190198527"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/191900909",
+        "access": "permit",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "gravel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5116672,
+          48.3682337
+        ]
+      },
+      "id": "way/191900909"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/200519901",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "101",
+        "addr:postcode": "4232",
+        "addr:street": "Softwarepark",
+        "building": "sports_centre",
+        "leisure": "sports_centre",
+        "name": "Softwareparkarena",
+        "sport": "multi",
+        "wheelchair": "limited",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5168479,
+          48.3721291
+        ]
+      },
+      "id": "way/200519901"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/208842322",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "artificial_turf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5148417,
+          48.3707054
+        ]
+      },
+      "id": "way/208842322"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/212720038",
+        "access": "private",
+        "amenity": "bicycle_parking",
+        "bicycle_parking": "building",
+        "covered": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5151506,
+          48.3691956
+        ]
+      },
+      "id": "way/212720038"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/212720040",
+        "access": "private",
+        "amenity": "bicycle_parking",
+        "bicycle_parking": "building",
+        "covered": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5149831,
+          48.3696825
+        ]
+      },
+      "id": "way/212720040"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/216649406",
+        "access": "restricted",
+        "amenity": "parking",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5116511,
+          48.369476
+        ]
+      },
+      "id": "way/216649406"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/222142394",
+        "amenity": "parking",
+        "source": "survey",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5189761,
+          48.3715076
+        ]
+      },
+      "id": "way/222142394"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/258099869",
+        "amenity": "post_office",
+        "check_date:opening_hours": "2025-10-06",
+        "contact:phone": "+43 7236 20806",
+        "level": "0",
+        "name": "Postpartner, Diakoniewerk",
+        "opening_hours": "Mo-Fr 08:00-12:00,14:00-17:00",
+        "postal_code": "4232",
+        "ref": "4232",
+        "type": "Post.Partner",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5170097,
+          48.367207
+        ]
+      },
+      "id": "node/258099869"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/267076197",
+        "addr:postcode": "4232",
+        "amenity": "cafe",
+        "name": "Honeder Naturbackstube",
+        "opening_hours": "Mo-Fr 06:00-14:00; Sa,Su 06:00-12:00; PH off",
+        "operator": "Ingrid Pühringer",
+        "phone": "+43 7236 26003",
+        "shop": "bakery",
+        "website": "https://www.naturbackstube.at/",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.515811,
+          48.368177
+        ]
+      },
+      "id": "node/267076197"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/267076781",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "12",
+        "addr:postcode": "4232",
+        "addr:street": "Softwarepark",
+        "amenity": "restaurant",
+        "check_date": "2025-06-26",
+        "cuisine": "regional",
+        "diet:vegan": "no",
+        "diet:vegetarian": "yes",
+        "email": "viktoria@loungerie.at",
+        "name": "Campina",
+        "opening_hours": "Mo-Fr 08:00-18:00, Tu 18:00+ \"Spaghetti-Night\"; PH off",
+        "outdoor_seating": "yes",
+        "payment:cards": "no",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "payment:credit_cards": "no",
+        "payment:debit_cards": "no",
+        "phone": "+43 664 99832017",
+        "smoking": "outside",
+        "toilets:wheelchair": "yes",
+        "website": "https://www.loungerie.at/campina/",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5133372,
+          48.3682734
+        ]
+      },
+      "id": "node/267076781"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/267076782",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:floor": "0",
+        "addr:housenumber": "12",
+        "addr:postcode": "4232",
+        "addr:street": "Softwarepark",
+        "air_conditioning": "yes",
+        "amenity": "pub",
+        "brewery": "Zipfer;linzer;freistädter",
+        "check_date": "2025-06-26",
+        "email": "viktoria@loungerie.at",
+        "level": "0",
+        "name": "Pub Loungerie",
+        "opening_hours": "see on website",
+        "outdoor_seating": "yes",
+        "smoking": "outside",
+        "toilets:wheelchair": "no",
+        "website": "https://www.loungerie.at/loungerie",
+        "wheelchair": "yes",
+        "wheelchair:description": "Der Eingang vorne ist nur durch eine Stiege möglich.Nur wenn das FH Gebäude offen hat ist es ohne zusätzliche Hilfe möglich, zur Bar zu kommen. Man benutzt entweder das FH2 oder FH3 Gebäude mit dem Lift."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5127585,
+          48.3680673
+        ]
+      },
+      "id": "node/267076782"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/291685655",
+        "amenity": "post_box",
+        "created_by": "Potlatch 0.10f"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5220147,
+          48.3573587
+        ]
+      },
+      "id": "node/291685655"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/315112872",
+        "addr:city": "Hagenberg",
+        "addr:housenumber": "85",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "amenity": "cafe",
+        "name": "Café Monika",
+        "opening_hours": "Tu-Su 08:00-04:00",
+        "outdoor_seating": "yes",
+        "phone": "+43 7236 23200",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5181373,
+          48.3671724
+        ]
+      },
+      "id": "node/315112872"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/343318766",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "5",
+        "addr:postcode": "4232",
+        "addr:street": "Weingarten",
+        "amenity": "bank",
+        "atm": "yes",
+        "name": "Sparkasse",
+        "opening_hours": "Mo-Fr 08:00-12:00",
+        "operator": "Sparkasse Pregarten-Unterweißenbach AG",
+        "phone": "+43 50 100-42703",
+        "website": "https://www.sparkasse.at/pregarten/filialen-oeffungszeiten/filialsuche/filiale/4232-hagenberg-im-muhlkreis/weingarten-5/AT02220003",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5159315,
+          48.3665326
+        ]
+      },
+      "id": "node/343318766"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/368313610",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "supervised": "no",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5247778,
+          48.3595388
+        ]
+      },
+      "id": "way/368313610"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/369836805",
+        "addr:housenumber": "6",
+        "addr:postcode": "4232",
+        "addr:street": "Dr. Krenner Straße",
+        "amenity": "place_of_worship",
+        "denomination": "jehovahs_witness",
+        "name": "Königreichssaal der Zeugen Jehovas",
+        "religion": "christian",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5263821,
+          48.3604166
+        ]
+      },
+      "id": "node/369836805"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/379650469",
+        "leisure": "pitch",
+        "sport": "tennis",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5179024,
+          48.3718095
+        ]
+      },
+      "id": "way/379650469"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/384740468",
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-06-13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5232605,
+          48.3648674
+        ]
+      },
+      "id": "node/384740468"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/385954620",
+        "addr:city": "Hagenberg",
+        "addr:housenumber": "88",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "amenity": "school",
+        "check_date": "2026-07-08",
+        "name": "Volksschule",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5175948,
+          48.3671696
+        ]
+      },
+      "id": "node/385954620"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/392160698",
+        "access": "private",
+        "amenity": "parking",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5126802,
+          48.3708149
+        ]
+      },
+      "id": "way/392160698"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413418354",
+        "amenity": "bench",
+        "backrest": "yes",
+        "check_date": "2021-06-13",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5143281,
+          48.367836
+        ]
+      },
+      "id": "node/413418354"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413418384",
+        "amenity": "bench",
+        "backrest": "yes",
+        "check_date": "2021-06-13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5141049,
+          48.3676421
+        ]
+      },
+      "id": "node/413418384"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413418527",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5131179,
+          48.3672658
+        ]
+      },
+      "id": "node/413418527"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413418729",
+        "amenity": "bench",
+        "backrest": "yes",
+        "check_date": "2021-06-13"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5146113,
+          48.3669179
+        ]
+      },
+      "id": "node/413418729"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413422140",
+        "amenity": "fountain"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5148326,
+          48.3659261
+        ]
+      },
+      "id": "node/413422140"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413442821",
+        "amenity": "parking",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5178214,
+          48.3664503
+        ]
+      },
+      "id": "node/413442821"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413448966",
+        "amenity": "recycling"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5166455,
+          48.3661937
+        ]
+      },
+      "id": "node/413448966"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413450543",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5184995,
+          48.3669236
+        ]
+      },
+      "id": "node/413450543"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413450555",
+        "amenity": "place_of_worship",
+        "denomination": "catholic",
+        "name": "Friedhof",
+        "religion": "christian",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.518036,
+          48.3666442
+        ]
+      },
+      "id": "node/413450555"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413481444",
+        "amenity": "fountain"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5150688,
+          48.3662505
+        ]
+      },
+      "id": "node/413481444"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413481562",
+        "amenity": "fountain"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5124078,
+          48.3689681
+        ]
+      },
+      "id": "node/413481562"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413487737",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "5",
+        "addr:postcode": "4232",
+        "addr:street": "Kirchengasse",
+        "amenity": "townhall",
+        "check_date": "2026-07-08",
+        "contact:email": "gemeinde@hagenberg.ooe.gv.at",
+        "contact:fax": "+43 7236 2318-3",
+        "contact:phone": "+43 7236 2318-0",
+        "contact:website": "http://www.hagenberg.ooe.gv.at",
+        "name": "Hagenberg im Mühlkreis",
+        "name:prefix:at": "Gemeindeamt",
+        "opening_hours": "Mo,Tu,Th 07:00-12:00,13:00-18:00; We,Fr 07:00-12:00",
+        "townhall:type": "village",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5145216,
+          48.3660993
+        ]
+      },
+      "id": "node/413487737"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413487770",
+        "amenity": "toilets",
+        "fee": "no",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5165845,
+          48.3673603
+        ]
+      },
+      "id": "node/413487770"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413491427",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "90",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "amenity": "doctors",
+        "check_date": "2026-07-08",
+        "healthcare": "doctor",
+        "healthcare:speciality": "general",
+        "name": "Dr. Reichel & Dr. Ritter",
+        "opening_hours": "Mo 08:00-13:00; Tu 08:00-12:00,16:00-20:00; We 17:00-20:00; Th 08:00-13:00; Fr 08:00-12:00",
+        "operator": "Dr. Reichel & Dr. Ritter OG",
+        "phone": "+43 7236 6098",
+        "website": "http://www.drreichel.at/",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5169491,
+          48.3673669
+        ]
+      },
+      "id": "node/413491427"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413496686",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5172796,
+          48.3671895
+        ]
+      },
+      "id": "node/413496686"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/413519092",
+        "amenity": "fountain"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5127145,
+          48.3693812
+        ]
+      },
+      "id": "node/413519092"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/417023979",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5276921,
+          48.3664508
+        ]
+      },
+      "id": "node/417023979"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/417183005",
+        "amenity": "events_venue",
+        "name": "Eiskeller",
+        "note": "only used from time to time",
+        "website": "http://reservierung.hagenberg.at/Reservation.aspx?RoomID=8&CategoryID=1",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.51415,
+          48.3664555
+        ]
+      },
+      "id": "node/417183005"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/485544738",
+        "amenity": "hunting_stand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5007958,
+          48.3668017
+        ]
+      },
+      "id": "node/485544738"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/518767085",
+        "amenity": "fountain"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.513339,
+          48.3693595
+        ]
+      },
+      "id": "node/518767085"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/552635798",
+        "access": "customers",
+        "amenity": "parking",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5184474,
+          48.3574203
+        ]
+      },
+      "id": "way/552635798"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/552635803",
+        "access": "customers",
+        "amenity": "parking",
+        "capacity": "41",
+        "operator": "Billa",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5189515,
+          48.3567803
+        ]
+      },
+      "id": "way/552635803"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/552635804",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "1c",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "brand": "Billa",
+        "brand:wikidata": "Q537781",
+        "building": "retail",
+        "check_date": "2026-07-09",
+        "contact:phone": "+43 7236 31356",
+        "contact:website": "www.billa.at",
+        "name": "Billa",
+        "opening_hours": "Mo-Fr 07:15-19:30; Sa 07:15-18:00; PH off",
+        "operator": "Billa",
+        "shop": "supermarket",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5191213,
+          48.3568722
+        ]
+      },
+      "id": "way/552635804"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/579642208",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "100",
+        "addr:postcode": "4232",
+        "addr:street": "Softwarepark",
+        "amenity": "fire_station",
+        "building": "fire_station",
+        "contact:email": "office@feuerwehr-hagenberg.at",
+        "contact:website": "http://www.feuerwehr-hagenberg.at/",
+        "fixme": "one entrance, one housenumber. which of the three identical housenumbers are the correct one? chekc otg",
+        "name": "Freiwillige Feuerwehr Hagenberg",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5159965,
+          48.3724658
+        ]
+      },
+      "id": "way/579642208"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/605684505",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5135141,
+          48.369484
+        ]
+      },
+      "id": "way/605684505"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/605684506",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5135309,
+          48.369686
+        ]
+      },
+      "id": "way/605684506"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/692388424",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "multi",
+        "surface": "rubber",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5137333,
+          48.3744955
+        ]
+      },
+      "id": "way/692388424"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/692388425",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer",
+        "surface": "grass",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5134973,
+          48.3748244
+        ]
+      },
+      "id": "way/692388425"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/692388426",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "beachvolleyball",
+        "surface": "sand",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5135111,
+          48.3745411
+        ]
+      },
+      "id": "way/692388426"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/789803722",
+        "amenity": "hunting_stand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5250433,
+          48.3785022
+        ]
+      },
+      "id": "node/789803722"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844408662",
+        "fitness_station": "*",
+        "leisure": "fitness_station",
+        "sport": "fitness",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5174302,
+          48.3719543
+        ]
+      },
+      "id": "way/844408662"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844410012",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "10",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5157696,
+          48.3728988
+        ]
+      },
+      "id": "way/844410012"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844410013",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "18",
+        "capacity:disabled": "1",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5164141,
+          48.3730523
+        ]
+      },
+      "id": "way/844410013"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844410014",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "6",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.515921,
+          48.3730861
+        ]
+      },
+      "id": "way/844410014"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844410015",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "6",
+        "capacity:disabled": "1",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5169193,
+          48.3729882
+        ]
+      },
+      "id": "way/844410015"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844410016",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "8",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5170071,
+          48.3728606
+        ]
+      },
+      "id": "way/844410016"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844410017",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "8",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5172775,
+          48.3729014
+        ]
+      },
+      "id": "way/844410017"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844410018",
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "7",
+        "capacity:disabled": "1",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5176014,
+          48.3727895
+        ]
+      },
+      "id": "way/844410018"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844617183",
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5142327,
+          48.3708367
+        ]
+      },
+      "id": "way/844617183"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844618494",
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.515268,
+          48.3680842
+        ]
+      },
+      "id": "way/844618494"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/844618495",
+        "access": "private",
+        "amenity": "parking_space",
+        "capacity": "1",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5153967,
+          48.3677948
+        ]
+      },
+      "id": "way/844618495"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/875171391",
+        "access": "customers",
+        "amenity": "parking",
+        "parking": "street_side",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5159231,
+          48.3666063
+        ]
+      },
+      "id": "way/875171391"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/875171392",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5158147,
+          48.3665857
+        ]
+      },
+      "id": "way/875171392"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/894186298",
+        "amenity": "kindergarten",
+        "check_date": "2025-06-26",
+        "name": "Pfarrcaritaskindergarten Hagenberg",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.516316,
+          48.3701498
+        ]
+      },
+      "id": "way/894186298"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/903552216",
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "maxstay": "2 hours",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5176551,
+          48.3671035
+        ]
+      },
+      "id": "way/903552216"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/944534384",
+        "leisure": "playground",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5293384,
+          48.3883011
+        ]
+      },
+      "id": "node/944534384"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/966242356",
+        "contact:email": "office@risc-software.at",
+        "contact:phone": "+43 7236 93028",
+        "contact:website": "https://risc-software.at/",
+        "name": "RISC Software GmbH",
+        "office": "it",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5137839,
+          48.3701059
+        ]
+      },
+      "id": "node/966242356"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/990898505",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "beachvolleyball",
+        "surface": "sand",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5172564,
+          48.3710559
+        ]
+      },
+      "id": "way/990898505"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1052303661",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "34",
+        "addr:postcode": "4232",
+        "addr:street": "Veichter",
+        "building": "yes",
+        "name": "SB Eierhütte",
+        "opening_hours": "24/7",
+        "operator": "Eierhof Angerer",
+        "organic": "only",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "shop": "farm",
+        "start_date": "2019-09",
+        "website": "https://eierhof-angerer.at/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5243131,
+          48.3696054
+        ]
+      },
+      "id": "way/1052303661"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1073934582",
+        "amenity": "shelter",
+        "building": "yes",
+        "shelter_type": "public_transport",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4977791,
+          48.3794798
+        ]
+      },
+      "id": "way/1073934582"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1073934583",
+        "amenity": "shelter",
+        "building": "yes",
+        "shelter_type": "public_transport",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4978862,
+          48.3795575
+        ]
+      },
+      "id": "way/1073934583"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1096230692",
+        "leisure": "pitch",
+        "name": "Pumptrack",
+        "sport": "cycling;bmx",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.517469,
+          48.3723355
+        ]
+      },
+      "id": "way/1096230692"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1154551523",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "gravel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5134314,
+          48.3702265
+        ]
+      },
+      "id": "way/1154551523"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1213311475",
+        "access": "permit",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "gravel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5109972,
+          48.368725
+        ]
+      },
+      "id": "way/1213311475"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1296044774",
+        "access": "private",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "11;12;13",
+        "addr:postcode": "4232",
+        "addr:street": "Kühtreiber-Straße",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5112982,
+          48.3730652
+        ]
+      },
+      "id": "way/1296044774"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1296044775",
+        "access": "private",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "14;15",
+        "addr:postcode": "4232",
+        "addr:street": "Kühtreiber-Straße",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5112487,
+          48.3732046
+        ]
+      },
+      "id": "way/1296044775"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1317875018",
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "asphalt",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5157874,
+          48.3723851
+        ]
+      },
+      "id": "way/1317875018"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1366808915",
+        "access": "private",
+        "amenity": "parking_entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5135354,
+          48.3692586
+        ]
+      },
+      "id": "node/1366808915"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1366808917",
+        "access": "private",
+        "amenity": "parking_entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5133582,
+          48.3692768
+        ]
+      },
+      "id": "node/1366808917"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1373799834",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "88",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "amenity": "library",
+        "name": "Öffentliche Bibliothek der Pfarre und Gemeinde Hagenberg",
+        "phone": "+43 681 20429678",
+        "website": "https://www.hagenberg.bvoe.at/",
+        "wheelchair": "yes",
+        "wikidata": "Q56238149"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5176537,
+          48.3673582
+        ]
+      },
+      "id": "node/1373799834"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1382905526",
+        "amenity": "restaurant",
+        "contact:email": "zaher756@hotmail.com",
+        "contact:phone": "+43 664 1981965",
+        "contact:website": "https://pizza-caravento.at",
+        "cuisine": "pizza",
+        "name": "Caravento Pizza & Restaurant",
+        "outdoor_seating": "yes",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5153143,
+          48.3660494
+        ]
+      },
+      "id": "node/1382905526"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1674411916",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "90",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "amenity": "fast_food",
+        "contact:facebook": "https://www.facebook.com/people/Lavinya-Pizzeria-Kebap/100057268277470/",
+        "cuisine": "kebab;pizza",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Lavinya",
+        "opening_hours": "Mo-Fr 11:00-14:00,17:00-20:00; Su 11:00-15:00",
+        "phone": "+43 7236 26262",
+        "website": "https://lavinya.cielox.at/",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5171014,
+          48.3672065
+        ]
+      },
+      "id": "node/1674411916"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2004273912",
+        "name": "Bio-Bauernladen",
+        "opening_hours": "Fr 09:00-17:00",
+        "shop": "farm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4920307,
+          48.3797898
+        ]
+      },
+      "id": "node/2004273912"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364887",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5119215,
+          48.369133
+        ]
+      },
+      "id": "node/2225364887"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364888",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5119796,
+          48.3691398
+        ]
+      },
+      "id": "node/2225364888"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364889",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5119187,
+          48.3691542
+        ]
+      },
+      "id": "node/2225364889"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364890",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5119768,
+          48.3691579
+        ]
+      },
+      "id": "node/2225364890"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364891",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5119215,
+          48.3691722
+        ]
+      },
+      "id": "node/2225364891"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364893",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5119749,
+          48.3691734
+        ]
+      },
+      "id": "node/2225364893"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364896",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5151774,
+          48.3691871
+        ]
+      },
+      "id": "node/2225364896"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364898",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5151764,
+          48.369202
+        ]
+      },
+      "id": "node/2225364898"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364930",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5150405,
+          48.3696612
+        ]
+      },
+      "id": "node/2225364930"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2225364932",
+        "access": "private",
+        "amenity": "waste_disposal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5150399,
+          48.3696736
+        ]
+      },
+      "id": "node/2225364932"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2294707507",
+        "amenity": "bench",
+        "backrest": "yes",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.51425,
+          48.3681061
+        ]
+      },
+      "id": "node/2294707507"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2294707508",
+        "amenity": "bench",
+        "backrest": "yes",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5142874,
+          48.3681073
+        ]
+      },
+      "id": "node/2294707508"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2294707509",
+        "amenity": "bench",
+        "backrest": "yes",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5144362,
+          48.3681121
+        ]
+      },
+      "id": "node/2294707509"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2294707510",
+        "amenity": "bench",
+        "backrest": "yes",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.514472,
+          48.3681133
+        ]
+      },
+      "id": "node/2294707510"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2294707511",
+        "amenity": "bench",
+        "backrest": "no",
+        "colour": "grey",
+        "material": "stone",
+        "seats": "6",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5148484,
+          48.3681832
+        ]
+      },
+      "id": "node/2294707511"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3954239080",
+        "contact:email": "office@siwa.at",
+        "contact:phone": "+43 7236 3351-4170",
+        "contact:website": "https://www.siwa.at/",
+        "name": "SIWA Online GmbH",
+        "office": "it"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5131197,
+          48.3696445
+        ]
+      },
+      "id": "node/3954239080"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4433165432",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "30",
+        "addr:postcode": "4232",
+        "addr:street": "Softwarepark",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "contact:phone": "+43 7236 78313",
+        "contact:website": "https://salzundpfeffer-hagenberg.at/",
+        "cuisine": "turkish;pasta;pizza",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
+        "name": "Salz und Pfeffer",
+        "opening_hours": "Mo-Su 10:00-21:00",
+        "outdoor_seating": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+43 7236 20861",
+        "smoking": "outside",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5146346,
+          48.3702613
+        ]
+      },
+      "id": "node/4433165432"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4688396912",
+        "addr:city": "Hagenberg",
+        "addr:postcode": "4232",
+        "addr:street": "Kirchenplatz",
+        "amenity": "toilets",
+        "check_date": "2026-07-08",
+        "fee": "no",
+        "name": "Öffentliche Toilette",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "limited",
+        "wheelchair:description": "Sehr kleines WC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5140499,
+          48.3663003
+        ]
+      },
+      "id": "node/4688396912"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4688435491",
+        "addr:city": "Hagenberg",
+        "addr:housenumber": "1",
+        "addr:postcode": "4232",
+        "addr:street": "Raiffeisenstraße",
+        "amenity": "dentist",
+        "healthcare": "dentist",
+        "name": "Dr. Maria Prechtl",
+        "toilets:wheelchair": "no",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5165814,
+          48.3674558
+        ]
+      },
+      "id": "node/4688435491"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4688448293",
+        "contact:email": "office@softwarepark-hagenberg.com",
+        "contact:phone": "+43 7236 3343-0",
+        "contact:website": "https://www.softwarepark-hagenberg.com/",
+        "name": "Softwarepark Infopoint",
+        "office": "company",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5142422,
+          48.3700408
+        ]
+      },
+      "id": "node/4688448293"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4756351505",
+        "amenity": "parking_entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5187314,
+          48.3665776
+        ]
+      },
+      "id": "node/4756351505"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4892000900",
+        "amenity": "college",
+        "check_date": "2025-04-02",
+        "name": "Borg Hagenberg"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5148787,
+          48.3688164
+        ]
+      },
+      "id": "node/4892000900"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5335298633",
+        "contact:email": "muehlviertel-mitte@ooev.at",
+        "contact:fax": "+43 57 891 745-20",
+        "contact:phone": "+43 57 891 745-0",
+        "contact:website": "https://www.keinesorgen.at/",
+        "name": "Keine-Sorgen-Center Mühlviertel-Mitte",
+        "office": "insurance",
+        "operator": "Oberösterreichische Versicherung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5185027,
+          48.3576206
+        ]
+      },
+      "id": "node/5335298633"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5335298634",
+        "contact:email": "hagenberg@telekomcenter.at",
+        "contact:phone": "+43 664 360 09 20",
+        "contact:website": "http://telekomcenter.at/",
+        "name": "Telekomcenter Hagenberg",
+        "opening_hours": "Mo-Fr 09:00-13:00, 14:00-18:00; Sa 09:00-12:00",
+        "operator": "Telekomcenter",
+        "shop": "mobile_phone"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5185964,
+          48.357542
+        ]
+      },
+      "id": "node/5335298634"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5724043435",
+        "amenity": "parking_entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.517285,
+          48.3671334
+        ]
+      },
+      "id": "node/5724043435"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5744090042",
+        "access": "private",
+        "amenity": "parking_entrance"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.513437,
+          48.3692599
+        ]
+      },
+      "id": "node/5744090042"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5996495638",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4894273,
+          48.3703828
+        ]
+      },
+      "id": "node/5996495638"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7112410119",
+        "amenity": "hunting_stand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5085728,
+          48.3954366
+        ]
+      },
+      "id": "node/7112410119"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7359460306",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5171129,
+          48.3770549
+        ]
+      },
+      "id": "node/7359460306"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7866324740",
+        "access": "private",
+        "leisure": "firepit",
+        "seasonal": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5158917,
+          48.3728038
+        ]
+      },
+      "id": "node/7866324740"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7866324741",
+        "access": "private",
+        "leisure": "firepit",
+        "seasonal": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5168682,
+          48.3727035
+        ]
+      },
+      "id": "node/7866324741"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7866324742",
+        "access": "private",
+        "leisure": "firepit",
+        "seasonal": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5174613,
+          48.3725399
+        ]
+      },
+      "id": "node/7866324742"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876629860",
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5170043,
+          48.3715944
+        ]
+      },
+      "id": "node/7876629860"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876629861",
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.517581,
+          48.3715291
+        ]
+      },
+      "id": "node/7876629861"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876629862",
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5169299,
+          48.3710948
+        ]
+      },
+      "id": "node/7876629862"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876636404",
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5112564,
+          48.368327
+        ]
+      },
+      "id": "node/7876636404"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876695956",
+        "access": "private",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "table_tennis"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5162708,
+          48.3728763
+        ]
+      },
+      "id": "node/7876695956"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876732165",
+        "check_date": "2025-05-06",
+        "fitness_station": "horizontal_bar",
+        "leisure": "fitness_station",
+        "sport": "fitness"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5175345,
+          48.372078
+        ]
+      },
+      "id": "node/7876732165"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876732166",
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5174789,
+          48.3720226
+        ]
+      },
+      "id": "node/7876732166"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7876732167",
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5174995,
+          48.3720146
+        ]
+      },
+      "id": "node/7876732167"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8146286503",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "5",
+        "addr:postcode": "4232",
+        "addr:street": "Weingarten",
+        "amenity": "doctors",
+        "healthcare": "doctor"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.515874,
+          48.3665056
+        ]
+      },
+      "id": "node/8146286503"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8531368351",
+        "name": "ventopay",
+        "office": "it"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5124955,
+          48.3706722
+        ]
+      },
+      "id": "node/8531368351"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8735716336",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:country": "AT",
+        "addr:housenumber": "1d",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "contact:phone": "+43 664 2647513",
+        "contact:website": "www.hgbike-race.at",
+        "name": "HG Bike & Race",
+        "opening_hours": "Mo-Fr 09:00-18:00, Sa 08:30-12:30",
+        "service:bicycle:retail": "yes",
+        "shop": "bicycle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5183239,
+          48.3574598
+        ]
+      },
+      "id": "node/8735716336"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8833358165",
+        "check_date": "2026-07-10",
+        "government": "public_service",
+        "name": "Bauhof Hagenberg",
+        "office": "government"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5197871,
+          48.3666705
+        ]
+      },
+      "id": "node/8833358165"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8833358166",
+        "amenity": "community_centre",
+        "name": "Musikheim Hagenberg",
+        "operator": "Musikverein Hagenberg"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5200276,
+          48.3667533
+        ]
+      },
+      "id": "node/8833358166"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9420757800",
+        "name": "dynatrace",
+        "office": "it",
+        "website": "https://www.dynatrace.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.514738,
+          48.3700295
+        ]
+      },
+      "id": "node/9420757800"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9516243976",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "32",
+        "addr:postcode": "4232",
+        "addr:street": "Softwarepark",
+        "name": "UNINET it-consulting GmbH",
+        "office": "it",
+        "opening_hours": "Mo-Fr 09:00-17:00",
+        "phone": "+43 664 5325454",
+        "website": "https://www.uninet.at"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.514167,
+          48.3700006
+        ]
+      },
+      "id": "node/9516243976"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9516247984",
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "100",
+        "capacity:disabled": "4",
+        "fee": "yes",
+        "layer": "-1",
+        "operator": "Fahrner GmbH",
+        "operator:type": "private",
+        "parking": "underground",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5135937,
+          48.3701615
+        ]
+      },
+      "id": "node/9516247984"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9516253911",
+        "access": "yes",
+        "amenity": "charging_station",
+        "brand": "Keba",
+        "capacity": "4",
+        "description": "E-Ladestationen 11kW FH Studentenparkplatz",
+        "fee": "yes",
+        "fixme": "specify payments: diverse_ladekarten",
+        "operator": "Linz AG",
+        "operator:wikidata": "Q1827148",
+        "operator:wikipedia": "de:Linz AG"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5118704,
+          48.3683079
+        ]
+      },
+      "id": "node/9516253911"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9670670128",
+        "access": "yes",
+        "amenity": "charging_station",
+        "bicycle": "no",
+        "capacity": "2",
+        "covered": "no",
+        "fee": "yes",
+        "operator": "has.to.be",
+        "socket:type2": "2",
+        "socket:type2:output": "22kW"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.517773,
+          48.3671281
+        ]
+      },
+      "id": "node/9670670128"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9671007150",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "103",
+        "addr:postcode": "4232",
+        "addr:street": "Hauptstraße",
+        "amenity": "restaurant",
+        "breakfast:buffet": "Mo-Fr 06:30-10:30; Sa,Su,PH 07:00-11:00",
+        "check_date": "2025-06-27",
+        "cuisine": "regional",
+        "internet_access": "wlan",
+        "level": "0",
+        "name": "Park Restaurant",
+        "opening_hours": "Mo-Fr 06:30-23:00; Sa,Su,PH 07:00-23:00",
+        "opening_hours:kitchen": "Tu-Sa 11:30-14:00,17:30-20:30; Su,Mo off",
+        "operator": "Best Western",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+43 7236 2848662",
+        "website": "https://www.bestwestern.at/hotels/Hagenberg-im-Muehlkreis/Best-Western-Parkhotel-Hagenberg/gastronomie",
+        "wheelchair": "limited"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5159097,
+          48.370692
+        ]
+      },
+      "id": "node/9671007150"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9671007151",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "1",
+        "addr:postcode": "4232",
+        "addr:street": "Raiffeisenstraße",
+        "email": "hagenberg@lionfit.at",
+        "leisure": "fitness_centre",
+        "name": "LIONFIT Hagenberg",
+        "opening_hours": "24/7",
+        "phone": "+43 726 261017",
+        "website": "https://www.lionfit.at/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5164746,
+          48.367348
+        ]
+      },
+      "id": "node/9671007151"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10310819967",
+        "amenity": "doctors",
+        "email": "praxis@ordination-herz.at",
+        "healthcare": "doctor",
+        "healthcare:speciality": "general",
+        "name": "Ordination mit Herz Dr. Langthallner-Heinzl",
+        "phone": "+43 7236 26278",
+        "website": "https://www.ordination-herz.at/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5186281,
+          48.357492
+        ]
+      },
+      "id": "node/10310819967"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10753523459",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5281791,
+          48.3594787
+        ]
+      },
+      "id": "node/10753523459"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10990162429",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4980952,
+          48.3683598
+        ]
+      },
+      "id": "node/10990162429"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11314911626",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5239776,
+          48.3935513
+        ]
+      },
+      "id": "node/11314911626"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11835477151",
+        "access": "yes",
+        "amenity": "charging_station",
+        "bicycle": "no",
+        "capacity": "1",
+        "covered": "no",
+        "fee": "yes",
+        "operator": "has.to.be",
+        "socket:type2": "1",
+        "socket:type2:output": "7.4kW"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5144565,
+          48.3665145
+        ]
+      },
+      "id": "node/11835477151"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12009506506",
+        "access": "private",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "14;15",
+        "addr:postcode": "4232",
+        "addr:street": "Kühtreiber-Straße",
+        "amenity": "parking_entrance",
+        "level": "-1",
+        "parking": "underground"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5105064,
+          48.3732654
+        ]
+      },
+      "id": "node/12009506506"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12168538109",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5373352,
+          48.3989694
+        ]
+      },
+      "id": "node/12168538109"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12168637743",
+        "amenity": "bench"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5203003,
+          48.3739998
+        ]
+      },
+      "id": "node/12168637743"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12247079722",
+        "addr:city": "Hagenberg im Mühlkreis",
+        "addr:housenumber": "35",
+        "addr:postcode": "4232",
+        "addr:street": "Softwarepark",
+        "name": "winkk GmbH",
+        "office": "it",
+        "phone": "+4368181631493",
+        "website": "https://www.winkk.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5141321,
+          48.3694984
+        ]
+      },
+      "id": "node/12247079722"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007782290",
+        "amenity": "university",
+        "education": "university",
+        "name": "Research Institute for symbolic computation, Johannes Kepler Universität Linz"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.514413,
+          48.366735
+        ]
+      },
+      "id": "node/14007782290"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007782291",
+        "amenity": "bench",
+        "backrest": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5169562,
+          48.3674307
+        ]
+      },
+      "id": "node/14007782291"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007802983",
+        "leisure": "pitch",
+        "sport": "chess"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5138757,
+          48.3673137
+        ]
+      },
+      "id": "node/14007802983"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007806152",
+        "amenity": "charging_station",
+        "bicycle": "yes",
+        "capacity:bicycle": "6",
+        "fee": "no",
+        "motorcar": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5178396,
+          48.3671342
+        ]
+      },
+      "id": "node/14007806152"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007806153",
+        "amenity": "bicycle_parking",
+        "bicycle_parking": "wall_loops",
+        "capacity": "6",
+        "covered": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5174935,
+          48.3674224
+        ]
+      },
+      "id": "node/14007806153"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007808912",
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5146224,
+          48.3669238
+        ]
+      },
+      "id": "node/14007808912"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007809440",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5140135,
+          48.3663151
+        ]
+      },
+      "id": "node/14007809440"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007810302",
+        "amenity": "university",
+        "education": "university",
+        "name": "Research Institute for symbolic computation, Johannes Kepler Universität Linz"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5139715,
+          48.3661545
+        ]
+      },
+      "id": "node/14007810302"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007810461",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5178298,
+          48.3674187
+        ]
+      },
+      "id": "node/14007810461"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007811050",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5152153,
+          48.3662225
+        ]
+      },
+      "id": "node/14007811050"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007817792",
+        "leisure": "pitch",
+        "sport": "table_tennis"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.517809,
+          48.3673859
+        ]
+      },
+      "id": "node/14007817792"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007819013",
+        "amenity": "bench",
+        "backrest": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5177739,
+          48.3674215
+        ]
+      },
+      "id": "node/14007819013"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007819014",
+        "amenity": "bicycle_parking",
+        "bicycle_parking": "wall_loops",
+        "capacity": "6",
+        "covered": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5174102,
+          48.3674193
+        ]
+      },
+      "id": "node/14007819014"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/14007821519",
+        "amenity": "bicycle_parking",
+        "bicycle_parking": "wall_loops",
+        "capacity": "8",
+        "covered": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.5175278,
+          48.3674077
+        ]
+      },
+      "id": "node/14007821519"
+    }
+  ]
+}

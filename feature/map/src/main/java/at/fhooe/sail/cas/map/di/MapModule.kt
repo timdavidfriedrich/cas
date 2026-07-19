@@ -1,6 +1,8 @@
 package at.fhooe.sail.cas.map.di
 
+import at.fhooe.sail.cas.core.domain.repositories.LandGeometryOracle
 import at.fhooe.sail.cas.map.data.controllers.MapControllerImpl
+import at.fhooe.sail.cas.map.data.oracles.LandGeometryOracleImpl
 import at.fhooe.sail.cas.map.data.repositories.GeoFeatureRepositoryImpl
 import at.fhooe.sail.cas.map.domain.controllers.MapController
 import at.fhooe.sail.cas.map.domain.repositories.GeoFeatureRepository
@@ -19,6 +21,7 @@ val mapModule = module {
         )
     }
     single<PresentationSchema> { OsmPresentationSchema() }
+    single<LandGeometryOracle> { LandGeometryOracleImpl(geoFeatureRepository = get()) }
     single<MapController> { MapControllerImpl() }
     single {
         MapRenderer(
@@ -35,6 +38,7 @@ val mapModule = module {
             zoneEditor = get(),
             zoneController = get(),
             cityNavigationController = get(),
+            landGeometryOracle = get(),
         )
     }
 }

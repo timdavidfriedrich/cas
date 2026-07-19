@@ -10,7 +10,12 @@ data class ClaimHexRender(
     val value: Int,
     val zoneId: String?,
     val label: String?,
+    val onWater: Boolean = false,
+    val onForest: Boolean = false,
+    val poorlyConnected: Boolean = false,
 )
+
+enum class MapLens { POI, LAND }
 
 data class PendingHexRender(
     val worldPath: Path,

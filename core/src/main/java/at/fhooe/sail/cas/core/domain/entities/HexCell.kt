@@ -8,4 +8,5 @@ data class HexCell(
     val breakdown: ScoreBreakdown? = null,
     val zoneId: String? = null,
     val isZoneCenter: Boolean = false,
+    val landCover: LandCover? = null,
 )

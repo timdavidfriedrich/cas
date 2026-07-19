@@ -59,6 +59,7 @@ class GeoFeatureRepositoryImpl(
     }
 
     private fun open() {
+        if (geoPackage != null) return
         Log.i(TAG, "open() GeoPackage ($DB_NAME)")
         geoPackage = manager.open(DB_NAME)
     }

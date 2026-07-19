@@ -12,6 +12,7 @@ data class CityStats(
     val averageEfficiency: Int,
     val zones: List<ZoneSummary>,
     val cityTips: List<String>,
+    val vitality: CityVitality,
 ) {
     companion object {
         val EMPTY = CityStats(
@@ -21,6 +22,7 @@ data class CityStats(
             averageEfficiency = 0,
             zones = emptyList(),
             cityTips = emptyList(),
+            vitality = CityVitality.EMPTY,
         )
     }
 }
