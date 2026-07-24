@@ -7,7 +7,7 @@ Context-aware map Android app.
 - `app`: application entry point
 - `core`: shared code
 - `dsl-parser`: DSL parser (JavaCC grammar in `src/main/javacc/MinCasGrammar.jj`)
-- `feature:map` / `feature:dashboard` / `feature:context` / `feature:zoning` — features
+- `feature:map` / `feature:dashboard` / `feature:context` / `feature:zoning`: features
 
 ## Build
 
